@@ -15,20 +15,42 @@ const BUILDINGS := {
 	"machiya": "res://assets/buildings/machiya_house.glb",
 	"kura": "res://assets/buildings/storehouse_kura.glb",
 	"house_modern": "res://assets/buildings/tb_house_modern_2f_01.glb",
+	"house_modern_b": "res://assets/buildings/tb_house_modern_2f_01_b.glb",
+	"house_modern_c": "res://assets/buildings/tb_house_modern_2f_01_c.glb",
 	"house_tile": "res://assets/buildings/tb_house_tile_2f_01.glb",
+	"house_tile_b": "res://assets/buildings/tb_house_tile_2f_01_b.glb",
+	"house_tile_c": "res://assets/buildings/tb_house_tile_2f_01_c.glb",
 	"danchi_4": "res://assets/buildings/tb_danchi_4f_01.glb",
 	"danchi_5": "res://assets/buildings/tb_danchi_5f_01.glb",
+	"danchi_5_b": "res://assets/buildings/tb_danchi_5f_01_b.glb",
+	"danchi_5_c": "res://assets/buildings/tb_danchi_5f_01_c.glb",
 	"shop": "res://assets/buildings/tb_shop_house_3f_01.glb",
+	"shop_b": "res://assets/buildings/tb_shop_house_3f_01_b.glb",
+	"shop_c": "res://assets/buildings/tb_shop_house_3f_01_c.glb",
 	"tenant": "res://assets/buildings/tb_tenant_building_7f_01.glb",
+	"tenant_b": "res://assets/buildings/tb_tenant_building_7f_01_b.glb",
+	"tenant_c": "res://assets/buildings/tb_tenant_building_7f_01_c.glb",
 	"mansion": "res://assets/buildings/tb_mansion_10f_01.glb",
+	"mansion_b": "res://assets/buildings/tb_mansion_10f_01_b.glb",
+	"mansion_c": "res://assets/buildings/tb_mansion_10f_01_c.glb",
 	"office": "res://assets/buildings/tb_office_building_8f_01.glb",
+	"office_b": "res://assets/buildings/tb_office_building_8f_01_b.glb",
+	"office_c": "res://assets/buildings/tb_office_building_8f_01_c.glb",
 	"tower": "res://assets/buildings/tb_tower_mansion_24f_01.glb",
 	"mansion_5f": "res://assets/buildings/tb_mansion_5f_01.glb",
+	"mansion_5f_b": "res://assets/buildings/tb_mansion_5f_01_b.glb",
+	"mansion_5f_c": "res://assets/buildings/tb_mansion_5f_01_c.glb",
 	"pencil": "res://assets/buildings/tb_pencil_building_6f_01.glb",
+	"pencil_b": "res://assets/buildings/tb_pencil_building_6f_01_b.glb",
+	"pencil_c": "res://assets/buildings/tb_pencil_building_6f_01_c.glb",
 	"kanban_shop": "res://assets/buildings/tb_kanban_shop_2f_01.glb",
+	"kanban_shop_b": "res://assets/buildings/tb_kanban_shop_2f_01_b.glb",
+	"kanban_shop_c": "res://assets/buildings/tb_kanban_shop_2f_01_c.glb",
 	"parking": "res://assets/buildings/tb_parking_garage_3f_01.glb",
 	"warehouse": "res://assets/buildings/tb_warehouse_workshop_01.glb",
 	"wooden_apartment": "res://assets/buildings/tb_wooden_apartment_2f_01.glb",
+	"wooden_apartment_b": "res://assets/buildings/tb_wooden_apartment_2f_01_b.glb",
+	"wooden_apartment_c": "res://assets/buildings/tb_wooden_apartment_2f_01_c.glb",
 	"japanese_house": "res://assets/buildings/japanese_house.glb",
 	"ramen_shop": "res://assets/buildings/ramen_shop.glb",
 	"izakaya": "res://assets/buildings/izakaya_shop.glb",
@@ -36,7 +58,11 @@ const BUILDINGS := {
 	"ryokan": "res://assets/buildings/ryokan_main.glb",
 	"guest_cottage": "res://assets/buildings/guest_cottage.glb",
 	"shrine": "res://assets/buildings/shrine_hall.glb",
-	"pagoda": "res://assets/buildings/pagoda.glb"
+	"pagoda": "res://assets/buildings/pagoda.glb",
+	"tea_house": "res://assets/buildings/tea_house.glb",
+	"castle_keep": "res://assets/buildings/castle_keep.glb",
+	"watchtower": "res://assets/buildings/watchtower.glb",
+	"castle_tower": "res://assets/buildings/castle_tower.glb"
 }
 
 
@@ -47,20 +73,42 @@ const BUILDING_PROFILES := {
 	"machiya_house.glb": {"target_height": 8.0},
 	"storehouse_kura.glb": {"target_height": 8.0},
 	"tb_house_modern_2f_01.glb": {"target_height": 8.0},
+	"tb_house_modern_2f_01_b.glb": {"target_height": 8.0},
+	"tb_house_modern_2f_01_c.glb": {"target_height": 8.0},
 	"tb_house_tile_2f_01.glb": {"target_height": 8.0},
+	"tb_house_tile_2f_01_b.glb": {"target_height": 8.0},
+	"tb_house_tile_2f_01_c.glb": {"target_height": 8.0},
 	"tb_danchi_4f_01.glb": {"target_height": 14.0},
 	"tb_danchi_5f_01.glb": {"target_height": 17.0},
+	"tb_danchi_5f_01_b.glb": {"target_height": 17.0},
+	"tb_danchi_5f_01_c.glb": {"target_height": 17.0},
 	"tb_shop_house_3f_01.glb": {"target_height": 11.0},
+	"tb_shop_house_3f_01_b.glb": {"target_height": 11.0},
+	"tb_shop_house_3f_01_c.glb": {"target_height": 11.0},
 	"tb_tenant_building_7f_01.glb": {"target_height": 25.0},
+	"tb_tenant_building_7f_01_b.glb": {"target_height": 25.0},
+	"tb_tenant_building_7f_01_c.glb": {"target_height": 25.0},
 	"tb_mansion_10f_01.glb": {"target_height": 34.0},
+	"tb_mansion_10f_01_b.glb": {"target_height": 34.0},
+	"tb_mansion_10f_01_c.glb": {"target_height": 34.0},
 	"tb_office_building_8f_01.glb": {"target_height": 29.0},
+	"tb_office_building_8f_01_b.glb": {"target_height": 29.0},
+	"tb_office_building_8f_01_c.glb": {"target_height": 29.0},
 	"tb_tower_mansion_24f_01.glb": {"target_height": 82.0},
 	"tb_mansion_5f_01.glb": {"target_height": 17.0},
+	"tb_mansion_5f_01_b.glb": {"target_height": 17.0},
+	"tb_mansion_5f_01_c.glb": {"target_height": 17.0},
 	"tb_pencil_building_6f_01.glb": {"target_height": 21.0},
+	"tb_pencil_building_6f_01_b.glb": {"target_height": 21.0},
+	"tb_pencil_building_6f_01_c.glb": {"target_height": 21.0},
 	"tb_kanban_shop_2f_01.glb": {"target_height": 8.5},
+	"tb_kanban_shop_2f_01_b.glb": {"target_height": 8.5},
+	"tb_kanban_shop_2f_01_c.glb": {"target_height": 8.5},
 	"tb_parking_garage_3f_01.glb": {"target_height": 11.0},
 	"tb_warehouse_workshop_01.glb": {"target_height": 9.0},
 	"tb_wooden_apartment_2f_01.glb": {"target_height": 8.5},
+	"tb_wooden_apartment_2f_01_b.glb": {"target_height": 8.5},
+	"tb_wooden_apartment_2f_01_c.glb": {"target_height": 8.5},
 	"japanese_house.glb": {"target_height": 8.0},
 	"ramen_shop.glb": {"target_height": 8.5},
 	"izakaya_shop.glb": {"target_height": 8.5},
@@ -68,7 +116,11 @@ const BUILDING_PROFILES := {
 	"ryokan_main.glb": {"target_height": 10.0},
 	"guest_cottage.glb": {"target_height": 8.0},
 	"shrine_hall.glb": {"target_height": 12.0},
-	"pagoda.glb": {"target_height": 22.0}
+	"pagoda.glb": {"target_height": 22.0},
+	"tea_house.glb": {"target_height": 8.5},
+	"castle_keep.glb": {"target_height": 15.0},
+	"watchtower.glb": {"target_height": 14.0},
+	"castle_tower.glb": {"target_height": 12.0}
 }
 
 var _player: Node3D
@@ -457,8 +509,8 @@ func _make_block(
 	# height and breaks the intended real-world scale.
 	if district == "Apartments":
 		var used_paths: Array[String] = []
-		for z in [-27.0, 27.0]:
-			for x in [-27.0, 27.0]:
+		for z in [-30.0, 30.0]:
+			for x in [-30.0, 30.0]:
 				var lot := center + Vector3(x, 0.0, z)
 				var path := _pick_building(rng, district, used_paths)
 				_spawn_building(
@@ -471,8 +523,8 @@ func _make_block(
 		# Four broad plots create a readable skyline without squeezing towers
 		# into residential-sized lots.
 		var used_paths: Array[String] = []
-		for z in [-26.0, 26.0]:
-			for x in [-26.0, 26.0]:
+		for z in [-30.0, 30.0]:
+			for x in [-30.0, 30.0]:
 				var lot := center + Vector3(x, 0.0, z)
 				var path := _pick_building(rng, district, used_paths)
 				_spawn_building(
@@ -481,21 +533,22 @@ func _make_block(
 				)
 		return
 
-	# Low-rise neighborhoods use a 4x4 parcel grid. Commercial and resort
-	# blocks retain larger 3x3 plots for shops, hotels and public buildings.
+	# Compact street-front parcels: residential streets are packed into a
+	# 5x5 fabric; commercial/traditional blocks use a 4x4 layout with wider lots.
 	var positions: Array[float]
-	var footprint := Vector2(27.0, 27.0)
+	var footprint := Vector2(24.0, 24.0)
 	match district:
 		"Residential", "Old Town", "Mixed":
-			positions = [-36.0, -12.0, 12.0, 36.0]
+			positions = [-40.0, -20.0, 0.0, 20.0, 40.0]
 			footprint = Vector2(20.0, 20.0)
 		_:
-			positions = [-33.0, 0.0, 33.0]
+			positions = [-39.0, -13.0, 13.0, 39.0]
+			footprint = Vector2(24.0, 24.0)
 
 	var used_paths: Array[String] = []
 	var parking_slot := -1
 	if district == "Commercial" and rng.randf() < 0.08:
-		var corner_slots := [0, 2, 6, 8]
+		var corner_slots := [0, 3, 12, 15]
 		parking_slot = corner_slots[rng.randi_range(0, corner_slots.size() - 1)]
 		used_paths.append(BUILDINGS["parking"])
 
@@ -555,55 +608,81 @@ func _pick_building(
 		"Old Town":
 			pool = [
 				BUILDINGS["machiya"], BUILDINGS["kura"], BUILDINGS["house_tile"],
-				BUILDINGS["japanese_house"], BUILDINGS["ramen_shop"], BUILDINGS["izakaya"]
+				BUILDINGS["house_tile_b"], BUILDINGS["house_tile_c"],
+				BUILDINGS["japanese_house"], BUILDINGS["ramen_shop"],
+				BUILDINGS["izakaya"], BUILDINGS["tea_house"],
+				BUILDINGS["kanban_shop"], BUILDINGS["kanban_shop_b"],
+				BUILDINGS["kanban_shop_c"], BUILDINGS["shop"],
+				BUILDINGS["shop_b"], BUILDINGS["shop_c"]
 			]
 		"Residential":
 			pool = [
-				BUILDINGS["house_modern"], BUILDINGS["house_tile"],
-				BUILDINGS["wooden_apartment"], BUILDINGS["japanese_house"],
-				BUILDINGS["guest_cottage"]
+				BUILDINGS["house_modern"], BUILDINGS["house_modern_b"],
+				BUILDINGS["house_modern_c"], BUILDINGS["house_tile"],
+				BUILDINGS["house_tile_b"], BUILDINGS["house_tile_c"],
+				BUILDINGS["wooden_apartment"], BUILDINGS["wooden_apartment_b"],
+				BUILDINGS["wooden_apartment_c"], BUILDINGS["japanese_house"],
+				BUILDINGS["guest_cottage"], BUILDINGS["machiya"]
 			]
 		"Apartments":
 			pool = [
 				BUILDINGS["danchi_4"], BUILDINGS["danchi_5"],
-				BUILDINGS["mansion_5f"], BUILDINGS["mansion"]
+				BUILDINGS["danchi_5_b"], BUILDINGS["danchi_5_c"],
+				BUILDINGS["mansion_5f"], BUILDINGS["mansion_5f_b"],
+				BUILDINGS["mansion_5f_c"], BUILDINGS["wooden_apartment"],
+				BUILDINGS["wooden_apartment_b"], BUILDINGS["wooden_apartment_c"],
+				BUILDINGS["mansion"], BUILDINGS["mansion_b"], BUILDINGS["mansion_c"]
 			]
 		"Commercial":
 			pool = [
-				BUILDINGS["shop"], BUILDINGS["tenant"], BUILDINGS["kanban_shop"],
-				BUILDINGS["izakaya"], BUILDINGS["office"], BUILDINGS["ramen_shop"],
-				BUILDINGS["parking"], BUILDINGS["warehouse"]
+				BUILDINGS["shop"], BUILDINGS["shop_b"], BUILDINGS["shop_c"],
+				BUILDINGS["tenant"], BUILDINGS["tenant_b"], BUILDINGS["tenant_c"],
+				BUILDINGS["kanban_shop"], BUILDINGS["kanban_shop_b"],
+				BUILDINGS["kanban_shop_c"], BUILDINGS["izakaya"],
+				BUILDINGS["office"], BUILDINGS["office_b"], BUILDINGS["office_c"],
+				BUILDINGS["ramen_shop"], BUILDINGS["parking"],
+				BUILDINGS["warehouse"]
 			]
 		"Downtown":
 			pool = [
-				BUILDINGS["office"], BUILDINGS["mansion"], BUILDINGS["tower"],
-				BUILDINGS["pencil"], BUILDINGS["tenant"], BUILDINGS["parking"]
+				BUILDINGS["office"], BUILDINGS["office_b"], BUILDINGS["office_c"],
+				BUILDINGS["mansion"], BUILDINGS["mansion_b"], BUILDINGS["mansion_c"],
+				BUILDINGS["tower"], BUILDINGS["pencil"], BUILDINGS["pencil_b"],
+				BUILDINGS["pencil_c"], BUILDINGS["tenant"], BUILDINGS["tenant_b"],
+				BUILDINGS["tenant_c"], BUILDINGS["parking"]
 			]
 		"Shrine":
 			pool = [
 				BUILDINGS["japanese_house"], BUILDINGS["machiya"],
 				BUILDINGS["shrine"], BUILDINGS["pagoda"], BUILDINGS["kura"],
-				BUILDINGS["guest_cottage"]
+				BUILDINGS["guest_cottage"], BUILDINGS["tea_house"],
+				BUILDINGS["castle_keep"], BUILDINGS["watchtower"],
+				BUILDINGS["castle_tower"]
 			]
 		"Onsen":
 			pool = [
 				BUILDINGS["bathhouse"], BUILDINGS["ryokan"],
 				BUILDINGS["guest_cottage"], BUILDINGS["japanese_house"],
-				BUILDINGS["house_tile"], BUILDINGS["izakaya"]
+				BUILDINGS["house_tile"], BUILDINGS["house_tile_b"],
+				BUILDINGS["house_tile_c"], BUILDINGS["izakaya"],
+				BUILDINGS["tea_house"], BUILDINGS["machiya"]
 			]
 		_:
 			pool = [
-				BUILDINGS["house_modern"], BUILDINGS["machiya"],
-				BUILDINGS["shop"], BUILDINGS["wooden_apartment"],
-				BUILDINGS["warehouse"], BUILDINGS["mansion_5f"],
-				BUILDINGS["ramen_shop"], BUILDINGS["tenant"],
+				BUILDINGS["house_modern"], BUILDINGS["house_modern_b"],
+				BUILDINGS["house_modern_c"], BUILDINGS["machiya"],
+				BUILDINGS["shop"], BUILDINGS["shop_b"], BUILDINGS["shop_c"],
+				BUILDINGS["wooden_apartment"], BUILDINGS["wooden_apartment_b"],
+				BUILDINGS["wooden_apartment_c"], BUILDINGS["warehouse"],
+				BUILDINGS["mansion_5f"], BUILDINGS["mansion_5f_b"],
+				BUILDINGS["mansion_5f_c"], BUILDINGS["ramen_shop"],
+				BUILDINGS["tenant"], BUILDINGS["tenant_b"], BUILDINGS["tenant_c"],
 				BUILDINGS["guest_cottage"], BUILDINGS["izakaya"],
-				BUILDINGS["kanban_shop"], BUILDINGS["bathhouse"],
-				BUILDINGS["office"], BUILDINGS["shrine"]
+				BUILDINGS["kanban_shop"], BUILDINGS["kanban_shop_b"],
+				BUILDINGS["kanban_shop_c"], BUILDINGS["bathhouse"],
+				BUILDINGS["office"], BUILDINGS["shrine"], BUILDINGS["tea_house"]
 			]
 
-	# Use every distinct model in the district pool before repeating one.
-	# This prevents a block from accidentally filling with the same two assets.
 	var candidates: Array[String] = []
 	for model_path in pool:
 		if not candidates.has(model_path) and not used_paths.has(model_path):
