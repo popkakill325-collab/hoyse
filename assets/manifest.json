@@ -1,0 +1,2158 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/popkakill325-collab/hoyse",
+  "branch": "main",
+  "note": "Generated from repository tree. GLB URLs point to raw files. Models have not yet been visually inspected or integrated into the game.",
+  "packs": [
+    {
+      "name": "LowPolyCastleTown_v1.0",
+      "files": 107,
+      "glb": 26,
+      "fbx": 26,
+      "obj": 26,
+      "blend": 1,
+      "png": 0
+    },
+    {
+      "name": "LowPolyIzakayaAlleyPack_v1.0",
+      "files": 99,
+      "glb": 24,
+      "fbx": 24,
+      "obj": 24,
+      "blend": 1,
+      "png": 0
+    },
+    {
+      "name": "LowPolyJapaneseTownBuildings_Blend_v1.2.1",
+      "files": 110,
+      "glb": 0,
+      "fbx": 0,
+      "obj": 0,
+      "blend": 99,
+      "png": 3
+    },
+    {
+      "name": "LowPolyJapaneseTownBuildings_FBX_v1.2.2",
+      "files": 161,
+      "glb": 0,
+      "fbx": 148,
+      "obj": 0,
+      "blend": 0,
+      "png": 3
+    },
+    {
+      "name": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "files": 163,
+      "glb": 144,
+      "fbx": 0,
+      "obj": 0,
+      "blend": 0,
+      "png": 3
+    },
+    {
+      "name": "LowPolyJapaneseTown_v1.0",
+      "files": 127,
+      "glb": 31,
+      "fbx": 31,
+      "obj": 31,
+      "blend": 1,
+      "png": 0
+    },
+    {
+      "name": "LowPolyOnsenPack_v1.0",
+      "files": 115,
+      "glb": 28,
+      "fbx": 28,
+      "obj": 28,
+      "blend": 1,
+      "png": 0
+    },
+    {
+      "name": "LowPolyShrinePack_v1.0",
+      "files": 119,
+      "glb": 29,
+      "fbx": 29,
+      "obj": 29,
+      "blend": 1,
+      "png": 0
+    },
+    {
+      "name": "LowPolySushiJapanStreet_v1.0",
+      "files": 119,
+      "glb": 29,
+      "fbx": 29,
+      "obj": 29,
+      "blend": 1,
+      "png": 0
+    },
+    {
+      "name": "SushiCounter_v1.0",
+      "files": 132,
+      "glb": 32,
+      "fbx": 32,
+      "obj": 32,
+      "blend": 1,
+      "png": 0
+    }
+  ],
+  "models": [
+    {
+      "name": "castle_gate",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/castle_gate.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/castle_gate.glb"
+    },
+    {
+      "name": "castle_keep",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/castle_keep.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/castle_keep.glb"
+    },
+    {
+      "name": "cherry_tree",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/cherry_tree.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/cherry_tree.glb"
+    },
+    {
+      "name": "hanging_bell_sign",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/hanging_bell_sign.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/hanging_bell_sign.glb"
+    },
+    {
+      "name": "koi_pond",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/koi_pond.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/koi_pond.glb"
+    },
+    {
+      "name": "machiya_house",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/machiya_house.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/machiya_house.glb"
+    },
+    {
+      "name": "noren_curtain",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/noren_curtain.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/noren_curtain.glb"
+    },
+    {
+      "name": "pagoda",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/pagoda.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/pagoda.glb"
+    },
+    {
+      "name": "paper_lantern",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/paper_lantern.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/paper_lantern.glb"
+    },
+    {
+      "name": "pine_bonsai_tree",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/pine_bonsai_tree.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/pine_bonsai_tree.glb"
+    },
+    {
+      "name": "rice_sacks",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/rice_sacks.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/rice_sacks.glb"
+    },
+    {
+      "name": "rickshaw",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/rickshaw.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/rickshaw.glb"
+    },
+    {
+      "name": "sake_barrel",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/sake_barrel.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/sake_barrel.glb"
+    },
+    {
+      "name": "samurai_armor_stand",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/samurai_armor_stand.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/samurai_armor_stand.glb"
+    },
+    {
+      "name": "shoji_screen",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/shoji_screen.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/shoji_screen.glb"
+    },
+    {
+      "name": "shop_stall",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/shop_stall.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/shop_stall.glb"
+    },
+    {
+      "name": "shrine_hall",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/shrine_hall.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/shrine_hall.glb"
+    },
+    {
+      "name": "stone_bridge",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/stone_bridge.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/stone_bridge.glb"
+    },
+    {
+      "name": "stone_lantern",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/stone_lantern.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/stone_lantern.glb"
+    },
+    {
+      "name": "storehouse_kura",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/storehouse_kura.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/storehouse_kura.glb"
+    },
+    {
+      "name": "tatami_set",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/tatami_set.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/tatami_set.glb"
+    },
+    {
+      "name": "torii_gate",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/torii_gate.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/torii_gate.glb"
+    },
+    {
+      "name": "torii_small_shrine_stone",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/torii_small_shrine_stone.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/torii_small_shrine_stone.glb"
+    },
+    {
+      "name": "watchtower",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/watchtower.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/watchtower.glb"
+    },
+    {
+      "name": "wooden_fence",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/wooden_fence.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/wooden_fence.glb"
+    },
+    {
+      "name": "wooden_well",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/wooden_well.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/wooden_well.glb"
+    },
+    {
+      "name": "bar_stool",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/bar_stool.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/bar_stool.glb"
+    },
+    {
+      "name": "beer_crate",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/beer_crate.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/beer_crate.glb"
+    },
+    {
+      "name": "bicycle",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/bicycle.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/bicycle.glb"
+    },
+    {
+      "name": "cat_statue",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/cat_statue.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/cat_statue.glb"
+    },
+    {
+      "name": "counter_bar",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/counter_bar.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/counter_bar.glb"
+    },
+    {
+      "name": "izakaya_shop",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/izakaya_shop.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/izakaya_shop.glb"
+    },
+    {
+      "name": "low_table",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/low_table.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/low_table.glb"
+    },
+    {
+      "name": "narrow_bar",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/narrow_bar.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/narrow_bar.glb"
+    },
+    {
+      "name": "neon_sign",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/neon_sign.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/neon_sign.glb"
+    },
+    {
+      "name": "noren_curtain",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/noren_curtain.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/noren_curtain.glb"
+    },
+    {
+      "name": "oden_pot",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/oden_pot.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/oden_pot.glb"
+    },
+    {
+      "name": "paper_lantern_long",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/paper_lantern_long.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/paper_lantern_long.glb"
+    },
+    {
+      "name": "ramen_bowl",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/ramen_bowl.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/ramen_bowl.glb"
+    },
+    {
+      "name": "red_lantern",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/red_lantern.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/red_lantern.glb"
+    },
+    {
+      "name": "sake_barrel",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/sake_barrel.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/sake_barrel.glb"
+    },
+    {
+      "name": "sake_bottle_set",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/sake_bottle_set.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/sake_bottle_set.glb"
+    },
+    {
+      "name": "shop_sign",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/shop_sign.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/shop_sign.glb"
+    },
+    {
+      "name": "stone_lantern",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/stone_lantern.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/stone_lantern.glb"
+    },
+    {
+      "name": "trash_bin_stack",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/trash_bin_stack.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/trash_bin_stack.glb"
+    },
+    {
+      "name": "utility_pole",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/utility_pole.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/utility_pole.glb"
+    },
+    {
+      "name": "vending_booth",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/vending_booth.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/vending_booth.glb"
+    },
+    {
+      "name": "yakitori_grill",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/yakitori_grill.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/yakitori_grill.glb"
+    },
+    {
+      "name": "yokocho_gate",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/yokocho_gate.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/yokocho_gate.glb"
+    },
+    {
+      "name": "zabuton_cushion",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/zabuton_cushion.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/zabuton_cushion.glb"
+    },
+    {
+      "name": "tb_bicycle_shelter_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_bicycle_shelter_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_bicycle_shelter_01.glb"
+    },
+    {
+      "name": "tb_danchi_4f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_4f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_4f_01.glb"
+    },
+    {
+      "name": "tb_danchi_5f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_5f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_5f_01.glb"
+    },
+    {
+      "name": "tb_danchi_module_end_l_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_module_end_l_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_module_end_l_01.glb"
+    },
+    {
+      "name": "tb_danchi_module_end_l_ground_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_module_end_l_ground_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_module_end_l_ground_01.glb"
+    },
+    {
+      "name": "tb_danchi_module_end_r_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_module_end_r_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_module_end_r_01.glb"
+    },
+    {
+      "name": "tb_danchi_module_end_r_ground_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_module_end_r_ground_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_module_end_r_ground_01.glb"
+    },
+    {
+      "name": "tb_danchi_module_floor_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_module_floor_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_module_floor_01.glb"
+    },
+    {
+      "name": "tb_danchi_module_ground_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_module_ground_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_module_ground_01.glb"
+    },
+    {
+      "name": "tb_danchi_module_roof_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_module_roof_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_module_roof_01.glb"
+    },
+    {
+      "name": "tb_danchi_water_tower_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_water_tower_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_water_tower_01.glb"
+    },
+    {
+      "name": "tb_garbage_station_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_garbage_station_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_garbage_station_01.glb"
+    },
+    {
+      "name": "tb_house_modern_2f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_house_modern_2f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_house_modern_2f_01.glb"
+    },
+    {
+      "name": "tb_house_tile_2f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_house_tile_2f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_house_tile_2f_01.glb"
+    },
+    {
+      "name": "tb_kanban_shop_2f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_kanban_shop_2f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_kanban_shop_2f_01.glb"
+    },
+    {
+      "name": "tb_mansion_10f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_10f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_10f_01.glb"
+    },
+    {
+      "name": "tb_mansion_5f_01_b",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_5f_01_b.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_5f_01_b.glb"
+    },
+    {
+      "name": "tb_mansion_module_end_l_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_module_end_l_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_module_end_l_01.glb"
+    },
+    {
+      "name": "tb_mansion_module_end_l_ground_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_module_end_l_ground_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_module_end_l_ground_01.glb"
+    },
+    {
+      "name": "tb_mansion_module_end_r_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_module_end_r_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_module_end_r_01.glb"
+    },
+    {
+      "name": "tb_mansion_module_end_r_ground_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_module_end_r_ground_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_module_end_r_ground_01.glb"
+    },
+    {
+      "name": "tb_mansion_module_floor_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_module_floor_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_module_floor_01.glb"
+    },
+    {
+      "name": "tb_mansion_module_ground_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_module_ground_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_module_ground_01.glb"
+    },
+    {
+      "name": "tb_mansion_module_roof_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_module_roof_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_module_roof_01.glb"
+    },
+    {
+      "name": "tb_office_building_8f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_office_building_8f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_office_building_8f_01.glb"
+    },
+    {
+      "name": "tb_parking_garage_3f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_parking_garage_3f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_parking_garage_3f_01.glb"
+    },
+    {
+      "name": "tb_pencil_building_6f_01_b",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_pencil_building_6f_01_b.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_pencil_building_6f_01_b.glb"
+    },
+    {
+      "name": "tb_rooftop_ac_rack_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_rooftop_ac_rack_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_rooftop_ac_rack_01.glb"
+    },
+    {
+      "name": "tb_rooftop_billboard_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_rooftop_billboard_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_rooftop_billboard_01.glb"
+    },
+    {
+      "name": "tb_rooftop_water_tank_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_rooftop_water_tank_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_rooftop_water_tank_01.glb"
+    },
+    {
+      "name": "tb_shop_house_3f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_shop_house_3f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_shop_house_3f_01.glb"
+    },
+    {
+      "name": "tb_shop_house_3f_01_c",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_shop_house_3f_01_c.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_shop_house_3f_01_c.glb"
+    },
+    {
+      "name": "tb_tenant_building_7f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_tenant_building_7f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_tenant_building_7f_01.glb"
+    },
+    {
+      "name": "tb_tower_mansion_24f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_tower_mansion_24f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_tower_mansion_24f_01.glb"
+    },
+    {
+      "name": "tb_warehouse_workshop_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_warehouse_workshop_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_warehouse_workshop_01.glb"
+    },
+    {
+      "name": "tb_wooden_apartment_2f_01_c",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_wooden_apartment_2f_01_c.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_wooden_apartment_2f_01_c.glb"
+    },
+    {
+      "name": "tb_danchi_4f_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_4f_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_4f_01_LOD1.glb"
+    },
+    {
+      "name": "tb_danchi_5f_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_5f_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_5f_01_LOD1.glb"
+    },
+    {
+      "name": "tb_danchi_5f_01_LOD2",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_5f_01_LOD2.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_5f_01_LOD2.glb"
+    },
+    {
+      "name": "tb_danchi_5f_01_b_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_5f_01_b_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_5f_01_b_LOD1.glb"
+    },
+    {
+      "name": "tb_danchi_5f_01_b_LOD2",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_5f_01_b_LOD2.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_5f_01_b_LOD2.glb"
+    },
+    {
+      "name": "tb_danchi_5f_01_c_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_5f_01_c_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_5f_01_c_LOD1.glb"
+    },
+    {
+      "name": "tb_danchi_5f_01_c_LOD2",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_5f_01_c_LOD2.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_5f_01_c_LOD2.glb"
+    },
+    {
+      "name": "tb_danchi_module_floor_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_module_floor_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_module_floor_01_LOD1.glb"
+    },
+    {
+      "name": "tb_danchi_module_ground_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_module_ground_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_module_ground_01_LOD1.glb"
+    },
+    {
+      "name": "tb_danchi_module_ground_01_LOD2",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_module_ground_01_LOD2.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_module_ground_01_LOD2.glb"
+    },
+    {
+      "name": "tb_danchi_water_tower_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_water_tower_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_danchi_water_tower_01_LOD1.glb"
+    },
+    {
+      "name": "tb_garbage_station_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_garbage_station_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_garbage_station_01_LOD1.glb"
+    },
+    {
+      "name": "tb_house_modern_2f_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_house_modern_2f_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_house_modern_2f_01_LOD1.glb"
+    },
+    {
+      "name": "tb_house_modern_2f_01_b_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_house_modern_2f_01_b_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_house_modern_2f_01_b_LOD1.glb"
+    },
+    {
+      "name": "tb_house_modern_2f_01_c_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_house_modern_2f_01_c_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_house_modern_2f_01_c_LOD1.glb"
+    },
+    {
+      "name": "tb_house_tile_2f_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_house_tile_2f_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_house_tile_2f_01_LOD1.glb"
+    },
+    {
+      "name": "tb_house_tile_2f_01_b_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_house_tile_2f_01_b_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_house_tile_2f_01_b_LOD1.glb"
+    },
+    {
+      "name": "tb_house_tile_2f_01_c_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_house_tile_2f_01_c_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_house_tile_2f_01_c_LOD1.glb"
+    },
+    {
+      "name": "tb_mansion_10f_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_10f_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_10f_01_LOD1.glb"
+    },
+    {
+      "name": "tb_mansion_10f_01_LOD2",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_10f_01_LOD2.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_10f_01_LOD2.glb"
+    },
+    {
+      "name": "tb_mansion_10f_01_b_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_10f_01_b_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_10f_01_b_LOD1.glb"
+    },
+    {
+      "name": "tb_mansion_10f_01_b_LOD2",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_10f_01_b_LOD2.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_10f_01_b_LOD2.glb"
+    },
+    {
+      "name": "tb_mansion_10f_01_c_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_10f_01_c_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_10f_01_c_LOD1.glb"
+    },
+    {
+      "name": "tb_mansion_10f_01_c_LOD2",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_10f_01_c_LOD2.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_10f_01_c_LOD2.glb"
+    },
+    {
+      "name": "tb_mansion_5f_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_5f_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_5f_01_LOD1.glb"
+    },
+    {
+      "name": "tb_mansion_5f_01_b_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_5f_01_b_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_5f_01_b_LOD1.glb"
+    },
+    {
+      "name": "tb_mansion_5f_01_c_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_5f_01_c_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_5f_01_c_LOD1.glb"
+    },
+    {
+      "name": "tb_mansion_module_floor_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_module_floor_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_module_floor_01_LOD1.glb"
+    },
+    {
+      "name": "tb_mansion_module_ground_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_module_ground_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_mansion_module_ground_01_LOD1.glb"
+    },
+    {
+      "name": "tb_office_building_8f_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_office_building_8f_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_office_building_8f_01_LOD1.glb"
+    },
+    {
+      "name": "tb_office_building_8f_01_b_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_office_building_8f_01_b_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_office_building_8f_01_b_LOD1.glb"
+    },
+    {
+      "name": "tb_office_building_8f_01_c_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_office_building_8f_01_c_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_office_building_8f_01_c_LOD1.glb"
+    },
+    {
+      "name": "tb_parking_garage_3f_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_parking_garage_3f_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_parking_garage_3f_01_LOD1.glb"
+    },
+    {
+      "name": "tb_pencil_building_6f_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_pencil_building_6f_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_pencil_building_6f_01_LOD1.glb"
+    },
+    {
+      "name": "tb_pencil_building_6f_01_b_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_pencil_building_6f_01_b_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_pencil_building_6f_01_b_LOD1.glb"
+    },
+    {
+      "name": "tb_pencil_building_6f_01_c_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_pencil_building_6f_01_c_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_pencil_building_6f_01_c_LOD1.glb"
+    },
+    {
+      "name": "tb_rooftop_ac_rack_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_rooftop_ac_rack_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_rooftop_ac_rack_01_LOD1.glb"
+    },
+    {
+      "name": "tb_shop_house_3f_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_shop_house_3f_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_shop_house_3f_01_LOD1.glb"
+    },
+    {
+      "name": "tb_shop_house_3f_01_b_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_shop_house_3f_01_b_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_shop_house_3f_01_b_LOD1.glb"
+    },
+    {
+      "name": "tb_shop_house_3f_01_c_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_shop_house_3f_01_c_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_shop_house_3f_01_c_LOD1.glb"
+    },
+    {
+      "name": "tb_tenant_building_7f_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_tenant_building_7f_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_tenant_building_7f_01_LOD1.glb"
+    },
+    {
+      "name": "tb_tenant_building_7f_01_b_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_tenant_building_7f_01_b_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_tenant_building_7f_01_b_LOD1.glb"
+    },
+    {
+      "name": "tb_tenant_building_7f_01_c_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_tenant_building_7f_01_c_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_tenant_building_7f_01_c_LOD1.glb"
+    },
+    {
+      "name": "tb_tower_mansion_24f_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_tower_mansion_24f_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_tower_mansion_24f_01_LOD1.glb"
+    },
+    {
+      "name": "tb_tower_mansion_24f_01_LOD2",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_tower_mansion_24f_01_LOD2.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_tower_mansion_24f_01_LOD2.glb"
+    },
+    {
+      "name": "tb_warehouse_workshop_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_warehouse_workshop_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_warehouse_workshop_01_LOD1.glb"
+    },
+    {
+      "name": "tb_warehouse_workshop_01_LOD2",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_warehouse_workshop_01_LOD2.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_warehouse_workshop_01_LOD2.glb"
+    },
+    {
+      "name": "tb_wooden_apartment_2f_01_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_wooden_apartment_2f_01_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_wooden_apartment_2f_01_LOD1.glb"
+    },
+    {
+      "name": "tb_wooden_apartment_2f_01_b_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_wooden_apartment_2f_01_b_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_wooden_apartment_2f_01_b_LOD1.glb"
+    },
+    {
+      "name": "tb_wooden_apartment_2f_01_c_LOD1",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_wooden_apartment_2f_01_c_LOD1.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/LODs/tb_wooden_apartment_2f_01_c_LOD1.glb"
+    },
+    {
+      "name": "tb_bicycle_shelter_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_bicycle_shelter_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_bicycle_shelter_01.glb"
+    },
+    {
+      "name": "tb_danchi_4f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_4f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_4f_01.glb"
+    },
+    {
+      "name": "tb_danchi_5f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_5f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_5f_01.glb"
+    },
+    {
+      "name": "tb_danchi_5f_01_b",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_5f_01_b.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_5f_01_b.glb"
+    },
+    {
+      "name": "tb_danchi_5f_01_c",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_5f_01_c.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_5f_01_c.glb"
+    },
+    {
+      "name": "tb_danchi_module_end_l_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_module_end_l_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_module_end_l_01.glb"
+    },
+    {
+      "name": "tb_danchi_module_end_l_ground_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_module_end_l_ground_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_module_end_l_ground_01.glb"
+    },
+    {
+      "name": "tb_danchi_module_end_r_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_module_end_r_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_module_end_r_01.glb"
+    },
+    {
+      "name": "tb_danchi_module_end_r_ground_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_module_end_r_ground_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_module_end_r_ground_01.glb"
+    },
+    {
+      "name": "tb_danchi_module_floor_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_module_floor_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_module_floor_01.glb"
+    },
+    {
+      "name": "tb_danchi_module_ground_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_module_ground_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_module_ground_01.glb"
+    },
+    {
+      "name": "tb_danchi_module_roof_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_module_roof_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_module_roof_01.glb"
+    },
+    {
+      "name": "tb_danchi_water_tower_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_water_tower_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_danchi_water_tower_01.glb"
+    },
+    {
+      "name": "tb_garbage_station_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_garbage_station_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_garbage_station_01.glb"
+    },
+    {
+      "name": "tb_house_modern_2f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_house_modern_2f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_house_modern_2f_01.glb"
+    },
+    {
+      "name": "tb_house_modern_2f_01_b",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_house_modern_2f_01_b.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_house_modern_2f_01_b.glb"
+    },
+    {
+      "name": "tb_house_modern_2f_01_c",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_house_modern_2f_01_c.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_house_modern_2f_01_c.glb"
+    },
+    {
+      "name": "tb_house_tile_2f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_house_tile_2f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_house_tile_2f_01.glb"
+    },
+    {
+      "name": "tb_house_tile_2f_01_b",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_house_tile_2f_01_b.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_house_tile_2f_01_b.glb"
+    },
+    {
+      "name": "tb_house_tile_2f_01_c",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_house_tile_2f_01_c.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_house_tile_2f_01_c.glb"
+    },
+    {
+      "name": "tb_kanban_shop_2f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_kanban_shop_2f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_kanban_shop_2f_01.glb"
+    },
+    {
+      "name": "tb_kanban_shop_2f_01_b",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_kanban_shop_2f_01_b.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_kanban_shop_2f_01_b.glb"
+    },
+    {
+      "name": "tb_kanban_shop_2f_01_c",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_kanban_shop_2f_01_c.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_kanban_shop_2f_01_c.glb"
+    },
+    {
+      "name": "tb_mansion_10f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_10f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_10f_01.glb"
+    },
+    {
+      "name": "tb_mansion_10f_01_b",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_10f_01_b.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_10f_01_b.glb"
+    },
+    {
+      "name": "tb_mansion_10f_01_c",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_10f_01_c.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_10f_01_c.glb"
+    },
+    {
+      "name": "tb_mansion_5f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_5f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_5f_01.glb"
+    },
+    {
+      "name": "tb_mansion_5f_01_b",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_5f_01_b.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_5f_01_b.glb"
+    },
+    {
+      "name": "tb_mansion_5f_01_c",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_5f_01_c.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_5f_01_c.glb"
+    },
+    {
+      "name": "tb_mansion_module_end_l_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_module_end_l_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_module_end_l_01.glb"
+    },
+    {
+      "name": "tb_mansion_module_end_l_ground_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_module_end_l_ground_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_module_end_l_ground_01.glb"
+    },
+    {
+      "name": "tb_mansion_module_end_r_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_module_end_r_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_module_end_r_01.glb"
+    },
+    {
+      "name": "tb_mansion_module_end_r_ground_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_module_end_r_ground_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_module_end_r_ground_01.glb"
+    },
+    {
+      "name": "tb_mansion_module_floor_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_module_floor_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_module_floor_01.glb"
+    },
+    {
+      "name": "tb_mansion_module_ground_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_module_ground_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_module_ground_01.glb"
+    },
+    {
+      "name": "tb_mansion_module_roof_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_module_roof_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_mansion_module_roof_01.glb"
+    },
+    {
+      "name": "tb_office_building_8f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_office_building_8f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_office_building_8f_01.glb"
+    },
+    {
+      "name": "tb_office_building_8f_01_b",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_office_building_8f_01_b.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_office_building_8f_01_b.glb"
+    },
+    {
+      "name": "tb_office_building_8f_01_c",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_office_building_8f_01_c.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_office_building_8f_01_c.glb"
+    },
+    {
+      "name": "tb_parking_garage_3f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_parking_garage_3f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_parking_garage_3f_01.glb"
+    },
+    {
+      "name": "tb_pencil_building_6f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_pencil_building_6f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_pencil_building_6f_01.glb"
+    },
+    {
+      "name": "tb_pencil_building_6f_01_b",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_pencil_building_6f_01_b.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_pencil_building_6f_01_b.glb"
+    },
+    {
+      "name": "tb_pencil_building_6f_01_c",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_pencil_building_6f_01_c.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_pencil_building_6f_01_c.glb"
+    },
+    {
+      "name": "tb_rooftop_ac_rack_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_rooftop_ac_rack_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_rooftop_ac_rack_01.glb"
+    },
+    {
+      "name": "tb_rooftop_billboard_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_rooftop_billboard_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_rooftop_billboard_01.glb"
+    },
+    {
+      "name": "tb_rooftop_water_tank_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_rooftop_water_tank_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_rooftop_water_tank_01.glb"
+    },
+    {
+      "name": "tb_shop_house_3f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_shop_house_3f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_shop_house_3f_01.glb"
+    },
+    {
+      "name": "tb_shop_house_3f_01_b",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_shop_house_3f_01_b.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_shop_house_3f_01_b.glb"
+    },
+    {
+      "name": "tb_shop_house_3f_01_c",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_shop_house_3f_01_c.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_shop_house_3f_01_c.glb"
+    },
+    {
+      "name": "tb_tenant_building_7f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_tenant_building_7f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_tenant_building_7f_01.glb"
+    },
+    {
+      "name": "tb_tenant_building_7f_01_b",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_tenant_building_7f_01_b.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_tenant_building_7f_01_b.glb"
+    },
+    {
+      "name": "tb_tenant_building_7f_01_c",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_tenant_building_7f_01_c.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_tenant_building_7f_01_c.glb"
+    },
+    {
+      "name": "tb_tower_mansion_24f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_tower_mansion_24f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_tower_mansion_24f_01.glb"
+    },
+    {
+      "name": "tb_warehouse_workshop_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_warehouse_workshop_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_warehouse_workshop_01.glb"
+    },
+    {
+      "name": "tb_wooden_apartment_2f_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_wooden_apartment_2f_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_wooden_apartment_2f_01.glb"
+    },
+    {
+      "name": "tb_wooden_apartment_2f_01_b",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_wooden_apartment_2f_01_b.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_wooden_apartment_2f_01_b.glb"
+    },
+    {
+      "name": "tb_wooden_apartment_2f_01_c",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_wooden_apartment_2f_01_c.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_wooden_apartment_2f_01_c.glb"
+    },
+    {
+      "name": "LowPolyJapaneseTown_Scene",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/scene/LowPolyJapaneseTown_Scene.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/scene/LowPolyJapaneseTown_Scene.glb"
+    },
+    {
+      "name": "arched_bridge",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/arched_bridge.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/arched_bridge.glb"
+    },
+    {
+      "name": "bamboo_cluster",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/bamboo_cluster.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/bamboo_cluster.glb"
+    },
+    {
+      "name": "bamboo_fence",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/bamboo_fence.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/bamboo_fence.glb"
+    },
+    {
+      "name": "bicycle",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/bicycle.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/bicycle.glb"
+    },
+    {
+      "name": "bus_stop",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/bus_stop.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/bus_stop.glb"
+    },
+    {
+      "name": "castle_tower",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/castle_tower.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/castle_tower.glb"
+    },
+    {
+      "name": "drink_machine_red",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/drink_machine_red.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/drink_machine_red.glb"
+    },
+    {
+      "name": "ema_rack",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/ema_rack.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/ema_rack.glb"
+    },
+    {
+      "name": "garden_gate",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/garden_gate.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/garden_gate.glb"
+    },
+    {
+      "name": "japanese_house",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/japanese_house.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/japanese_house.glb"
+    },
+    {
+      "name": "koi_pond",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/koi_pond.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/koi_pond.glb"
+    },
+    {
+      "name": "komainu",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/komainu.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/komainu.glb"
+    },
+    {
+      "name": "lantern_string",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/lantern_string.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/lantern_string.glb"
+    },
+    {
+      "name": "noren_curtain",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/noren_curtain.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/noren_curtain.glb"
+    },
+    {
+      "name": "offering_box",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/offering_box.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/offering_box.glb"
+    },
+    {
+      "name": "pagoda",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/pagoda.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/pagoda.glb"
+    },
+    {
+      "name": "paper_lantern",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/paper_lantern.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/paper_lantern.glb"
+    },
+    {
+      "name": "pine_bonsai_tree",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/pine_bonsai_tree.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/pine_bonsai_tree.glb"
+    },
+    {
+      "name": "railroad_crossing",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/railroad_crossing.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/railroad_crossing.glb"
+    },
+    {
+      "name": "ramen_shop",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/ramen_shop.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/ramen_shop.glb"
+    },
+    {
+      "name": "rope_bell",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/rope_bell.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/rope_bell.glb"
+    },
+    {
+      "name": "sakura_tree",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/sakura_tree.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/sakura_tree.glb"
+    },
+    {
+      "name": "shrine_hall",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/shrine_hall.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/shrine_hall.glb"
+    },
+    {
+      "name": "small_torii",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/small_torii.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/small_torii.glb"
+    },
+    {
+      "name": "stone_lantern",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/stone_lantern.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/stone_lantern.glb"
+    },
+    {
+      "name": "street_sign_post",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/street_sign_post.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/street_sign_post.glb"
+    },
+    {
+      "name": "tea_house_table_set",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/tea_house_table_set.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/tea_house_table_set.glb"
+    },
+    {
+      "name": "torii_gate",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/torii_gate.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/torii_gate.glb"
+    },
+    {
+      "name": "utility_pole",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/utility_pole.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/utility_pole.glb"
+    },
+    {
+      "name": "vending_machine",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/vending_machine.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/vending_machine.glb"
+    },
+    {
+      "name": "zen_garden",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/zen_garden.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/zen_garden.glb"
+    },
+    {
+      "name": "bamboo_cluster",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/bamboo_cluster.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/bamboo_cluster.glb"
+    },
+    {
+      "name": "bamboo_spout",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/bamboo_spout.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/bamboo_spout.glb"
+    },
+    {
+      "name": "bathhouse",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/bathhouse.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/bathhouse.glb"
+    },
+    {
+      "name": "folding_screen",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/folding_screen.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/folding_screen.glb"
+    },
+    {
+      "name": "foot_bath",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/foot_bath.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/foot_bath.glb"
+    },
+    {
+      "name": "futon_set",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/futon_set.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/futon_set.glb"
+    },
+    {
+      "name": "gate_torii_entrance",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/gate_torii_entrance.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/gate_torii_entrance.glb"
+    },
+    {
+      "name": "guest_cottage",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/guest_cottage.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/guest_cottage.glb"
+    },
+    {
+      "name": "hot_spring_rocks",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/hot_spring_rocks.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/hot_spring_rocks.glb"
+    },
+    {
+      "name": "low_table",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/low_table.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/low_table.glb"
+    },
+    {
+      "name": "macaque_figure",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/macaque_figure.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/macaque_figure.glb"
+    },
+    {
+      "name": "maple_tree",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/maple_tree.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/maple_tree.glb"
+    },
+    {
+      "name": "noren_curtain",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/noren_curtain.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/noren_curtain.glb"
+    },
+    {
+      "name": "paper_lantern",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/paper_lantern.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/paper_lantern.glb"
+    },
+    {
+      "name": "rock_bath",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/rock_bath.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/rock_bath.glb"
+    },
+    {
+      "name": "ryokan_main",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/ryokan_main.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/ryokan_main.glb"
+    },
+    {
+      "name": "sake_set",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/sake_set.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/sake_set.glb"
+    },
+    {
+      "name": "sakura_tree",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/sakura_tree.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/sakura_tree.glb"
+    },
+    {
+      "name": "square_hinoki_bath",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/square_hinoki_bath.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/square_hinoki_bath.glb"
+    },
+    {
+      "name": "steam_cloud",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/steam_cloud.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/steam_cloud.glb"
+    },
+    {
+      "name": "stone_lantern",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/stone_lantern.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/stone_lantern.glb"
+    },
+    {
+      "name": "tatami_room_mat",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/tatami_room_mat.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/tatami_room_mat.glb"
+    },
+    {
+      "name": "tea_house",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/tea_house.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/tea_house.glb"
+    },
+    {
+      "name": "towel_basket",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/towel_basket.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/towel_basket.glb"
+    },
+    {
+      "name": "wash_station",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/wash_station.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/wash_station.glb"
+    },
+    {
+      "name": "wooden_bucket",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/wooden_bucket.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/wooden_bucket.glb"
+    },
+    {
+      "name": "wooden_tub",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/wooden_tub.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/wooden_tub.glb"
+    },
+    {
+      "name": "zen_garden_patch",
+      "pack": "LowPolyOnsenPack_v1.0",
+      "path": "assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/zen_garden_patch.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyOnsenPack_v1.0/LowPolyOnsenPack_v1.0/GLB/zen_garden_patch.glb"
+    },
+    {
+      "name": "bamboo_cluster",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/bamboo_cluster.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/bamboo_cluster.glb"
+    },
+    {
+      "name": "bamboo_fence",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/bamboo_fence.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/bamboo_fence.glb"
+    },
+    {
+      "name": "bonsai",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/bonsai.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/bonsai.glb"
+    },
+    {
+      "name": "cherry_tree",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/cherry_tree.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/cherry_tree.glb"
+    },
+    {
+      "name": "ema_rack",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/ema_rack.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/ema_rack.glb"
+    },
+    {
+      "name": "garden_rock_set",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/garden_rock_set.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/garden_rock_set.glb"
+    },
+    {
+      "name": "hanging_lantern",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/hanging_lantern.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/hanging_lantern.glb"
+    },
+    {
+      "name": "koi_pond",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/koi_pond.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/koi_pond.glb"
+    },
+    {
+      "name": "komainu",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/komainu.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/komainu.glb"
+    },
+    {
+      "name": "maple_tree",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/maple_tree.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/maple_tree.glb"
+    },
+    {
+      "name": "moss_boulder",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/moss_boulder.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/moss_boulder.glb"
+    },
+    {
+      "name": "offering_box",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/offering_box.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/offering_box.glb"
+    },
+    {
+      "name": "omikuji_rack",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/omikuji_rack.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/omikuji_rack.glb"
+    },
+    {
+      "name": "pagoda",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/pagoda.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/pagoda.glb"
+    },
+    {
+      "name": "paper_umbrella",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/paper_umbrella.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/paper_umbrella.glb"
+    },
+    {
+      "name": "pine_tree_japanese",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/pine_tree_japanese.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/pine_tree_japanese.glb"
+    },
+    {
+      "name": "purification_fountain",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/purification_fountain.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/purification_fountain.glb"
+    },
+    {
+      "name": "shimenawa_rock",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/shimenawa_rock.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/shimenawa_rock.glb"
+    },
+    {
+      "name": "shrine_hall",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/shrine_hall.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/shrine_hall.glb"
+    },
+    {
+      "name": "stone_lantern",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/stone_lantern.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/stone_lantern.glb"
+    },
+    {
+      "name": "stone_steps",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/stone_steps.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/stone_steps.glb"
+    },
+    {
+      "name": "taiko_drum",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/taiko_drum.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/taiko_drum.glb"
+    },
+    {
+      "name": "tea_house",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/tea_house.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/tea_house.glb"
+    },
+    {
+      "name": "torii_gate",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/torii_gate.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/torii_gate.glb"
+    },
+    {
+      "name": "torii_small",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/torii_small.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/torii_small.glb"
+    },
+    {
+      "name": "wooden_bench",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/wooden_bench.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/wooden_bench.glb"
+    },
+    {
+      "name": "wooden_bridge",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/wooden_bridge.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/wooden_bridge.glb"
+    },
+    {
+      "name": "wooden_well",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/wooden_well.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/wooden_well.glb"
+    },
+    {
+      "name": "zen_sand_garden",
+      "pack": "LowPolyShrinePack_v1.0",
+      "path": "assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/zen_sand_garden.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyShrinePack_v1.0/LowPolyShrinePack_v1.0/GLB/zen_sand_garden.glb"
+    },
+    {
+      "name": "bamboo_cluster",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/bamboo_cluster.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/bamboo_cluster.glb"
+    },
+    {
+      "name": "bicycle",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/bicycle.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/bicycle.glb"
+    },
+    {
+      "name": "bus_stop_sign",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/bus_stop_sign.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/bus_stop_sign.glb"
+    },
+    {
+      "name": "chopsticks_rest",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/chopsticks_rest.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/chopsticks_rest.glb"
+    },
+    {
+      "name": "conveyor_belt",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/conveyor_belt.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/conveyor_belt.glb"
+    },
+    {
+      "name": "counter_stool",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/counter_stool.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/counter_stool.glb"
+    },
+    {
+      "name": "koi_pond",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/koi_pond.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/koi_pond.glb"
+    },
+    {
+      "name": "lucky_cat",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/lucky_cat.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/lucky_cat.glb"
+    },
+    {
+      "name": "maki_roll",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/maki_roll.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/maki_roll.glb"
+    },
+    {
+      "name": "nigiri_salmon",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/nigiri_salmon.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/nigiri_salmon.glb"
+    },
+    {
+      "name": "nigiri_shrimp",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/nigiri_shrimp.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/nigiri_shrimp.glb"
+    },
+    {
+      "name": "nigiri_tuna",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/nigiri_tuna.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/nigiri_tuna.glb"
+    },
+    {
+      "name": "noren_curtain",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/noren_curtain.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/noren_curtain.glb"
+    },
+    {
+      "name": "paper_lantern",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/paper_lantern.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/paper_lantern.glb"
+    },
+    {
+      "name": "ramen_cart",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/ramen_cart.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/ramen_cart.glb"
+    },
+    {
+      "name": "sakura_tree",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/sakura_tree.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/sakura_tree.glb"
+    },
+    {
+      "name": "shoji_screen",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/shoji_screen.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/shoji_screen.glb"
+    },
+    {
+      "name": "soy_sauce_set",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/soy_sauce_set.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/soy_sauce_set.glb"
+    },
+    {
+      "name": "stone_lantern",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/stone_lantern.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/stone_lantern.glb"
+    },
+    {
+      "name": "street_lamp",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/street_lamp.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/street_lamp.glb"
+    },
+    {
+      "name": "sushi_boat",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/sushi_boat.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/sushi_boat.glb"
+    },
+    {
+      "name": "sushi_counter",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/sushi_counter.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/sushi_counter.glb"
+    },
+    {
+      "name": "sushi_plate",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/sushi_plate.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/sushi_plate.glb"
+    },
+    {
+      "name": "takoyaki_stall",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/takoyaki_stall.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/takoyaki_stall.glb"
+    },
+    {
+      "name": "tamago_nigiri",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/tamago_nigiri.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/tamago_nigiri.glb"
+    },
+    {
+      "name": "tatami_table",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/tatami_table.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/tatami_table.glb"
+    },
+    {
+      "name": "torii_gate",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/torii_gate.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/torii_gate.glb"
+    },
+    {
+      "name": "utility_pole",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/utility_pole.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/utility_pole.glb"
+    },
+    {
+      "name": "vending_machine",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/vending_machine.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/vending_machine.glb"
+    },
+    {
+      "name": "bonsai_pine",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/bonsai_pine.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/bonsai_pine.glb"
+    },
+    {
+      "name": "chawanmushi",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/chawanmushi.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/chawanmushi.glb"
+    },
+    {
+      "name": "chirashi_bowl",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/chirashi_bowl.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/chirashi_bowl.glb"
+    },
+    {
+      "name": "chochin_lantern",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/chochin_lantern.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/chochin_lantern.glb"
+    },
+    {
+      "name": "conveyor_belt",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/conveyor_belt.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/conveyor_belt.glb"
+    },
+    {
+      "name": "counter_stool",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/counter_stool.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/counter_stool.glb"
+    },
+    {
+      "name": "cutting_board_set",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/cutting_board_set.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/cutting_board_set.glb"
+    },
+    {
+      "name": "dango_plate",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/dango_plate.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/dango_plate.glb"
+    },
+    {
+      "name": "display_case",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/display_case.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/display_case.glb"
+    },
+    {
+      "name": "edamame_bowl",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/edamame_bowl.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/edamame_bowl.glb"
+    },
+    {
+      "name": "gunkan_plate",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/gunkan_plate.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/gunkan_plate.glb"
+    },
+    {
+      "name": "hanging_sign",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/hanging_sign.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/hanging_sign.glb"
+    },
+    {
+      "name": "knife_block",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/knife_block.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/knife_block.glb"
+    },
+    {
+      "name": "maki_plate",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/maki_plate.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/maki_plate.glb"
+    },
+    {
+      "name": "menu_board",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/menu_board.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/menu_board.glb"
+    },
+    {
+      "name": "miso_soup",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/miso_soup.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/miso_soup.glb"
+    },
+    {
+      "name": "nigiri_set",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/nigiri_set.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/nigiri_set.glb"
+    },
+    {
+      "name": "noren_door",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/noren_door.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/noren_door.glb"
+    },
+    {
+      "name": "onigiri_set",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/onigiri_set.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/onigiri_set.glb"
+    },
+    {
+      "name": "rice_cooker",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/rice_cooker.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/rice_cooker.glb"
+    },
+    {
+      "name": "sake_set",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/sake_set.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/sake_set.glb"
+    },
+    {
+      "name": "sake_shelf",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/sake_shelf.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/sake_shelf.glb"
+    },
+    {
+      "name": "sashimi_platter",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/sashimi_platter.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/sashimi_platter.glb"
+    },
+    {
+      "name": "shoji_screen",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/shoji_screen.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/shoji_screen.glb"
+    },
+    {
+      "name": "sushi_boat",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/sushi_boat.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/sushi_boat.glb"
+    },
+    {
+      "name": "sushi_counter",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/sushi_counter.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/sushi_counter.glb"
+    },
+    {
+      "name": "table_set",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/table_set.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/table_set.glb"
+    },
+    {
+      "name": "takoyaki_plate",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/takoyaki_plate.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/takoyaki_plate.glb"
+    },
+    {
+      "name": "tea_set",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/tea_set.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/tea_set.glb"
+    },
+    {
+      "name": "temaki_stand",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/temaki_stand.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/temaki_stand.glb"
+    },
+    {
+      "name": "yakitori_plate",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/yakitori_plate.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/yakitori_plate.glb"
+    },
+    {
+      "name": "zabuton_table",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/zabuton_table.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/zabuton_table.glb"
+    }
+  ]
+}
