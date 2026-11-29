@@ -16,20 +16,64 @@ const BUILDINGS := {
 	"tenant": "res://assets/buildings/tb_tenant_building_7f_01.glb",
 	"mansion": "res://assets/buildings/tb_mansion_10f_01.glb",
 	"office": "res://assets/buildings/tb_office_building_8f_01.glb",
-	"tower": "res://assets/buildings/tb_tower_mansion_24f_01.glb"
+	"tower": "res://assets/buildings/tb_tower_mansion_24f_01.glb",
+	"mansion_5f": "res://assets/buildings/tb_mansion_5f_01.glb",
+	"pencil": "res://assets/buildings/tb_pencil_building_6f_01.glb",
+	"kanban_shop": "res://assets/buildings/tb_kanban_shop_2f_01.glb",
+	"parking": "res://assets/buildings/tb_parking_garage_3f_01.glb",
+	"warehouse": "res://assets/buildings/tb_warehouse_workshop_01.glb",
+	"wooden_apartment": "res://assets/buildings/tb_wooden_apartment_2f_01.glb",
+	"japanese_house": "res://assets/buildings/japanese_house.glb",
+	"ramen_shop": "res://assets/buildings/ramen_shop.glb",
+	"izakaya": "res://assets/buildings/izakaya_shop.glb",
+	"bathhouse": "res://assets/buildings/bathhouse.glb",
+	"ryokan": "res://assets/buildings/ryokan_main.glb",
+	"guest_cottage": "res://assets/buildings/guest_cottage.glb",
+	"shrine": "res://assets/buildings/shrine_hall.glb",
+	"pagoda": "res://assets/buildings/pagoda.glb"
 }
 const PROPS := {
 	"vending": "res://assets/props/vending_machine.glb",
 	"pole": "res://assets/props/utility_pole.glb",
 	"sakura": "res://assets/props/sakura_tree.glb",
 	"lamp": "res://assets/props/street_lamp.glb",
-	"trash": "res://assets/props/trash_bin_stack.glb"
+	"trash": "res://assets/props/trash_bin_stack.glb",
+	"bicycle": "res://assets/props/bicycle.glb",
+	"bus_stop": "res://assets/props/bus_stop.glb",
+	"drink_red": "res://assets/props/drink_machine_red.glb",
+	"lantern_string": "res://assets/props/lantern_string.glb",
+	"torii": "res://assets/props/torii_gate.glb",
+	"koi_pond": "res://assets/props/koi_pond.glb",
+	"bamboo": "res://assets/props/bamboo_cluster.glb",
+	"bamboo_fence": "res://assets/props/bamboo_fence.glb",
+	"zen_garden": "res://assets/props/zen_garden.glb",
+	"neon_sign": "res://assets/props/neon_sign.glb",
+	"red_lantern": "res://assets/props/red_lantern.glb",
+	"paper_lantern": "res://assets/props/paper_lantern_long.glb",
+	"shop_sign": "res://assets/props/shop_sign.glb",
+	"barrel": "res://assets/props/sake_barrel.glb",
+	"cat": "res://assets/props/cat_statue.glb",
+	"yokocho_gate": "res://assets/props/yokocho_gate.glb",
+	"cherry": "res://assets/props/cherry_tree.glb",
+	"maple": "res://assets/props/maple_tree.glb",
+	"pine": "res://assets/props/pine_tree_japanese.glb",
+	"stone_lantern": "res://assets/props/stone_lantern.glb",
+	"bench": "res://assets/props/wooden_bench.glb",
+	"hot_rocks": "res://assets/props/hot_spring_rocks.glb",
+	"foot_bath": "res://assets/props/foot_bath.glb",
+	"onsen_bamboo": "res://assets/props/onsen_bamboo.glb",
+	"umbrella": "res://assets/props/paper_umbrella.glb",
+	"fountain": "res://assets/props/purification_fountain.glb",
+	"komainu": "res://assets/props/komainu.glb",
+	"wood_bridge": "res://assets/props/wooden_bridge.glb"
 }
 
 var _player: Node3D
 var _chunks: Dictionary = {}
 var _model_cache: Dictionary = {}
 var _last_center := Vector2i(99999, 99999)
+var _district_noise := FastNoiseLite.new()
+var _district_detail_noise := FastNoiseLite.new()
 var district_name := "Residential"
 
 var road_material: StandardMaterial3D
@@ -39,6 +83,16 @@ var water_material: StandardMaterial3D
 var marking_material: StandardMaterial3D
 
 func _ready() -> void:
+	_district_noise.seed = 481516
+	_district_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
+	_district_noise.frequency = 0.145
+	_district_noise.fractal_type = FastNoiseLite.FRACTAL_FBM
+	_district_noise.fractal_octaves = 3
+	_district_noise.fractal_gain = 0.52
+	_district_detail_noise.seed = 90210
+	_district_detail_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
+	_district_detail_noise.frequency = 0.29
+	_district_detail_noise.fractal_octaves = 2
 	road_material = _mat(Color("#424b55"), 0.0, 0.92)
 	sidewalk_material = _mat(Color("#a8a9a0"), 0.0, 0.9)
 	ground_material = _mat(Color("#89978a"), 0.0, 1.0)
@@ -147,55 +201,90 @@ func _make_roads(parent: Node3D, cx: int, cz: int) -> void:
 func _make_block(parent: Node3D, rng: RandomNumberGenerator, block_x: int, block_z: int, bx: int, bz: int) -> void:
 	var district := _district_for(block_x, block_z)
 	var local_center := Vector3(-CHUNK_SIZE * 0.5 + ROAD_STEP * (bx + 0.5), 0.0, -CHUNK_SIZE * 0.5 + ROAD_STEP * (bz + 0.5))
-	var slots: Array[Vector3] = [
-		Vector3(-43.0, 0.0, -43.0),
-		Vector3(43.0, 0.0, -43.0),
-		Vector3(-43.0, 0.0, 43.0),
-		Vector3(43.0, 0.0, 43.0)
-	]
+	# Six lots per block: three narrow frontages across two rows.
+	var slots: Array[Vector3] = []
+	for z in [-54.0, 54.0]:
+		for x in [-64.0, 0.0, 64.0]:
+			slots.append(Vector3(x, 0.0, z))
 	for i in range(slots.size() - 1, 0, -1):
 		var swap_index := rng.randi_range(0, i)
 		var swap_value := slots[i]
 		slots[i] = slots[swap_index]
 		slots[swap_index] = swap_value
-	var building_count := rng.randi_range(3, 4)
-	for i in range(building_count):
-		var offset := slots[i] + Vector3(rng.randf_range(-7.0, 7.0), 0.0, rng.randf_range(-7.0, 7.0))
-		var footprint := Vector2(rng.randf_range(34.0, 44.0), rng.randf_range(30.0, 39.0))
-		var path := _pick_building(rng, district)
-		_spawn_building(parent, path, local_center + offset, footprint, rng.randf_range(18.0, 58.0), rng)
 
-	if rng.randf() < 0.8:
-		var prop_path: String = PROPS["sakura"] if district == "Old Town" or rng.randf() < 0.45 else PROPS["vending"]
-		_spawn_prop(parent, prop_path, local_center + Vector3(rng.randf_range(-72.0, 72.0), 0.0, rng.randf_range(-72.0, 72.0)), rng.randf_range(0.8, 1.25))
+	for i in range(slots.size()):
+		var offset := slots[i] + Vector3(rng.randf_range(-5.0, 5.0), 0.0, rng.randf_range(-5.0, 5.0))
+		var footprint := Vector2(rng.randf_range(43.0, 54.0), rng.randf_range(40.0, 49.0))
+		var path := _pick_building(rng, district)
+		var height_limit := 66.0 if district == "Downtown" else 48.0
+		_spawn_building(parent, path, local_center + offset, footprint, height_limit, rng)
+
+	_make_block_props(parent, rng, district, local_center)
+
+func _make_block_props(parent: Node3D, rng: RandomNumberGenerator, district: String, center: Vector3) -> void:
+	var pool: Array[String] = []
+	match district:
+		"Old Town":
+			pool = [PROPS["bamboo"], PROPS["bamboo_fence"], PROPS["paper_lantern"], PROPS["stone_lantern"], PROPS["bench"], PROPS["barrel"], PROPS["cat"], PROPS["cherry"]]
+		"Residential":
+			pool = [PROPS["bicycle"], PROPS["bamboo"], PROPS["cherry"], PROPS["maple"], PROPS["bench"], PROPS["drink_red"], PROPS["bus_stop"]]
+		"Commercial":
+			pool = [PROPS["neon_sign"], PROPS["red_lantern"], PROPS["paper_lantern"], PROPS["shop_sign"], PROPS["barrel"], PROPS["bicycle"], PROPS["drink_red"], PROPS["yokocho_gate"]]
+		"Downtown":
+			pool = [PROPS["bicycle"], PROPS["drink_red"], PROPS["neon_sign"], PROPS["shop_sign"], PROPS["bench"], PROPS["pine"]]
+		"Shrine":
+			pool = [PROPS["torii"], PROPS["koi_pond"], PROPS["bamboo"], PROPS["bamboo_fence"], PROPS["zen_garden"], PROPS["stone_lantern"], PROPS["fountain"], PROPS["komainu"], PROPS["cherry"], PROPS["wood_bridge"]]
+		"Onsen":
+			pool = [PROPS["hot_rocks"], PROPS["foot_bath"], PROPS["onsen_bamboo"], PROPS["maple"], PROPS["paper_lantern"], PROPS["stone_lantern"], PROPS["bench"], PROPS["umbrella"]]
+		_:
+			pool = [PROPS["bicycle"], PROPS["cherry"], PROPS["maple"], PROPS["drink_red"], PROPS["neon_sign"], PROPS["bench"], PROPS["bamboo"], PROPS["barrel"]]
+
+	var prop_count := rng.randi_range(5, 8) if district == "Commercial" or district == "Old Town" else rng.randi_range(3, 6)
+	for i in range(prop_count):
+		var path: String = pool[rng.randi_range(0, pool.size() - 1)]
+		var position := center + Vector3(rng.randf_range(-88.0, 88.0), 0.0, rng.randf_range(-88.0, 88.0))
+		var scale_value := rng.randf_range(0.82, 1.18)
+		if path == PROPS["cherry"] or path == PROPS["maple"] or path == PROPS["pine"] or path == PROPS["bamboo"] or path == PROPS["onsen_bamboo"]:
+			scale_value = rng.randf_range(0.9, 1.35)
+		_spawn_prop(parent, path, position, scale_value)
 
 func _district_for(block_x: int, block_z: int) -> String:
-	if Vector2(block_x, block_z).length() < 5.0:
+	var distance := Vector2(float(block_x), float(block_z)).length()
+	if distance < 2.4:
 		return "Downtown"
-	var value := posmod(hash(Vector2i(block_x, block_z)), 100)
-	if value < 22:
+	var region := _district_noise.get_noise_2d(float(block_x), float(block_z))
+	var detail := _district_detail_noise.get_noise_2d(float(block_x), float(block_z))
+	if region < -0.52:
 		return "Old Town"
-	if value < 48:
+	if region < -0.12:
 		return "Residential"
-	if value < 70:
+	if region < 0.24:
 		return "Commercial"
-	if value < 86:
+	if region < 0.58:
 		return "Downtown"
+	if detail < -0.28:
+		return "Shrine"
+	if detail > 0.28:
+		return "Onsen"
 	return "Mixed"
 
 func _pick_building(rng: RandomNumberGenerator, district: String) -> String:
 	var pool: Array[String]
 	match district:
 		"Old Town":
-			pool = [BUILDINGS["machiya"], BUILDINGS["kura"], BUILDINGS["house_tile"]]
+			pool = [BUILDINGS["machiya"], BUILDINGS["kura"], BUILDINGS["house_tile"], BUILDINGS["japanese_house"], BUILDINGS["ramen_shop"], BUILDINGS["izakaya"]]
 		"Residential":
-			pool = [BUILDINGS["house_modern"], BUILDINGS["house_tile"], BUILDINGS["danchi_4"], BUILDINGS["danchi_5"]]
+			pool = [BUILDINGS["house_modern"], BUILDINGS["house_tile"], BUILDINGS["wooden_apartment"], BUILDINGS["danchi_4"], BUILDINGS["danchi_5"], BUILDINGS["mansion_5f"]]
 		"Commercial":
-			pool = [BUILDINGS["shop"], BUILDINGS["tenant"], BUILDINGS["office"]]
+			pool = [BUILDINGS["shop"], BUILDINGS["tenant"], BUILDINGS["kanban_shop"], BUILDINGS["izakaya"], BUILDINGS["office"], BUILDINGS["parking"]]
 		"Downtown":
-			pool = [BUILDINGS["office"], BUILDINGS["mansion"], BUILDINGS["tower"], BUILDINGS["danchi_5"]]
+			pool = [BUILDINGS["office"], BUILDINGS["mansion"], BUILDINGS["tower"], BUILDINGS["pencil"], BUILDINGS["tenant"], BUILDINGS["parking"]]
+		"Shrine":
+			pool = [BUILDINGS["japanese_house"], BUILDINGS["machiya"], BUILDINGS["shrine"], BUILDINGS["pagoda"], BUILDINGS["kura"]]
+		"Onsen":
+			pool = [BUILDINGS["bathhouse"], BUILDINGS["ryokan"], BUILDINGS["guest_cottage"], BUILDINGS["japanese_house"], BUILDINGS["house_tile"]]
 		_:
-			pool = [BUILDINGS["house_modern"], BUILDINGS["machiya"], BUILDINGS["shop"], BUILDINGS["danchi_4"]]
+			pool = [BUILDINGS["house_modern"], BUILDINGS["machiya"], BUILDINGS["shop"], BUILDINGS["wooden_apartment"], BUILDINGS["warehouse"], BUILDINGS["mansion_5f"], BUILDINGS["ramen_shop"]]
 	return pool[rng.randi_range(0, pool.size() - 1)]
 
 func _spawn_building(parent: Node3D, path: String, local_pos: Vector3, footprint: Vector2, max_height: float, rng: RandomNumberGenerator) -> void:
@@ -280,19 +369,22 @@ func _spawn_prop(parent: Node3D, path: String, local_pos: Vector3, scale_value: 
 	parent.add_child(instance)
 
 func _make_street_props(parent: Node3D, rng: RandomNumberGenerator, cx: int, cz: int) -> void:
-	for i in range(4):
+	for i in range(6):
 		var side := -1.0 if i % 2 == 0 else 1.0
 		var road_offset := side * 9.5
 		var along := rng.randf_range(-190.0, 190.0)
 		var lamp_pos := Vector3(road_offset, 0.0, along) if i < 2 else Vector3(along, 0.0, road_offset)
 		_spawn_prop(parent, PROPS["lamp"], lamp_pos, 1.15)
-	for i in range(3):
+	for i in range(5):
 		var x := rng.randf_range(-205.0, 205.0)
 		var z := rng.randf_range(-205.0, 205.0)
 		_spawn_prop(parent, PROPS["pole"], Vector3(x, 0.0, z), 1.0)
-	for i in range(2):
+	for i in range(3):
 		var trash_pos := Vector3(rng.randf_range(-185.0, 185.0), 0.0, rng.randf_range(-185.0, 185.0))
 		_spawn_prop(parent, PROPS["trash"], trash_pos, 1.0)
+	if rng.randf() < 0.65:
+		var stop_pos := Vector3(-9.5 if rng.randf() < 0.5 else 9.5, 0.0, rng.randf_range(-175.0, 175.0))
+		_spawn_prop(parent, PROPS["bus_stop"], stop_pos, 1.0)
 
 func _make_water(parent: Node3D, _cx: int, cz: int) -> void:
 	if posmod(cz, 6) != 2:
