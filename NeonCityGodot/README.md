@@ -4,7 +4,7 @@ A native Godot 4.7.2 3D city-driving project. The browser build is reference mat
 
 ## Run
 
-1. Open the project with **Godot 4.7.2 stable** (the project is pinned to this engine version).
+1. Open the project with **Godot 4.7.2 stable** (the project targets this exact stable release).
 2. Import `NeonCityGodot/project.godot`.
 3. Wait for the GLB assets to import.
 4. Press F6/F5 or run the main scene.
