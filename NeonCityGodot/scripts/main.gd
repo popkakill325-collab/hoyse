@@ -45,13 +45,14 @@ func _setup_environment() -> void:
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	# Forward+ screen-space effects add contact depth and restrained reflections
 	# without replacing authored materials or using expensive real-time GI.
-	environment.ssao_enabled = true
+	# High-cost screen-space effects disabled for FPS; fog and lighting keep depth.
+	environment.ssao_enabled = false
 	environment.ssao_radius = 1.35
 	environment.ssao_intensity = 1.2
 	environment.ssao_power = 1.2
 	environment.ssao_detail = 0.25
 	environment.ssao_sharpness = 0.9
-	environment.ssr_enabled = true
+	environment.ssr_enabled = false
 	environment.ssr_max_steps = 48
 	environment.ssr_fade_in = 0.15
 	environment.ssr_fade_out = 2.0
@@ -67,5 +68,7 @@ func _setup_environment() -> void:
 	sun.light_color = Color("#fff0d6")
 	sun.light_energy = 1.15
 	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 220.0
+	sun.directional_shadow_max_distance = 120.0
+	sun.shadow_bias = 0.06
+	sun.shadow_normal_bias = 1.2
 	add_child(sun)
