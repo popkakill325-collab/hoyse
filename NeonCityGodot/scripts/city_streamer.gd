@@ -269,6 +269,9 @@ func _make_street_props(parent: Node3D, rng: RandomNumberGenerator, cx: int, cz:
 		var x := rng.randf_range(-205.0, 205.0)
 		var z := rng.randf_range(-205.0, 205.0)
 		_spawn_prop(parent, PROPS["pole"], Vector3(x, 0.0, z), 1.0)
+	for i in range(2):
+		var trash_pos := Vector3(rng.randf_range(-185.0, 185.0), 0.0, rng.randf_range(-185.0, 185.0))
+		_spawn_prop(parent, PROPS["trash"], trash_pos, 1.0)
 	if posmod(cz, 6) == 2:
 		_make_water(parent)
 

@@ -1,6 +1,6 @@
 # Neon City — Godot Edition
 
-A new Godot 4 project built from the Neon City browser game as a gameplay and art-direction reference. This is a separate implementation; the original HTML is not used at runtime.
+A new Godot 4 project built from the Neon City browser game as a gameplay and art-direction reference. The original HTML is not used at runtime.
 
 ## Run
 
@@ -18,13 +18,17 @@ A new Godot 4 project built from the Neon City browser game as a gameplay and ar
 - Space — handbrake
 - L — headlights
 
-## Current foundation
+## Implemented foundation
 
-- Arcade driving controller with a chase camera.
+- Arcade driving controller with a smooth chase camera.
 - Chunk streaming around the player.
 - Deterministic road grid and district-based building selection.
 - Curated Japanese GLB architecture and street props.
 - Separate HUD and world rendering.
 - Initial canal sections and atmospheric lighting.
 
-The project is intentionally isolated in this folder. The 16 curated GLB files are copied into the project asset tree from the repository's existing asset library; the original library remains untouched. The source HTML remains available as a reference and is not modified by this Godot rebuild.
+## Not ported yet
+
+Traffic AI, police pursuit, destruction/economy progression, vehicle garage and saving are planned gameplay systems, not fake buttons in the current foundation. See [DESIGN_NOTES.md](DESIGN_NOTES.md).
+
+The project is isolated in this folder. The 16 curated GLB files are copied into the project asset tree from the repository's existing asset library; the original library remains untouched.
