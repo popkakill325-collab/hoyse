@@ -420,6 +420,20 @@ func _make_block(
 		-CHUNK_SIZE * 0.5 + ROAD_STEP * (bz + 0.5)
 	)
 
+	# Full-size apartment slabs need two-lot parcels. Their imported GLB bounds
+	# are ~27–41 m wide, so forcing them into 20 m townhouse slots shrinks their
+	# height and breaks the intended real-world scale.
+	if district == "Apartments":
+		for z in [-27.0, 27.0]:
+			for x in [-27.0, 27.0]:
+				var lot := center + Vector3(x, 0.0, z)
+				var path := _pick_building(rng, district)
+				_spawn_building(
+					parent, collision_root, render_batches, path, lot,
+					Vector2(42.0, 42.0), 56.0, _facing_yaw(x, z), rng
+				)
+		return
+
 	if district == "Downtown":
 		# Four broad plots create a readable skyline without squeezing towers
 		# into residential-sized lots.
@@ -483,7 +497,7 @@ func _district_for(block_x: int, block_z: int) -> String:
 	if region < -0.52:
 		return "Old Town"
 	if region < -0.12:
-		return "Residential"
+		return "Apartments" if detail > 0.18 else "Residential"
 	if region < 0.24:
 		return "Commercial"
 	if region < 0.58:
@@ -506,7 +520,11 @@ func _pick_building(rng: RandomNumberGenerator, district: String) -> String:
 		"Residential":
 			pool = [
 				BUILDINGS["house_modern"], BUILDINGS["house_tile"],
-				BUILDINGS["wooden_apartment"], BUILDINGS["danchi_4"],
+				BUILDINGS["wooden_apartment"], BUILDINGS["mansion_5f"]
+			]
+		"Apartments":
+			pool = [
+				BUILDINGS["danchi_4"], BUILDINGS["danchi_5"],
 				BUILDINGS["danchi_5"], BUILDINGS["mansion_5f"]
 			]
 		"Commercial":
