@@ -155,16 +155,35 @@ func _make_roads(parent: Node3D, cx: int, cz: int) -> void:
 func _make_block(parent: Node3D, rng: RandomNumberGenerator, block_x: int, block_z: int, bx: int, bz: int) -> void:
 	var district := _district_for(block_x, block_z)
 	var center := Vector3(-CHUNK_SIZE * 0.5 + ROAD_STEP * (bx + 0.5), 0.0, -CHUNK_SIZE * 0.5 + ROAD_STEP * (bz + 0.5))
-	var offsets := [-34.0, 0.0, 34.0]
-	for z in offsets:
-		for x in offsets:
-			var lot := center + Vector3(x + rng.randf_range(-2.0, 2.0), 0.0, z + rng.randf_range(-2.0, 2.0))
-			var span := rng.randf_range(21.0, 27.0)
+
+	# Downtown plots are larger: high-rises need room to keep their real height
+	# instead of being crushed to fit the same tiny footprint as a detached house.
+	if district == "Downtown":
+		for z in [-27.0, 27.0]:
+			for x in [-27.0, 27.0]:
+				var lot := center + Vector3(x + rng.randf_range(-2.0, 2.0), 0.0, z + rng.randf_range(-2.0, 2.0))
+				var path := _pick_building(rng, district)
+				_spawn_building(parent, path, lot, Vector2(46.0, 46.0), 110.0, _facing_yaw(x, z), rng)
+		return
+
+	# Low-rise districts use smaller residential plots; detached houses must
+	# not be scaled to the same width as apartment blocks.
+	for z in [-34.0, 0.0, 34.0]:
+		for x in [-34.0, 0.0, 34.0]:
+			var lot := center + Vector3(x + rng.randf_range(-1.5, 1.5), 0.0, z + rng.randf_range(-1.5, 1.5))
 			var path := _pick_building(rng, district)
-			var max_height := 78.0 if district == "Downtown" else 48.0
-			if district == "Residential" or district == "Old Town":
-				max_height = 25.0
-			_spawn_building(parent, path, lot, Vector2(span, span), max_height, rng)
+			# Parking garages are deliberately scarce and only appear in commercial
+			# blocks, where their entrance can face the surrounding street.
+			if district == "Commercial" and rng.randf() < 0.045:
+				path = BUILDINGS["parking"]
+			_spawn_building(parent, path, lot, Vector2(29.0, 29.0), 52.0, _facing_yaw(x, z), rng)
+
+func _facing_yaw(x: float, z: float) -> float:
+	# GLB building fronts are authored toward local -Z. Turn that facade toward
+	# the nearest road edge of this block.
+	if absf(x) > absf(z):
+		return -PI * 0.5 if x > 0.0 else PI * 0.5
+	return PI if z > 0.0 else 0.0
 
 func _district_for(block_x: int, block_z: int) -> String:
 	# Block indices are chunk-relative; offset them so the four blocks around
@@ -198,9 +217,9 @@ func _pick_building(rng: RandomNumberGenerator, district: String) -> String:
 		"Residential":
 			pool = [BUILDINGS["house_modern"], BUILDINGS["house_tile"], BUILDINGS["wooden_apartment"], BUILDINGS["danchi_4"], BUILDINGS["danchi_5"], BUILDINGS["mansion_5f"]]
 		"Commercial":
-			pool = [BUILDINGS["shop"], BUILDINGS["tenant"], BUILDINGS["kanban_shop"], BUILDINGS["izakaya"], BUILDINGS["office"], BUILDINGS["parking"]]
+			pool = [BUILDINGS["shop"], BUILDINGS["tenant"], BUILDINGS["kanban_shop"], BUILDINGS["izakaya"], BUILDINGS["office"]]
 		"Downtown":
-			pool = [BUILDINGS["office"], BUILDINGS["mansion"], BUILDINGS["tower"], BUILDINGS["pencil"], BUILDINGS["tenant"], BUILDINGS["parking"]]
+			pool = [BUILDINGS["office"], BUILDINGS["mansion"], BUILDINGS["tower"], BUILDINGS["pencil"], BUILDINGS["tenant"]]
 		"Shrine":
 			pool = [BUILDINGS["japanese_house"], BUILDINGS["machiya"], BUILDINGS["shrine"], BUILDINGS["pagoda"], BUILDINGS["kura"]]
 		"Onsen":
@@ -209,23 +228,52 @@ func _pick_building(rng: RandomNumberGenerator, district: String) -> String:
 			pool = [BUILDINGS["house_modern"], BUILDINGS["machiya"], BUILDINGS["shop"], BUILDINGS["wooden_apartment"], BUILDINGS["warehouse"], BUILDINGS["mansion_5f"], BUILDINGS["ramen_shop"]]
 	return pool[rng.randi_range(0, pool.size() - 1)]
 
-func _spawn_building(parent: Node3D, path: String, local_pos: Vector3, footprint: Vector2, max_height: float, rng: RandomNumberGenerator) -> void:
+func _spawn_building(parent: Node3D, path: String, local_pos: Vector3, footprint: Vector2, max_height: float, yaw: float, rng: RandomNumberGenerator) -> void:
 	var packed := _load_model(path)
 	if packed == null:
 		return
 	var instance := packed.instantiate() as Node3D
 	if instance == null:
 		return
-	instance.rotation.y = float(rng.randi_range(0, 3)) * PI * 0.5
+	instance.rotation.y = yaw
 	parent.add_child(instance)
 	var bounds := _measure_bounds(instance, parent)
 	if bounds.size.x <= 0.001 or bounds.size.z <= 0.001 or bounds.size.y <= 0.001:
 		instance.queue_free()
 		return
-	var horizontal := maxf(bounds.size.x, bounds.size.z)
-	var fit_scale := minf(footprint.x / horizontal, max_height / bounds.size.y)
-	var scale := minf(fit_scale, 2.0)
+
+	var model_width := maxf(bounds.size.x, bounds.size.z)
+	var file_name := path.get_file().to_lower()
+	var is_house := file_name.contains("house") or file_name.contains("machiya") or file_name.contains("kura") or file_name.contains("cottage")
+	var is_highrise := file_name.contains("tower") or file_name.contains("mansion") or file_name.contains("office") or file_name.contains("tenant") or file_name.contains("pencil") or file_name.contains("danchi")
+	var is_parking := file_name.contains("parking")
+
+	# Match scale targets to the architectural class. Detached houses stay
+	# compact; tall buildings get a much wider plot so their height is preserved.
+	var target_width := 20.0
+	var max_scale := 1.45
+	if is_house:
+		target_width = 15.5
+		max_scale = 1.25
+	elif is_highrise:
+		target_width = 42.0
+		max_scale = 1.8
+	elif is_parking:
+		target_width = 30.0
+		max_scale = 1.45
+	else:
+		target_width = 22.0
+		max_scale = 1.35
+
+	var allowed_width := minf(footprint.x, target_width)
+	var fit_scale := allowed_width / model_width
+	# Height is an upper safety limit only; it must never shrink a skyscraper
+	# merely because its authored model is tall.
+	var scale := minf(fit_scale, max_scale)
+	if bounds.size.y * scale > max_height:
+		scale = minf(scale, max_height / bounds.size.y)
 	instance.scale = Vector3.ONE * scale
+
 	var center_x := bounds.position.x + bounds.size.x * 0.5
 	var center_z := bounds.position.z + bounds.size.z * 0.5
 	instance.position = local_pos + Vector3(-center_x * scale, -bounds.position.y * scale, -center_z * scale)
