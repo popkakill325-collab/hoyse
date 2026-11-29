@@ -41,7 +41,6 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:
 <div id="ov"><h1>NEON CITY</h1><p id="ot"></p><b>Тапни, чтобы ехать</b></div>
 <div id="shop"></div><div id="fps"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),mg=$('mm').getContext('2d');
 addEventListener('error',e=>{$('msg').textContent='Ошибка: '+e.message;$('msg').style.opacity=1});
@@ -155,47 +154,11 @@ function mkB(q){const[x,y,w,h,k,c,hh]=q,s2=q.s2||0,H=Math.max(6,hh*(1-.34*s2)),w
   if(!s2&&H>30)parts.push([x+w*.2,y+h*.25,10,10,H,4,'#aeb2c4',0],[x+w*.62,y+h*.55,8,8,H,3,'#8a8ea2',0])}
  else parts.push([x,y,w,h,0,H,wc2,0]);
  const[gw,gr,gn]=mkGeo(parts);q.ms=[];const gp=q.ch.group,by=q.bz;
- if(gw){const m=new THREE.Mesh(gw,WMS[q.st||0]);m.position.y=by;gp.add(m);q.ms.push(m)}if(gr){const m=new THREE.Mesh(gr,RMAT);m.position.y=by;gp.add(m);q.ms.push(m)}if(gn){const m=new THREE.Mesh(gn,NMAT);m.position.y=by;gp.add(m);q.ms.push(m)}if(!s2)attachCityAsset(q)}
-function rmB(q){if(q.assetRoot){q.ch.group.remove(q.assetRoot);q.assetRoot=null}q.assetTried=0;for(const m of q.ms||[]){q.ch.group.remove(m);m.geometry.dispose()}q.ms=[]}
+ if(gw){const m=new THREE.Mesh(gw,WMS[q.st||0]);m.position.y=by;gp.add(m);q.ms.push(m)}if(gr){const m=new THREE.Mesh(gr,RMAT);m.position.y=by;gp.add(m);q.ms.push(m)}if(gn){const m=new THREE.Mesh(gn,NMAT);m.position.y=by;gp.add(m);q.ms.push(m)}}
+function rmB(q){for(const m of q.ms||[]){q.ch.group.remove(m);m.geometry.dispose()}q.ms=[]}
 const PD=[[[2,30,2,'#555a7a',15],[8,2,3,'#ffe9a0',31,1]],[[3,6,3,'#d63a3a',3],[4,1.6,4,'#e86a6a',6.4]],[[5,6,5,'#4a5a50',3],[6,1.2,6,'#2a332e',6.4]],[[4,8,3,'#2a9de0',4],[3,4.5,3.4,'#9ff6ff',4.8,1]]];
 let STEX;function sprTex(){if(STEX)return STEX;const c=mc(128,40),x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,128,40);x.fillStyle='#ffd400';x.fillRect(3,3,122,34);x.fillStyle='#14161f';x.font='bold 22px monospace';x.textAlign='center';x.fillText('МАГАЗИН',64,28);STEX=new THREE.CanvasTexture(c);STEX.magFilter=STEX.minFilter=THREE.NearestFilter;return STEX}
 const roofsC=['#c0392b','#2e6fb7','#d98a2b','#7a4fb8','#2a9d8f','#b5651d'];
-const CITY_ASSET_URLS={
- machiya_house:'https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/machiya_house.glb',
- tb_house_modern_2f_01:'https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_house_modern_2f_01.glb',
- tb_house_tile_2f_01:'https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_house_tile_2f_01.glb',
- tb_danchi_4f_01:'https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_4f_01.glb',
- tb_danchi_5f_01:'https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_danchi_5f_01.glb',
- tb_shop_house_3f_01:'https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_shop_house_3f_01.glb',
- tb_tenant_building_7f_01:'https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_tenant_building_7f_01.glb',
- tb_mansion_10f_01:'https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_mansion_10f_01.glb',
- tb_office_building_8f_01:'https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_office_building_8f_01.glb',
- tb_tower_mansion_24f_01:'https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_tower_mansion_24f_01.glb'
-};
-const CITY_GLTF=THREE.GLTFLoader?new THREE.GLTFLoader():null,CITY_ASSET_CACHE=new Map(),CITY_ASSET_PENDING=new Map();
-function loadCityAsset(name){
- if(!CITY_GLTF)return Promise.resolve(null);
- if(CITY_ASSET_CACHE.has(name))return Promise.resolve(CITY_ASSET_CACHE.get(name));
- if(CITY_ASSET_PENDING.has(name))return CITY_ASSET_PENDING.get(name);
- const promise=new Promise(resolve=>CITY_GLTF.load(CITY_ASSET_URLS[name],g=>{CITY_ASSET_CACHE.set(name,g.scene);resolve(g.scene)},undefined,e=>{console.warn('Neon City asset load failed:',name,e);CITY_ASSET_CACHE.set(name,null);resolve(null)}));
- CITY_ASSET_PENDING.set(name,promise);return promise;
-}
-function attachCityAsset(q){
- if(!q.assetName||q.assetTried||q.s2||!THREE.GLTFLoader)return;
- q.assetTried=1;
- loadCityAsset(q.assetName).then(source=>{
-  if(!source||q.dead||!q.ch||!CK.has(ckey(q.ch.cx,q.ch.cy)))return;
-  const root=source.clone(true),box=new THREE.Box3().setFromObject(root),size=new THREE.Vector3();box.getSize(size);
-  if(size.x<.001||size.y<.001||size.z<.001)return;
-  const scale=Math.min(q[2]*.86/size.x,q[3]*.86/size.z);
-  root.scale.setScalar(scale);root.updateMatrixWorld(true);
-  const fit=new THREE.Box3().setFromObject(root),center=new THREE.Vector3();fit.getCenter(center);
-  root.position.set(q[0]+q[2]/2-center.x,q.bz-fit.min.y,q[1]+q[3]/2-center.z);
-  root.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true;o.userData.sharedAsset=1}});
-  q.ch.group.add(root);q.assetRoot=root;
-  for(const m of q.ms||[])m.visible=false;
- });
-}
 function genChunk(cx,cy){
  const r=rng(Math.imul(cx*73856093^cy*19349663,1)^seed),ri=(a,b)=>Math.floor(a+r()*(b-a+1)),pk=a=>a[ri(0,a.length-1)];
  const ox=cx*CH-MGN,oy=cy*CH-MGN,W=CH+2*MGN,cvs=mc(W*DEN,W*DEN),g=cvs.getContext('2d');g.setTransform(DEN,0,0,DEN,-ox*DEN,-oy*DEN);
@@ -206,7 +169,7 @@ function genChunk(cx,cy){
  for(const a of xl)for(let p=oy;p<oy+W;p+=20){if(yl.some(b=>Math.abs(p+5-b.y)<b.rw+8))continue;g.fillStyle=isHw(a.i)?'#d8dcee':'#e0b83a';if(!isHw(a.i))g.fillRect(a.x-1,p,2,10);g.fillStyle='#d8dcee';if(a.rw>30){g.fillRect(a.x-a.rw+3,p,1,10);g.fillRect(a.x+a.rw-4,p,1,10);g.fillRect(a.x-20,p,1,10);g.fillRect(a.x+20,p,1,10)}}
  for(const b of yl)for(let p=ox;p<ox+W;p+=20){if(xl.some(a=>Math.abs(p+5-a.x)<a.rw+8))continue;g.fillStyle=isHw(b.i)?'#d8dcee':'#e0b83a';if(!isHw(b.i))g.fillRect(p,b.y-1,10,2);g.fillStyle='#d8dcee';if(b.rw>30){g.fillRect(p,b.y-b.rw+3,10,1);g.fillRect(p,b.y+b.rw-4,10,1);g.fillRect(p,b.y-20,10,1);g.fillRect(p,b.y+20,10,1)}}
  g.fillStyle='#d8dcee';for(const a of xl)for(const b of yl){for(let o=-b.rw+5;o<b.rw-5;o+=6){g.fillRect(a.x+a.rw+3,b.y+o,6,3);g.fillRect(a.x-a.rw-9,b.y+o,6,3)}for(let o=-a.rw+5;o<a.rw-5;o+=6){g.fillRect(a.x+o,b.y+b.rw+3,3,6);g.fillRect(a.x+o,b.y-b.rw-9,3,6)}}
- const rect=(x,y,w,h,kind,col,hh,st)=>{const q=[x,y,w,h,kind,col,hh];q.st=st||0;q.bz=(gh(x,y)+gh(x+w,y)+gh(x,y+h)+gh(x+w,y+h)+gh(x+w/2,y+h/2))/5;q.z0=q.bz-25;q.z1=q.bz+(hh||0);if(kind=='h'&&r()<.72)q.assetName=pk(['machiya_house','tb_house_modern_2f_01','tb_house_tile_2f_01']);else if(kind=='b'&&r()<.48)q.assetName=pk(['tb_danchi_4f_01','tb_danchi_5f_01','tb_shop_house_3f_01','tb_tenant_building_7f_01']);else if(kind=='t'&&r()<.72)q.assetName=pk(['tb_mansion_10f_01','tb_office_building_8f_01','tb_tower_mansion_24f_01']);if(kind!='n')q.hp0=q.hp=kind=='c'?(hh>=16?150:40):Math.round(50+Math.sqrt(w*h)*hh*.015);ch.rects.push(q);return q};
+ const rect=(x,y,w,h,kind,col,hh,st)=>{const q=[x,y,w,h,kind,col,hh];q.st=st||0;q.bz=(gh(x,y)+gh(x+w,y)+gh(x,y+h)+gh(x+w,y+h)+gh(x+w/2,y+h/2))/5;q.z0=q.bz-25;q.z1=q.bz+(hh||0);if(kind!='n')q.hp0=q.hp=kind=='c'?(hh>=16?150:40):Math.round(50+Math.sqrt(w*h)*hh*.015);ch.rects.push(q);return q};
  const tree=(x,y)=>{g.fillStyle='rgba(0,0,0,.28)';g.fillRect(x-5,y-1,13,10);ch.tr.push([x|0,y|0])};
  const roof=(x,y,w,h,c)=>{g.fillStyle='rgba(0,0,0,.3)';g.fillRect(x+5,y+6,w,h);g.fillStyle=sh(c,-80);g.fillRect(x,y,w,h);g.fillStyle=c;g.fillRect(x,y,w-4,h-4);g.fillStyle=sh(c,30);g.fillRect(x,y,w-4,1);g.fillRect(x,y,1,h-4);
   const na=ri(1,4);for(let n=0;n<na;n++){const ax=x+ri(4,Math.max(4,w-18)),ay=y+ri(4,Math.max(4,h-18));g.fillStyle='#b8bccc';g.fillRect(ax,ay,9,9);g.fillStyle='#6a6e84';g.fillRect(ax+1,ay+1,7,7);g.fillStyle='#d8dcee';g.fillRect(ax+3,ay+3,3,3)}};
@@ -267,7 +230,7 @@ function genChunk(cx,cy){
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:sprTex(),fog:false}));sp.scale.set(52,16,1);sp.position.set(s2.x,78+gh(s2.x,s2.y),s2.y);ch.group.add(sp)}
  return ch}
 function loadChunk(cx,cy){const ch=genChunk(cx,cy);CK.set(ckey(cx,cy),ch);sc.add(ch.group);for(const s2 of ch.shops)SHOPS.push(s2);for(const rp of ch.ramps)RAMPS.push(rp)}
-function unloadChunk(ch){for(const rp of ch.ramps){const i=RAMPS.indexOf(rp);if(i>=0)RAMPS.splice(i,1)}sc.remove(ch.group);ch.group.traverse(o=>{if(o.geometry&&!o.userData.sharedAsset)o.geometry.dispose()});ch.tex.dispose();for(const s2 of ch.shops){const i=SHOPS.indexOf(s2);if(i>=0)SHOPS.splice(i,1)}CK.delete(ckey(ch.cx,ch.cy));ch.cvs.width=1}
+function unloadChunk(ch){for(const rp of ch.ramps){const i=RAMPS.indexOf(rp);if(i>=0)RAMPS.splice(i,1)}sc.remove(ch.group);ch.group.traverse(o=>{if(o.geometry)o.geometry.dispose()});ch.tex.dispose();for(const s2 of ch.shops){const i=SHOPS.indexOf(s2);if(i>=0)SHOPS.splice(i,1)}CK.delete(ckey(ch.cx,ch.cy));ch.cvs.width=1}
 function stream(all){const pcx=Math.floor(P.x/CH),pcy=Math.floor(P.y/CH);let made=0;
  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!CK.has(ckey(pcx+dx,pcy+dy))){if(made&&!all)continue;loadChunk(pcx+dx,pcy+dy);made++}}
  for(const ch of[...CK.values()])if(Math.abs(ch.cx-pcx)>2||Math.abs(ch.cy-pcy)>2)unloadChunk(ch)}
