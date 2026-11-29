@@ -1,9 +1,6 @@
 extends SceneTree
 
-const SCAN_ROOTS := [
-	"res://assets/buildings",
-	"res://assets/props"
-]
+const SCAN_ROOTS := ["res://assets/buildings", "res://assets/props"]
 const SUSPICIOUS_TOKENS := [
 	"fan", "vent", "hvac", "aircon", "air_condition", "turbine",
 	"exhaust", "duct", "roof", "unit", "cooler"
@@ -69,31 +66,21 @@ func _collect_model_files(directory: String, output: Array[String]) -> void:
 func _audit_model(path: String) -> void:
 	var packed := ResourceLoader.load(path) as PackedScene
 	if packed == null:
-		_asset_results.append({
-			"path": path,
-			"error": "Could not load as PackedScene"
-		})
+		_asset_results.append({"path": path, "error": "Could not load as PackedScene"})
 		return
 
 	var instance := packed.instantiate()
 	if instance == null:
-		_asset_results.append({
-			"path": path,
-			"error": "PackedScene instantiate failed"
-		})
+		_asset_results.append({"path": path, "error": "PackedScene instantiate failed"})
 		return
 
 	var mesh_records: Array[Dictionary] = []
 	var flagged_nodes: Array[Dictionary] = []
-	var aggregate := AABB()
-	var has_bounds := false
-	_walk_nodes(instance, Transform3D.IDENTITY, "", mesh_records, flagged_nodes, aggregate, has_bounds)
-
-	var dimensions := Vector3.ZERO
-	var bounds_position := Vector3.ZERO
-	if has_bounds:
-		dimensions = aggregate.size
-		bounds_position = aggregate.position
+	var scan := _walk_nodes(instance, Transform3D.IDENTITY, "", mesh_records, flagged_nodes)
+	var bounds: AABB = scan.get("bounds", AABB())
+	var has_bounds: bool = scan.get("has_bounds", false)
+	var dimensions := bounds.size if has_bounds else Vector3.ZERO
+	var origin := bounds.position if has_bounds else Vector3.ZERO
 
 	_asset_results.append({
 		"path": path,
@@ -104,9 +91,9 @@ func _audit_model(path: String) -> void:
 			"z": snappedf(dimensions.z, 0.001)
 		},
 		"bounds_origin": {
-			"x": snappedf(bounds_position.x, 0.001),
-			"y": snappedf(bounds_position.y, 0.001),
-			"z": snappedf(bounds_position.z, 0.001)
+			"x": snappedf(origin.x, 0.001),
+			"y": snappedf(origin.y, 0.001),
+			"z": snappedf(origin.z, 0.001)
 		},
 		"mesh_count": mesh_records.size(),
 		"flagged_nodes": flagged_nodes,
@@ -119,38 +106,30 @@ func _walk_nodes(
 	parent_transform: Transform3D,
 	parent_path: String,
 	mesh_records: Array[Dictionary],
-	flagged_nodes: Array[Dictionary],
-	aggregate: AABB,
-	has_bounds: bool
-) -> void:
+	flagged_nodes: Array[Dictionary]
+) -> Dictionary:
 	var node_transform := parent_transform
 	if node is Node3D:
 		node_transform = parent_transform * (node as Node3D).transform
-
 	var node_path := node.name if parent_path.is_empty() else parent_path.path_join(node.name)
+
+	var aggregate := AABB()
+	var has_bounds := false
 
 	if node is MeshInstance3D:
 		var mesh_node := node as MeshInstance3D
 		if mesh_node.mesh != null:
-			var local_bounds := mesh_node.get_aabb()
-			var model_bounds := node_transform * local_bounds
+			var model_bounds: AABB = node_transform * mesh_node.get_aabb()
 			mesh_records.append({
 				"node": node_path,
 				"mesh_resource": mesh_node.mesh.resource_name,
 				"mesh_type": mesh_node.mesh.get_class(),
 				"surfaces": mesh_node.mesh.get_surface_count(),
-				"dimensions": {
-					"x": snappedf(model_bounds.size.x, 0.001),
-					"y": snappedf(model_bounds.size.y, 0.001),
-					"z": snappedf(model_bounds.size.z, 0.001)
-				},
+				"dimensions": _vector_to_dict(model_bounds.size),
 				"material_names": _get_material_names(mesh_node)
 			})
-			if has_bounds:
-				aggregate = aggregate.merge(model_bounds)
-			else:
-				aggregate = model_bounds
-				has_bounds = true
+			aggregate = model_bounds
+			has_bounds = true
 
 			var lowered := node_path.to_lower()
 			var matched: Array[String] = []
@@ -161,19 +140,27 @@ func _walk_nodes(
 				flagged_nodes.append({
 					"node": node_path,
 					"matched_tokens": matched,
-					"dimensions": {
-						"x": snappedf(model_bounds.size.x, 0.001),
-						"y": snappedf(model_bounds.size.y, 0.001),
-						"z": snappedf(model_bounds.size.z, 0.001)
-					}
+					"dimensions": _vector_to_dict(model_bounds.size)
 				})
 
 	for child in node.get_children():
-		_walk_nodes(child, node_transform, node_path, mesh_records, flagged_nodes, aggregate, has_bounds)
-		# The recursive call owns its aggregate copy, so merge the child's
-		# collected mesh AABBs from its records to keep the parent aggregate correct.
-		var child_records_start := mesh_records.size()
-		# (No action needed here; the final bounds are reconstructed below.)
+		var child_scan := _walk_nodes(child, node_transform, node_path, mesh_records, flagged_nodes)
+		if child_scan.get("has_bounds", false):
+			var child_bounds: AABB = child_scan["bounds"]
+			if has_bounds:
+				aggregate = aggregate.merge(child_bounds)
+			else:
+				aggregate = child_bounds
+				has_bounds = true
+
+	return {"bounds": aggregate, "has_bounds": has_bounds}
+
+func _vector_to_dict(value: Vector3) -> Dictionary:
+	return {
+		"x": snappedf(value.x, 0.001),
+		"y": snappedf(value.y, 0.001),
+		"z": snappedf(value.z, 0.001)
+	}
 
 func _get_material_names(mesh_node: MeshInstance3D) -> Array[String]:
 	var names: Array[String] = []
