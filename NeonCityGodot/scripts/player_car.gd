@@ -1,12 +1,12 @@
 extends CharacterBody3D
 
-const MAX_SPEED := 47.0
+const MAX_SPEED := 62.0
 const REVERSE_SPEED := 13.0
-const ACCELERATION := 25.0
-const BRAKE_FORCE := 38.0
-const COAST_DRAG := 4.0
-const STEER_RATE := 3.2
-const TURN_RATE := 1.55
+const ACCELERATION := 38.0
+const BRAKE_FORCE := 48.0
+const COAST_DRAG := 2.6
+const STEER_RATE := 4.2
+const TURN_RATE := 1.75
 
 var speed := 0.0
 var steering := 0.0
