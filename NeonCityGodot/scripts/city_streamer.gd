@@ -456,7 +456,7 @@ func _make_block(
 			var path: String = BUILDINGS["parking"] if slot == parking_slot else _pick_building(rng, district)
 			var yaw := _facing_yaw(x, z)
 			_spawn_building(
-				parent, collision_root, path, lot,
+				parent, collision_root, render_batches, path, lot,
 				footprint, 56.0, yaw, rng
 			)
 			slot += 1
