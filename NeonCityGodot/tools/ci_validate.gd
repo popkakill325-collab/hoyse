@@ -2,6 +2,7 @@ extends SceneTree
 
 const VALIDATION_FRAMES := 240
 const REQUIRED_CHUNKS := 9
+const REQUIRED_BUILDING_COUNT := 1600
 
 func _initialize() -> void:
 	call_deferred("_run_validation")
@@ -63,6 +64,15 @@ func _run_validation() -> void:
 
 	if batches.is_empty() or building_instance_count == 0:
 		push_error("CI validation: no GPU-instanced buildings were generated")
+		game_instance.queue_free()
+		quit(1)
+		return
+
+	if building_instance_count < REQUIRED_BUILDING_COUNT:
+		push_error("CI validation: expected at least %d buildings in the loaded test area, got %d" % [
+			REQUIRED_BUILDING_COUNT,
+			building_instance_count
+		])
 		game_instance.queue_free()
 		quit(1)
 		return
