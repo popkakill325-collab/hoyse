@@ -172,8 +172,9 @@ const CITY_ASSET_URLS={
  tb_office_building_8f_01:'https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_office_building_8f_01.glb',
  tb_tower_mansion_24f_01:'https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_tower_mansion_24f_01.glb'
 };
-const CITY_GLTF=new THREE.GLTFLoader(),CITY_ASSET_CACHE=new Map(),CITY_ASSET_PENDING=new Map();
+const CITY_GLTF=THREE.GLTFLoader?new THREE.GLTFLoader():null,CITY_ASSET_CACHE=new Map(),CITY_ASSET_PENDING=new Map();
 function loadCityAsset(name){
+ if(!CITY_GLTF)return Promise.resolve(null);
  if(CITY_ASSET_CACHE.has(name))return Promise.resolve(CITY_ASSET_CACHE.get(name));
  if(CITY_ASSET_PENDING.has(name))return CITY_ASSET_PENDING.get(name);
  const promise=new Promise(resolve=>CITY_GLTF.load(CITY_ASSET_URLS[name],g=>{CITY_ASSET_CACHE.set(name,g.scene);resolve(g.scene)},undefined,e=>{console.warn('Neon City asset load failed:',name,e);CITY_ASSET_CACHE.set(name,null);resolve(null)}));
