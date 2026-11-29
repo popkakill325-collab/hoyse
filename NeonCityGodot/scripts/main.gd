@@ -28,11 +28,20 @@ func _ready() -> void:
 func _setup_environment() -> void:
 	var world := WorldEnvironment.new()
 	var environment := Environment.new()
-	environment.background_mode = Environment.BG_COLOR
-	environment.background_color = Color("#91b6c4")
-	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color("#b7c9d0")
-	environment.ambient_light_energy = 0.72
+	var sky := Sky.new()
+	var sky_material := ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color("#587b96")
+	sky_material.sky_horizon_color = Color("#e5d1b3")
+	sky_material.ground_bottom_color = Color("#454f52")
+	sky_material.ground_horizon_color = Color("#aab5ac")
+	sky_material.sun_angle_max = 12.0
+	sky_material.sun_curve = 0.12
+	sky.sky_material = sky_material
+	environment.background_mode = Environment.BG_SKY
+	environment.sky = sky
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	environment.reflected_light_source = Environment.REFLECTION_SOURCE_BG
+	environment.ambient_light_energy = 0.62
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	# Forward+ screen-space effects add contact depth and restrained reflections
 	# without replacing authored materials or using expensive real-time GI.
