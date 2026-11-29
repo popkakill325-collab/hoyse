@@ -37,5 +37,5 @@ jobs:
       - name: Import all project resources
         run: godot --headless --editor --path NeonCityGodot --import --quit
 
-      - name: Launch world and validate runtime scripts
-        run: godot --headless --path NeonCityGodot --quit-after 180
+      - name: Run streamed-city startup validation
+        run: godot --headless --path NeonCityGodot --script res://tools/ci_validate.gd
