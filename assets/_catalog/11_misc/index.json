@@ -1,0 +1,68 @@
+{
+  "category": "11_misc",
+  "title": "Прочий реквизит",
+  "description": "Модели, которые не попали в основные категории.",
+  "count": 5,
+  "models": [
+    {
+      "name": "cat_statue",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/cat_statue.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/cat_statue.glb",
+      "category": "11_misc",
+      "displayNameRu": "Кот статуя",
+      "variantGroup": "cat_statue",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "rope_bell",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/rope_bell.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/rope_bell.glb",
+      "category": "11_misc",
+      "displayNameRu": "Верёвка колокольчик",
+      "variantGroup": "rope_bell",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "chopsticks_rest",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/chopsticks_rest.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/chopsticks_rest.glb",
+      "category": "11_misc",
+      "displayNameRu": "Палочки подставка",
+      "variantGroup": "chopsticks_rest",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "lucky_cat",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/lucky_cat.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/lucky_cat.glb",
+      "category": "11_misc",
+      "displayNameRu": "Счастливый кот",
+      "variantGroup": "lucky_cat",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "knife_block",
+      "pack": "SushiCounter_v1.0",
+      "path": "assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/knife_block.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/SushiCounter_v1.0/SushiCounter_v1.0/GLB/knife_block.glb",
+      "category": "11_misc",
+      "displayNameRu": "Нож подставка",
+      "variantGroup": "knife_block",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "modelCount": 343,
+  "categories": [
+    {
+      "id": "01_buildings",
+      "title": "Здания и городская архитектура",
+      "count": 62,
+      "index": "01_buildings/index.json"
+    },
+    {
+      "id": "02_landmarks_shrines",
+      "title": "Ориентиры, храмы и мосты",
+      "count": 31,
+      "index": "02_landmarks_shrines/index.json"
+    },
+    {
+      "id": "03_street_props",
+      "title": "Уличная инфраструктура и декор",
+      "count": 7,
+      "index": "03_street_props/index.json"
+    },
+    {
+      "id": "04_lighting_signage",
+      "title": "Освещение и вывески",
+      "count": 24,
+      "index": "04_lighting_signage/index.json"
+    },
+    {
+      "id": "05_nature",
+      "title": "Растительность и ландшафт",
+      "count": 27,
+      "index": "05_nature/index.json"
+    },
+    {
+      "id": "06_onsen",
+      "title": "Онсэн и курорт",
+      "count": 28,
+      "index": "06_onsen/index.json"
+    },
+    {
+      "id": "07_food_commerce",
+      "title": "Еда, магазины и торговые точки",
+      "count": 53,
+      "index": "07_food_commerce/index.json"
+    },
+    {
+      "id": "08_interiors",
+      "title": "Мебель и интерьер",
+      "count": 19,
+      "index": "08_interiors/index.json"
+    },
+    {
+      "id": "09_transport",
+      "title": "Транспорт",
+      "count": 9,
+      "index": "09_transport/index.json"
+    },
+    {
+      "id": "10_lod_modular",
+      "title": "LOD и модульные элементы",
+      "count": 78,
+      "index": "10_lod_modular/index.json"
+    },
+    {
+      "id": "11_misc",
+      "title": "Прочий реквизит",
+      "count": 5,
+      "index": "11_misc/index.json"
+    }
+  ]
+}
