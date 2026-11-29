@@ -54,16 +54,23 @@ func _run_validation() -> void:
 		quit(1)
 		return
 
-	var buildings := city.find_children("Building_*", "Node3D", true, false)
-	if buildings.is_empty():
-		push_error("CI validation: no building scenes were generated")
+	var batches := city.find_children("Buildings_*", "MultiMeshInstance3D", true, false)
+	var building_instance_count := 0
+	for batch_node in batches:
+		var batch := batch_node as MultiMeshInstance3D
+		if batch.multimesh != null:
+			building_instance_count += batch.multimesh.visible_instance_count
+
+	if batches.is_empty() or building_instance_count == 0:
+		push_error("CI validation: no GPU-instanced buildings were generated")
 		game_instance.queue_free()
 		quit(1)
 		return
 
-	print("CI VALIDATION PASSED: %d chunks, %d buildings, all city assets loaded" % [
+	print("CI VALIDATION PASSED: %d chunks, %d buildings in %d GPU batches, all city assets loaded" % [
 		chunk_count,
-		buildings.size()
+		building_instance_count,
+		batches.size()
 	])
 	game_instance.queue_free()
 	await process_frame
