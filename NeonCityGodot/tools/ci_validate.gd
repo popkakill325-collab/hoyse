@@ -74,4 +74,5 @@ func _run_validation() -> void:
 	])
 	game_instance.queue_free()
 	await process_frame
+	await process_frame
 	quit(0)
