@@ -5,6 +5,11 @@ const ROAD_STEP := 120.0
 const LOAD_RADIUS := 1
 const UNLOAD_RADIUS := 2
 
+# Chunk contents are built over several frames instead of instantiating hundreds
+# of imported scenes in one frame.
+const MAX_BLOCKS_PER_FRAME := 2
+const BUILD_BUDGET_USEC := 3000
+
 const BUILDINGS := {
 	"machiya": "res://assets/buildings/machiya_house.glb",
 	"kura": "res://assets/buildings/storehouse_kura.glb",
@@ -32,18 +37,28 @@ const BUILDINGS := {
 	"shrine": "res://assets/buildings/shrine_hall.glb",
 	"pagoda": "res://assets/buildings/pagoda.glb"
 }
+
 var _player: Node3D
 var _chunks: Dictionary = {}
+var _chunk_collision_roots: Dictionary = {}
+var _chunk_jobs: Array[Dictionary] = []
 var _model_cache: Dictionary = {}
-var _last_center := Vector2i(99999, 99999)
+var _model_bounds_cache: Dictionary = {}
+var _pending_model_loads: Array[String] = []
+var _failed_model_paths: Array[String] = []
+var _models_ready := false
+var _model_load_total := 0
+
 var _district_noise := FastNoiseLite.new()
 var _district_detail_noise := FastNoiseLite.new()
 var district_name := "Residential"
+var asset_load_progress := 0.0
 
 var road_material: StandardMaterial3D
 var sidewalk_material: StandardMaterial3D
 var ground_material: StandardMaterial3D
 var marking_material: StandardMaterial3D
+
 
 func _ready() -> void:
 	_district_noise.seed = 481516
@@ -52,67 +67,224 @@ func _ready() -> void:
 	_district_noise.fractal_type = FastNoiseLite.FRACTAL_FBM
 	_district_noise.fractal_octaves = 3
 	_district_noise.fractal_gain = 0.52
+
 	_district_detail_noise.seed = 90210
 	_district_detail_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
 	_district_detail_noise.frequency = 0.29
 	_district_detail_noise.fractal_octaves = 2
+
 	road_material = _mat(Color("#424b55"), 0.0, 0.92)
 	sidewalk_material = _mat(Color("#a8a9a0"), 0.0, 0.9)
 	ground_material = _mat(Color("#89978a"), 0.0, 1.0)
 	marking_material = _mat(Color("#e5d9ad"), 0.0, 0.8)
 
+	_start_model_loading()
+
+
 func set_player(value: Node3D) -> void:
 	_player = value
+
 
 func _process(_delta: float) -> void:
 	if _player == null:
 		return
-	var center := Vector2i(floori(_player.global_position.x / CHUNK_SIZE), floori(_player.global_position.z / CHUNK_SIZE))
-	_last_center = center
-	var world_block_x := floori(_player.global_position.x / ROAD_STEP)
-	var world_block_z := floori(_player.global_position.z / ROAD_STEP)
+
+	var player_position := _player.global_position
+	var center := Vector2i(
+		floori(player_position.x / CHUNK_SIZE),
+		floori(player_position.z / CHUNK_SIZE)
+	)
+	var world_block_x := floori(player_position.x / ROAD_STEP)
+	var world_block_z := floori(player_position.z / ROAD_STEP)
 	district_name = _district_for(world_block_x, world_block_z)
-	var missing: Array[Vector2i] = []
+
+	# Roads and terrain appear immediately. Heavy GLB buildings wait for their
+	# threaded resource loads, then enter the world in a small frame budget.
+	_sync_chunks(center)
+	if not _models_ready:
+		_poll_model_loading()
+		return
+
+	_process_chunk_jobs(player_position)
+
+
+func _start_model_loading() -> void:
+	var unique_paths: Array[String] = []
+	for path_variant in BUILDINGS.values():
+		var model_path: String = str(path_variant)
+		if not unique_paths.has(model_path):
+			unique_paths.append(model_path)
+
+	_model_load_total = unique_paths.size()
+	for model_path in unique_paths:
+		var request_error := ResourceLoader.load_threaded_request(
+			model_path,
+			"PackedScene",
+			true
+		)
+		if request_error == OK or request_error == ERR_BUSY:
+			_pending_model_loads.append(model_path)
+		else:
+			_failed_model_paths.append(model_path)
+			_model_cache[model_path] = null
+			push_warning("City: couldn't request model %s (error %d)" % [
+				model_path,
+				request_error
+			])
+
+	if _pending_model_loads.is_empty():
+		_models_ready = true
+		asset_load_progress = 1.0
+
+
+func _poll_model_loading() -> void:
+	var still_loading: Array[String] = []
+	var completed := _model_load_total - _pending_model_loads.size()
+
+	for model_path in _pending_model_loads:
+		var status := ResourceLoader.load_threaded_get_status(model_path)
+		if status == ResourceLoader.THREAD_LOAD_LOADED:
+			var resource := ResourceLoader.load_threaded_get(model_path)
+			var packed := resource as PackedScene
+			if packed == null:
+				_model_cache[model_path] = null
+				_failed_model_paths.append(model_path)
+				push_warning("City: imported model is not a PackedScene: %s" % model_path)
+			else:
+				_model_cache[model_path] = packed
+			completed += 1
+		elif status == ResourceLoader.THREAD_LOAD_FAILED or status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			_model_cache[model_path] = null
+			_failed_model_paths.append(model_path)
+			completed += 1
+			push_warning("City: threaded model load failed: %s" % model_path)
+		else:
+			still_loading.append(model_path)
+
+	_pending_model_loads = still_loading
+	asset_load_progress = 1.0 if _model_load_total == 0 else float(completed) / float(_model_load_total)
+	if _pending_model_loads.is_empty():
+		_models_ready = true
+		asset_load_progress = 1.0
+		print("City assets ready: %d loaded, %d failed" % [
+			_model_cache.size() - _failed_model_paths.size(),
+			_failed_model_paths.size()
+		])
+
+
+func _sync_chunks(center: Vector2i) -> void:
 	for z in range(center.y - LOAD_RADIUS, center.y + LOAD_RADIUS + 1):
 		for x in range(center.x - LOAD_RADIUS, center.x + LOAD_RADIUS + 1):
 			var key := Vector2i(x, z)
 			if not _chunks.has(key):
-				missing.append(key)
-	missing.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
-		var da := Vector2(a.x - center.x, a.y - center.y).length_squared()
-		var db := Vector2(b.x - center.x, b.y - center.y).length_squared()
-		return da < db
-	)
-	if not missing.is_empty():
-		_generate_chunk(missing[0].x, missing[0].y, center)
+				_generate_chunk(x, z)
+
 	var unload_keys: Array[Vector2i] = []
-	for key in _chunks.keys():
+	for key_variant in _chunks.keys():
+		var key: Vector2i = key_variant
 		if abs(key.x - center.x) > UNLOAD_RADIUS or abs(key.y - center.y) > UNLOAD_RADIUS:
 			unload_keys.append(key)
-	for key in unload_keys:
-		_chunks[key].queue_free()
-		_chunks.erase(key)
 
-func _generate_chunk(cx: int, cz: int, center: Vector2i) -> void:
+	for key in unload_keys:
+		var old_chunk: Node3D = _chunks[key]
+		old_chunk.queue_free()
+		_chunks.erase(key)
+		_chunk_collision_roots.erase(key)
+
+	if not unload_keys.is_empty():
+		var retained_jobs: Array[Dictionary] = []
+		for job in _chunk_jobs:
+			var job_key: Vector2i = job["chunk_key"]
+			if not unload_keys.has(job_key):
+				retained_jobs.append(job)
+		_chunk_jobs = retained_jobs
+
+
+func _generate_chunk(cx: int, cz: int) -> void:
 	var key := Vector2i(cx, cz)
 	if _chunks.has(key):
 		return
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash(key) ^ 0x4E454F4E
+
 	var chunk := Node3D.new()
 	chunk.name = "Chunk_%d_%d" % [cx, cz]
 	chunk.position = Vector3(cx * CHUNK_SIZE, 0.0, cz * CHUNK_SIZE)
 	add_child(chunk)
 	_chunks[key] = chunk
 
-	_make_ground(chunk)
+	# A single static body owns all building and ground collision shapes in
+	# this chunk. This avoids creating a separate PhysicsBody3D for every house.
+	var collision_root := StaticBody3D.new()
+	collision_root.name = "ChunkCollision"
+	chunk.add_child(collision_root)
+	_chunk_collision_roots[key] = collision_root
+
+	_make_ground(chunk, collision_root)
 	_make_roads(chunk, cx, cz)
 
 	for bz in range(4):
 		for bx in range(4):
-			_make_block(chunk, rng, cx * 4 + bx, cz * 4 + bz, bx, bz)
+			var local_center := Vector3(
+				-CHUNK_SIZE * 0.5 + ROAD_STEP * (bx + 0.5),
+				0.0,
+				-CHUNK_SIZE * 0.5 + ROAD_STEP * (bz + 0.5)
+			)
+			var world_center := Vector3(
+				cx * CHUNK_SIZE + local_center.x,
+				0.0,
+				cz * CHUNK_SIZE + local_center.z
+			)
+			_chunk_jobs.append({
+				"chunk_key": key,
+				"block_x": cx * 4 + bx,
+				"block_z": cz * 4 + bz,
+				"local_x": bx,
+				"local_z": bz,
+				"world_position": world_center
+			})
 
-func _make_ground(parent: Node3D) -> void:
+
+func _process_chunk_jobs(player_position: Vector3) -> void:
+	if _chunk_jobs.is_empty():
+		return
+
+	_chunk_jobs.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var pos_a: Vector3 = a["world_position"]
+		var pos_b: Vector3 = b["world_position"]
+		return pos_a.distance_squared_to(player_position) < pos_b.distance_squared_to(player_position)
+	)
+
+	var started_usec := Time.get_ticks_usec()
+	var processed := 0
+	while not _chunk_jobs.is_empty() and processed < MAX_BLOCKS_PER_FRAME:
+		var job: Dictionary = _chunk_jobs.pop_front()
+		var key: Vector2i = job["chunk_key"]
+		if not _chunks.has(key):
+			continue
+
+		var block_x: int = job["block_x"]
+		var block_z: int = job["block_z"]
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash(Vector2i(block_x, block_z)) ^ 0x4E454F4E
+
+		var chunk: Node3D = _chunks[key]
+		var collision_root: StaticBody3D = _chunk_collision_roots[key]
+		_make_block(
+			chunk,
+			collision_root,
+			rng,
+			block_x,
+			block_z,
+			int(job["local_x"]),
+			int(job["local_z"])
+		)
+		processed += 1
+
+		# Always finish at least one block, then respect the CPU time budget.
+		if processed >= 1 and Time.get_ticks_usec() - started_usec >= BUILD_BUDGET_USEC:
+			break
+
+
+func _make_ground(parent: Node3D, collision_root: StaticBody3D) -> void:
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(CHUNK_SIZE, CHUNK_SIZE)
 	var ground := MeshInstance3D.new()
@@ -120,83 +292,185 @@ func _make_ground(parent: Node3D) -> void:
 	ground.mesh = plane
 	ground.material_override = ground_material
 	ground.position.y = -0.02
+	ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(ground)
 
-	var body := StaticBody3D.new()
-	body.name = "GroundCollision"
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	box.size = Vector3(CHUNK_SIZE, 0.5, CHUNK_SIZE)
 	shape.shape = box
 	shape.position.y = -0.25
-	body.add_child(shape)
-	parent.add_child(body)
+	collision_root.add_child(shape)
+
 
 func _make_roads(parent: Node3D, cx: int, cz: int) -> void:
-	for i in range(5):
+	var road_x_transforms: Array[Transform3D] = []
+	var road_z_transforms: Array[Transform3D] = []
+	var sidewalk_x_transforms: Array[Transform3D] = []
+	var sidewalk_z_transforms: Array[Transform3D] = []
+	var marking_transforms: Array[Transform3D] = []
+
+	# Each chunk owns the road segment at its left/top boundary and its three
+	# internal roads. The far boundary is owned by the neighboring chunk, so
+	# adjacent chunks never draw the same asphalt or sidewalks twice.
+	for i in range(4):
 		var local := -CHUNK_SIZE * 0.5 + ROAD_STEP * i
-		var gx := cx * 4 + i
-		var gz := cz * 4 + i
-		var wx := 17.0 if posmod(gx, 4) == 0 else 12.5
-		var wz := 17.0 if posmod(gz, 4) == 0 else 12.5
-		_add_box(parent, Vector3(wx, 0.12, CHUNK_SIZE), Vector3(local, 0.015, 0.0), road_material, "Road_X")
-		_add_box(parent, Vector3(CHUNK_SIZE, 0.12, wz), Vector3(0.0, 0.025, local), road_material, "Road_Z")
-		_add_box(parent, Vector3(2.0, 0.18, CHUNK_SIZE), Vector3(local - wx * 0.5 - 1.0, 0.12, 0.0), sidewalk_material, "Walk_X")
-		_add_box(parent, Vector3(2.0, 0.18, CHUNK_SIZE), Vector3(local + wx * 0.5 + 1.0, 0.12, 0.0), sidewalk_material, "Walk_X")
-		_add_box(parent, Vector3(CHUNK_SIZE, 0.18, 2.0), Vector3(0.0, 0.13, local - wz * 0.5 - 1.0), sidewalk_material, "Walk_Z")
-		_add_box(parent, Vector3(CHUNK_SIZE, 0.18, 2.0), Vector3(0.0, 0.13, local + wz * 0.5 + 1.0), sidewalk_material, "Walk_Z")
+		var global_x_index := cx * 4 + i
+		var global_z_index := cz * 4 + i
+		var width_x := 17.0 if posmod(global_x_index, 4) == 0 else 12.5
+		var width_z := 17.0 if posmod(global_z_index, 4) == 0 else 12.5
+
+		road_x_transforms.append(_scaled_box_transform(
+			Vector3(width_x, 0.12, CHUNK_SIZE),
+			Vector3(local, 0.015, 0.0)
+		))
+		road_z_transforms.append(_scaled_box_transform(
+			Vector3(CHUNK_SIZE, 0.12, width_z),
+			Vector3(0.0, 0.025, local)
+		))
+
+		for side in [-1.0, 1.0]:
+			sidewalk_x_transforms.append(_scaled_box_transform(
+				Vector3(2.0, 0.18, CHUNK_SIZE),
+				Vector3(local + side * (width_x * 0.5 + 1.0), 0.12, 0.0)
+			))
+			sidewalk_z_transforms.append(_scaled_box_transform(
+				Vector3(CHUNK_SIZE, 0.18, 2.0),
+				Vector3(0.0, 0.13, local + side * (width_z * 0.5 + 1.0))
+			))
+
+	# Road markings are instanced as one mesh per chunk rather than 96 nodes.
 	for road in range(4):
+		var line := -CHUNK_SIZE * 0.5 + ROAD_STEP * road
 		for dash in range(12):
 			var along := -CHUNK_SIZE * 0.5 + 18.0 + dash * 39.0
-			var line := -CHUNK_SIZE * 0.5 + ROAD_STEP * (road + 1)
-			_add_box(parent, Vector3(0.18, 0.025, 13.0), Vector3(line, 0.105, along), marking_material, "LaneDash")
-			_add_box(parent, Vector3(13.0, 0.025, 0.18), Vector3(along, 0.115, line), marking_material, "LaneDash")
+			marking_transforms.append(Transform3D(
+				Basis(Vector3.UP, PI * 0.5),
+				Vector3(line, 0.105, along)
+			))
+			marking_transforms.append(Transform3D(
+				Basis.IDENTITY,
+				Vector3(along, 0.115, line)
+			))
 
-func _make_block(parent: Node3D, rng: RandomNumberGenerator, block_x: int, block_z: int, bx: int, bz: int) -> void:
+	_add_road_multimesh(parent, "Roads_X", road_material, Vector3.ONE, road_x_transforms)
+	_add_road_multimesh(parent, "Roads_Z", road_material, Vector3.ONE, road_z_transforms)
+	_add_road_multimesh(parent, "Sidewalks_X", sidewalk_material, Vector3.ONE, sidewalk_x_transforms)
+	_add_road_multimesh(parent, "Sidewalks_Z", sidewalk_material, Vector3.ONE, sidewalk_z_transforms)
+	_add_road_multimesh(parent, "RoadMarkings", marking_material, Vector3(13.0, 0.025, 0.18), marking_transforms)
+
+
+func _scaled_box_transform(size: Vector3, position: Vector3) -> Transform3D:
+	return Transform3D(Basis().scaled(size), position)
+
+
+func _add_road_multimesh(
+	parent: Node3D,
+	node_name: String,
+	material: Material,
+	mesh_size: Vector3,
+	transforms: Array[Transform3D]
+) -> void:
+	if transforms.is_empty():
+		return
+
+	var box := BoxMesh.new()
+	box.size = mesh_size
+
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.mesh = box
+	multi.instance_count = transforms.size()
+	multi.visible_instance_count = transforms.size()
+	multi.custom_aabb = AABB(
+		Vector3(-CHUNK_SIZE * 0.5 - 24.0, -0.25, -CHUNK_SIZE * 0.5 - 24.0),
+		Vector3(CHUNK_SIZE + 48.0, 1.0, CHUNK_SIZE + 48.0)
+	)
+	for index in range(transforms.size()):
+		multi.set_instance_transform(index, transforms[index])
+
+	var instance := MultiMeshInstance3D.new()
+	instance.name = node_name
+	instance.multimesh = multi
+	instance.material_override = material
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(instance)
+
+
+func _make_block(
+	parent: Node3D,
+	collision_root: StaticBody3D,
+	rng: RandomNumberGenerator,
+	block_x: int,
+	block_z: int,
+	bx: int,
+	bz: int
+) -> void:
 	var district := _district_for(block_x, block_z)
-	var center := Vector3(-CHUNK_SIZE * 0.5 + ROAD_STEP * (bx + 0.5), 0.0, -CHUNK_SIZE * 0.5 + ROAD_STEP * (bz + 0.5))
+	var center := Vector3(
+		-CHUNK_SIZE * 0.5 + ROAD_STEP * (bx + 0.5),
+		0.0,
+		-CHUNK_SIZE * 0.5 + ROAD_STEP * (bz + 0.5)
+	)
 
 	if district == "Downtown":
-		# Four substantial plots leave a clear perimeter for sidewalks and access.
+		# Four broad plots create a readable skyline without squeezing towers
+		# into residential-sized lots.
 		for z in [-26.0, 26.0]:
 			for x in [-26.0, 26.0]:
 				var lot := center + Vector3(x, 0.0, z)
 				var path := _pick_building(rng, district)
-				_spawn_building(parent, path, lot, Vector2(43.0, 43.0), 120.0, _facing_yaw(x, z), rng)
+				_spawn_building(
+					parent, collision_root, path, lot,
+					Vector2(43.0, 43.0), 120.0, _facing_yaw(x, z), rng
+				)
 		return
 
-	# Three rows of plots form a compact, continuous urban block. Commercial
-	# streets get active frontages; residential blocks stay free of parking decks.
+	# Low-rise neighborhoods use a 4x4 parcel grid. Commercial and resort
+	# blocks retain larger 3x3 plots for shops, hotels and public buildings.
+	var positions: Array[float]
+	var footprint := Vector2(27.0, 27.0)
+	match district:
+		"Residential", "Old Town", "Mixed":
+			positions = [-36.0, -12.0, 12.0, 36.0]
+			footprint = Vector2(20.0, 20.0)
+		_:
+			positions = [-33.0, 0.0, 33.0]
+
 	var parking_slot := -1
 	if district == "Commercial" and rng.randf() < 0.08:
 		var corner_slots := [0, 2, 6, 8]
-		parking_slot = corner_slots[rng.randi_range(0, corner_slots.size() - 1)] # one corner lot, never several garages
+		parking_slot = corner_slots[rng.randi_range(0, corner_slots.size() - 1)]
 
 	var slot := 0
-	for z in [-33.0, 0.0, 33.0]:
-		for x in [-33.0, 0.0, 33.0]:
+	for z in positions:
+		for x in positions:
 			var lot := center + Vector3(x, 0.0, z)
 			var path := BUILDINGS["parking"] if slot == parking_slot else _pick_building(rng, district)
 			var yaw := _facing_yaw(x, z)
-			# The garage ramp/vehicle opening faces the street-facing side.
-			_spawn_building(parent, path, lot, Vector2(27.0, 27.0), 56.0, yaw, rng)
+			_spawn_building(
+				parent, collision_root, path, lot,
+				footprint, 56.0, yaw, rng
+			)
 			slot += 1
+
 
 func _facing_yaw(x: float, z: float) -> float:
 	# GLB building fronts are authored toward local -Z. Turn that facade toward
-	# the nearest road edge of this block.
+	# the nearest road-facing side of this block.
 	if absf(x) > absf(z):
 		return -PI * 0.5 if x > 0.0 else PI * 0.5
 	return PI if z > 0.0 else 0.0
 
+
 func _district_for(block_x: int, block_z: int) -> String:
-	# Block indices are chunk-relative; offset them so the four blocks around
-	# world origin form the actual downtown core.
+	# The four blocks around the world origin form the downtown core.
 	var district_x := float(block_x) - 1.5
 	var district_z := float(block_z) - 1.5
 	var distance := Vector2(district_x, district_z).length()
 	if distance < 2.4:
 		return "Downtown"
+
 	var region := _district_noise.get_noise_2d(district_x, district_z)
 	var detail := _district_detail_noise.get_noise_2d(district_x, district_z)
 	if region < -0.52:
@@ -213,44 +487,76 @@ func _district_for(block_x: int, block_z: int) -> String:
 		return "Onsen"
 	return "Mixed"
 
+
 func _pick_building(rng: RandomNumberGenerator, district: String) -> String:
 	var pool: Array[String]
 	match district:
 		"Old Town":
-			pool = [BUILDINGS["machiya"], BUILDINGS["kura"], BUILDINGS["house_tile"], BUILDINGS["japanese_house"], BUILDINGS["ramen_shop"], BUILDINGS["izakaya"]]
+			pool = [
+				BUILDINGS["machiya"], BUILDINGS["kura"], BUILDINGS["house_tile"],
+				BUILDINGS["japanese_house"], BUILDINGS["ramen_shop"], BUILDINGS["izakaya"]
+			]
 		"Residential":
-			pool = [BUILDINGS["house_modern"], BUILDINGS["house_tile"], BUILDINGS["wooden_apartment"], BUILDINGS["danchi_4"], BUILDINGS["danchi_5"], BUILDINGS["mansion_5f"]]
+			pool = [
+				BUILDINGS["house_modern"], BUILDINGS["house_tile"],
+				BUILDINGS["wooden_apartment"], BUILDINGS["danchi_4"],
+				BUILDINGS["danchi_5"], BUILDINGS["mansion_5f"]
+			]
 		"Commercial":
-			pool = [BUILDINGS["shop"], BUILDINGS["tenant"], BUILDINGS["kanban_shop"], BUILDINGS["izakaya"], BUILDINGS["office"]]
+			pool = [
+				BUILDINGS["shop"], BUILDINGS["tenant"], BUILDINGS["kanban_shop"],
+				BUILDINGS["izakaya"], BUILDINGS["office"]
+			]
 		"Downtown":
-			pool = [BUILDINGS["office"], BUILDINGS["mansion"], BUILDINGS["tower"], BUILDINGS["pencil"], BUILDINGS["tenant"]]
+			pool = [
+				BUILDINGS["office"], BUILDINGS["mansion"], BUILDINGS["tower"],
+				BUILDINGS["pencil"], BUILDINGS["tenant"]
+			]
 		"Shrine":
-			pool = [BUILDINGS["japanese_house"], BUILDINGS["machiya"], BUILDINGS["shrine"], BUILDINGS["pagoda"], BUILDINGS["kura"]]
+			pool = [
+				BUILDINGS["japanese_house"], BUILDINGS["machiya"],
+				BUILDINGS["shrine"], BUILDINGS["pagoda"], BUILDINGS["kura"]
+			]
 		"Onsen":
-			pool = [BUILDINGS["bathhouse"], BUILDINGS["ryokan"], BUILDINGS["guest_cottage"], BUILDINGS["japanese_house"], BUILDINGS["house_tile"]]
+			pool = [
+				BUILDINGS["bathhouse"], BUILDINGS["ryokan"],
+				BUILDINGS["guest_cottage"], BUILDINGS["japanese_house"],
+				BUILDINGS["house_tile"]
+			]
 		_:
-			pool = [BUILDINGS["house_modern"], BUILDINGS["machiya"], BUILDINGS["shop"], BUILDINGS["wooden_apartment"], BUILDINGS["warehouse"], BUILDINGS["mansion_5f"], BUILDINGS["ramen_shop"]]
+			pool = [
+				BUILDINGS["house_modern"], BUILDINGS["machiya"],
+				BUILDINGS["shop"], BUILDINGS["wooden_apartment"],
+				BUILDINGS["warehouse"], BUILDINGS["mansion_5f"],
+				BUILDINGS["ramen_shop"]
+			]
 	return pool[rng.randi_range(0, pool.size() - 1)]
 
-func _spawn_building(parent: Node3D, path: String, local_pos: Vector3, footprint: Vector2, max_height: float, yaw: float, rng: RandomNumberGenerator) -> void:
+
+func _spawn_building(
+	parent: Node3D,
+	collision_root: StaticBody3D,
+	path: String,
+	local_pos: Vector3,
+	footprint: Vector2,
+	max_height: float,
+	yaw: float,
+	rng: RandomNumberGenerator
+) -> void:
 	var packed := _load_model(path)
 	if packed == null:
 		return
-	var instance := packed.instantiate() as Node3D
-	if instance == null:
-		return
 
-	# Measure the authored model before rotation. This keeps the original
-	# proportions stable and avoids a rotated AABB distorting the fit calculation.
-	parent.add_child(instance)
-	var source_bounds := _measure_bounds(instance, parent)
-	if source_bounds.size.x <= 0.001 or source_bounds.size.z <= 0.001 or source_bounds.size.y <= 0.001:
-		instance.queue_free()
+	# Imported geometry is measured once per source model, not once per
+	# building instance. Hundreds of repeated houses no longer rescan their
+	# complete MeshInstance3D hierarchies every time they spawn.
+	var source_bounds := _get_model_bounds(path)
+	if source_bounds.size.x <= 0.001 or source_bounds.size.y <= 0.001 or source_bounds.size.z <= 0.001:
 		return
 
 	var file_name := path.get_file().to_lower()
 	var target_height := _target_building_height(file_name)
-	var width_limit := 22.0
+	var width_limit := 21.0
 	if file_name.contains("tower") or file_name.contains("mansion_10f") or file_name.contains("office") or file_name.contains("tenant") or file_name.contains("pencil") or file_name.contains("danchi"):
 		width_limit = 39.0
 	elif file_name.contains("parking"):
@@ -261,42 +567,68 @@ func _spawn_building(parent: Node3D, path: String, local_pos: Vector3, footprint
 		width_limit = 12.5
 	elif file_name.contains("shop") or file_name.contains("izakaya") or file_name.contains("ramen"):
 		width_limit = 17.0
-	else:
-		width_limit = 21.0
 
 	var model_width := maxf(source_bounds.size.x, source_bounds.size.z)
 	var desired_scale := target_height / source_bounds.size.y
 	var width_scale := minf(footprint.x, width_limit) / model_width
 	var depth_scale := minf(footprint.y, width_limit) / model_width
 	var final_scale := minf(desired_scale, minf(width_scale, depth_scale))
-	# Only use the plot height as a hard safety ceiling; don't squash tall
-	# buildings to a generic district-wide height.
 	if source_bounds.size.y * final_scale > max_height:
 		final_scale = max_height / source_bounds.size.y
 
+	var instance := packed.instantiate() as Node3D
+	if instance == null:
+		return
+	parent.add_child(instance)
 	instance.scale = Vector3.ONE * final_scale
 	instance.rotation.y = yaw
+
+	# Keep the real imported proportions and place the measured bottom of the
+	# model on the parcel ground, with its center aligned to the parcel.
 	var scaled_center := Vector3(
 		(source_bounds.position.x + source_bounds.size.x * 0.5) * final_scale,
 		source_bounds.position.y * final_scale,
 		(source_bounds.position.z + source_bounds.size.z * 0.5) * final_scale
 	)
 	instance.position = local_pos - Vector3(
-		(cos(yaw) * scaled_center.x + sin(yaw) * scaled_center.z),
+		cos(yaw) * scaled_center.x + sin(yaw) * scaled_center.z,
 		scaled_center.y,
-		(-sin(yaw) * scaled_center.x + cos(yaw) * scaled_center.z)
+		-sin(yaw) * scaled_center.x + cos(yaw) * scaled_center.z
 	)
 
-	# Recalculate the rotated world-space bounds for collision. This prevents
-	# the car from clipping through corners of rotated buildings.
-	var final_bounds := _measure_bounds(instance, parent)
-	_add_building_collision(parent, Vector3(
-		final_bounds.position.x + final_bounds.size.x * 0.5,
-		final_bounds.position.y,
-		final_bounds.position.z + final_bounds.size.z * 0.5
-	), final_bounds.size)
+	var collision_size := source_bounds.size * final_scale
+	_add_building_collision(
+		collision_root,
+		local_pos + Vector3(0.0, collision_size.y * 0.5, 0.0),
+		collision_size,
+		yaw
+	)
+
 	_apply_building_palette(instance, rng)
 	instance.name = "Building_%s" % path.get_file().get_basename()
+
+
+func _get_model_bounds(path: String) -> AABB:
+	if _model_bounds_cache.has(path):
+		var cached: AABB = _model_bounds_cache[path]
+		return cached
+
+	var packed := _load_model(path)
+	if packed == null:
+		return AABB()
+
+	var probe := packed.instantiate() as Node3D
+	if probe == null:
+		return AABB()
+
+	add_child(probe)
+	var bounds := _measure_bounds(probe, self)
+	remove_child(probe)
+	probe.free()
+
+	_model_bounds_cache[path] = bounds
+	return bounds
+
 
 func _target_building_height(file_name: String) -> float:
 	if file_name.contains("tower_mansion_24f"):
@@ -333,6 +665,7 @@ func _target_building_height(file_name: String) -> float:
 		return 8.5
 	return 12.0
 
+
 func _apply_building_palette(root: Node3D, rng: RandomNumberGenerator) -> void:
 	var palette: Array[Color] = [
 		Color("#d8cbb5"), Color("#c4c9c4"), Color("#b8cbd0"),
@@ -353,6 +686,7 @@ func _apply_building_palette(root: Node3D, rng: RandomNumberGenerator) -> void:
 					tinted.roughness = maxf(tinted.roughness, 0.62)
 					mesh_node.set_surface_override_material(surface_index, tinted)
 
+
 func _measure_bounds(root: Node3D, relative_to: Node3D) -> AABB:
 	var found := false
 	var result := AABB()
@@ -360,8 +694,8 @@ func _measure_bounds(root: Node3D, relative_to: Node3D) -> AABB:
 		var mesh_node := node as MeshInstance3D
 		if mesh_node.mesh == null:
 			continue
-		var transform := relative_to.global_transform.affine_inverse() * mesh_node.global_transform
-		var item := transform * mesh_node.get_aabb()
+		var relative_transform := relative_to.global_transform.affine_inverse() * mesh_node.global_transform
+		var item := relative_transform * mesh_node.get_aabb()
 		if found:
 			result = result.merge(item)
 		else:
@@ -369,33 +703,27 @@ func _measure_bounds(root: Node3D, relative_to: Node3D) -> AABB:
 			found = true
 	return result
 
-func _add_building_collision(parent: Node3D, pos: Vector3, size: Vector3) -> void:
-	var body := StaticBody3D.new()
-	body.name = "BuildingCollision"
-	body.position = pos + Vector3(0.0, size.y * 0.5, 0.0)
+
+func _add_building_collision(
+	collision_root: StaticBody3D,
+	position: Vector3,
+	size: Vector3,
+	yaw: float
+) -> void:
 	var collision := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
 	shape.size = size
 	collision.shape = shape
-	body.add_child(collision)
-	parent.add_child(body)
+	collision.position = position
+	collision.rotation.y = yaw
+	collision_root.add_child(collision)
 
-func _add_box(parent: Node3D, size: Vector3, pos: Vector3, material: Material, node_name: String) -> void:
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	var instance := MeshInstance3D.new()
-	instance.name = node_name
-	instance.mesh = mesh
-	instance.material_override = material
-	instance.position = pos
-	parent.add_child(instance)
 
 func _load_model(path: String) -> PackedScene:
-	if _model_cache.has(path):
-		return _model_cache[path]
-	var packed := load(path) as PackedScene
-	_model_cache[path] = packed
-	return packed
+	if not _model_cache.has(path):
+		return null
+	return _model_cache[path] as PackedScene
+
 
 func _mat(color: Color, metallic: float, roughness: float) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
