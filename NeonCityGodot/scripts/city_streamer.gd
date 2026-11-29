@@ -7,13 +7,13 @@ const CATALOG_PATH := "res://data/city_catalog.json"
 const CHUNK_SIZE := 480.0
 const ROAD_STEP := 120.0
 const LOAD_RADIUS := 1
-const UNLOAD_RADIUS := 2
+const UNLOAD_RADIUS := 1
 
 # Chunk contents are built over several frames instead of instantiating hundreds
 # of imported scenes in one frame.
-const MAX_BLOCKS_PER_FRAME := 2
-const BUILD_BUDGET_USEC := 3000
-const MAX_BUILDINGS_PER_MODEL_PER_CHUNK := 256
+const MAX_BLOCKS_PER_FRAME := 1
+const BUILD_BUDGET_USEC := 1800
+const MAX_BUILDINGS_PER_MODEL_PER_CHUNK := 128
 
 const BUILDINGS := {
 	"machiya": "res://assets/buildings/machiya_house.glb",
@@ -134,6 +134,7 @@ var _chunks: Dictionary = {}
 var _chunk_collision_roots: Dictionary = {}
 var _chunk_render_batches: Dictionary = {}
 var _chunk_jobs: Array[Dictionary] = []
+var _chunk_jobs_sorted := false
 var _planner: LotPlanner
 var _checked_models: Dictionary = {}
 var _model_cache: Dictionary = {}
@@ -333,17 +334,20 @@ func _generate_chunk(cx: int, cz: int) -> void:
 				"cell_z": kz,
 				"world_position": Vector3(rect.get_center().x, 0.0, rect.get_center().y)
 			})
+	_chunk_jobs_sorted = false
 
 
 func _process_chunk_jobs(player_position: Vector3) -> void:
 	if _chunk_jobs.is_empty():
 		return
 
-	_chunk_jobs.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-		var pos_a: Vector3 = a["world_position"]
-		var pos_b: Vector3 = b["world_position"]
-		return pos_a.distance_squared_to(player_position) < pos_b.distance_squared_to(player_position)
-	)
+	if not _chunk_jobs_sorted:
+		_chunk_jobs.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			var pos_a: Vector3 = a["world_position"]
+			var pos_b: Vector3 = b["world_position"]
+			return pos_a.distance_squared_to(player_position) < pos_b.distance_squared_to(player_position)
+		)
+		_chunk_jobs_sorted = true
 
 	var started_usec := Time.get_ticks_usec()
 	var processed := 0
@@ -494,6 +498,8 @@ func _add_road_multimesh(
 	instance.multimesh = multi
 	instance.material_override = material
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	instance.visibility_range_end = 720.0
+	instance.visibility_range_end_margin = 100.0
 	parent.add_child(instance)
 
 
