@@ -111,7 +111,7 @@ func _walk_nodes(
 	var node_transform := parent_transform
 	if node is Node3D:
 		node_transform = parent_transform * (node as Node3D).transform
-	var node_path := node.name if parent_path.is_empty() else parent_path.path_join(node.name)
+	var node_path: String = str(node.name) if parent_path.is_empty() else parent_path.path_join(str(node.name))
 
 	var aggregate := AABB()
 	var has_bounds := false
@@ -131,7 +131,7 @@ func _walk_nodes(
 			aggregate = model_bounds
 			has_bounds = true
 
-			var lowered := node_path.to_lower()
+			var lowered: String = node_path.to_lower()
 			var matched: Array[String] = []
 			for token in SUSPICIOUS_TOKENS:
 				if lowered.contains(token):
