@@ -26,9 +26,11 @@ This repository contains the original Neon City HTML game and a collection of Ja
 | `LowPolySushiJapanStreet_v1.0` | 119 | 29 | 29 | 29 | 1 |
 | `SushiCounter_v1.0` | 132 | 32 | 32 | 32 | 1 |
 
-## Manifest
+## Curated catalog
 
-See [assets/manifest.json](assets/manifest.json) for the machine-readable list of GLB/GLTF files and their raw GitHub URLs.
+See [assets/_catalog/README.md](assets/_catalog/README.md) for the Russian, category-based library. It contains 11 subfolders with indexes for all 343 GLB models, including variant groups, LOD levels, original paths and usage notes. The original source packs remain untouched.
+
+The raw machine-readable source list remains available at [assets/manifest.json](assets/manifest.json).
 
 ## Integration status
 
