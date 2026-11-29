@@ -446,7 +446,7 @@ func _make_block(
 	for z in positions:
 		for x in positions:
 			var lot := center + Vector3(x, 0.0, z)
-			var path := BUILDINGS["parking"] if slot == parking_slot else _pick_building(rng, district)
+			var path: String = BUILDINGS["parking"] if slot == parking_slot else _pick_building(rng, district)
 			var yaw := _facing_yaw(x, z)
 			_spawn_building(
 				parent, collision_root, path, lot,
