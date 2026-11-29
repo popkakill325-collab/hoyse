@@ -39,6 +39,38 @@ const BUILDINGS := {
 	"pagoda": "res://assets/buildings/pagoda.glb"
 }
 
+
+# Authored target heights are per-asset, not inferred from broad filename groups.
+# Geometry is always scaled uniformly; the parcel fit may reduce the target height
+# but never distorts the model's aspect ratio.
+const BUILDING_PROFILES := {
+	"machiya_house.glb": {"target_height": 8.0, "lot": "small"},
+	"storehouse_kura.glb": {"target_height": 8.0, "lot": "small"},
+	"tb_house_modern_2f_01.glb": {"target_height": 8.0, "lot": "small"},
+	"tb_house_tile_2f_01.glb": {"target_height": 8.0, "lot": "small"},
+	"tb_danchi_4f_01.glb": {"target_height": 14.0, "lot": "large"},
+	"tb_danchi_5f_01.glb": {"target_height": 17.0, "lot": "large"},
+	"tb_shop_house_3f_01.glb": {"target_height": 11.0, "lot": "medium"},
+	"tb_tenant_building_7f_01.glb": {"target_height": 25.0, "lot": "large"},
+	"tb_mansion_10f_01.glb": {"target_height": 34.0, "lot": "large"},
+	"tb_office_building_8f_01.glb": {"target_height": 29.0, "lot": "large"},
+	"tb_tower_mansion_24f_01.glb": {"target_height": 82.0, "lot": "landmark"},
+	"tb_mansion_5f_01.glb": {"target_height": 17.0, "lot": "large"},
+	"tb_pencil_building_6f_01.glb": {"target_height": 21.0, "lot": "medium"},
+	"tb_kanban_shop_2f_01.glb": {"target_height": 8.5, "lot": "small"},
+	"tb_parking_garage_3f_01.glb": {"target_height": 11.0, "lot": "large"},
+	"tb_warehouse_workshop_01.glb": {"target_height": 9.0, "lot": "medium"},
+	"tb_wooden_apartment_2f_01.glb": {"target_height": 8.5, "lot": "small"},
+	"japanese_house.glb": {"target_height": 8.0, "lot": "small"},
+	"ramen_shop.glb": {"target_height": 8.5, "lot": "small"},
+	"izakaya_shop.glb": {"target_height": 8.5, "lot": "small"},
+	"bathhouse.glb": {"target_height": 10.0, "lot": "medium"},
+	"ryokan_main.glb": {"target_height": 10.0, "lot": "medium"},
+	"guest_cottage.glb": {"target_height": 8.0, "lot": "small"},
+	"shrine_hall.glb": {"target_height": 12.0, "lot": "medium"},
+	"pagoda.glb": {"target_height": 22.0, "lot": "medium"}
+}
+
 var _player: Node3D
 var _chunks: Dictionary = {}
 var _chunk_collision_roots: Dictionary = {}
@@ -424,26 +456,28 @@ func _make_block(
 	# are ~27–41 m wide, so forcing them into 20 m townhouse slots shrinks their
 	# height and breaks the intended real-world scale.
 	if district == "Apartments":
+		var used_paths: Array[String] = []
 		for z in [-27.0, 27.0]:
 			for x in [-27.0, 27.0]:
 				var lot := center + Vector3(x, 0.0, z)
-				var path := _pick_building(rng, district)
+				var path := _pick_building(rng, district, used_paths)
 				_spawn_building(
 					parent, collision_root, render_batches, path, lot,
-					Vector2(42.0, 42.0), 56.0, _facing_yaw(x, z), rng
+					Vector2(42.0, 42.0), _facing_yaw(x, z), rng
 				)
 		return
 
 	if district == "Downtown":
 		# Four broad plots create a readable skyline without squeezing towers
 		# into residential-sized lots.
+		var used_paths: Array[String] = []
 		for z in [-26.0, 26.0]:
 			for x in [-26.0, 26.0]:
 				var lot := center + Vector3(x, 0.0, z)
 				var path := _pick_building(rng, district)
 				_spawn_building(
 					parent, collision_root, render_batches, path, lot,
-					Vector2(43.0, 43.0), 120.0, _facing_yaw(x, z), rng
+					Vector2(43.0, 43.0), _facing_yaw(x, z), rng
 				)
 		return
 
@@ -458,6 +492,7 @@ func _make_block(
 		_:
 			positions = [-33.0, 0.0, 33.0]
 
+	var used_paths: Array[String] = []
 	var parking_slot := -1
 	if district == "Commercial" and rng.randf() < 0.08:
 		var corner_slots := [0, 2, 6, 8]
@@ -467,11 +502,11 @@ func _make_block(
 	for z in positions:
 		for x in positions:
 			var lot := center + Vector3(x, 0.0, z)
-			var path: String = BUILDINGS["parking"] if slot == parking_slot else _pick_building(rng, district)
+			var path: String = BUILDINGS["parking"] if slot == parking_slot else _pick_building(rng, district, used_paths)
 			var yaw := _facing_yaw(x, z)
 			_spawn_building(
 				parent, collision_root, render_batches, path, lot,
-				footprint, 56.0, yaw, rng
+				footprint, yaw, rng
 			)
 			slot += 1
 
@@ -509,7 +544,11 @@ func _district_for(block_x: int, block_z: int) -> String:
 	return "Mixed"
 
 
-func _pick_building(rng: RandomNumberGenerator, district: String) -> String:
+func _pick_building(
+	rng: RandomNumberGenerator,
+	district: String,
+	used_paths: Array[String]
+) -> String:
 	var pool: Array[String]
 	match district:
 		"Old Town":
@@ -520,43 +559,66 @@ func _pick_building(rng: RandomNumberGenerator, district: String) -> String:
 		"Residential":
 			pool = [
 				BUILDINGS["house_modern"], BUILDINGS["house_tile"],
-				BUILDINGS["wooden_apartment"], BUILDINGS["mansion_5f"]
+				BUILDINGS["wooden_apartment"], BUILDINGS["japanese_house"],
+				BUILDINGS["guest_cottage"]
 			]
 		"Apartments":
 			pool = [
 				BUILDINGS["danchi_4"], BUILDINGS["danchi_5"],
-				BUILDINGS["danchi_5"], BUILDINGS["mansion_5f"]
+				BUILDINGS["mansion_5f"], BUILDINGS["mansion"]
 			]
 		"Commercial":
 			pool = [
 				BUILDINGS["shop"], BUILDINGS["tenant"], BUILDINGS["kanban_shop"],
-				BUILDINGS["izakaya"], BUILDINGS["office"]
+				BUILDINGS["izakaya"], BUILDINGS["office"], BUILDINGS["ramen_shop"],
+				BUILDINGS["parking"], BUILDINGS["warehouse"]
 			]
 		"Downtown":
 			pool = [
 				BUILDINGS["office"], BUILDINGS["mansion"], BUILDINGS["tower"],
-				BUILDINGS["pencil"], BUILDINGS["tenant"]
+				BUILDINGS["pencil"], BUILDINGS["tenant"], BUILDINGS["parking"]
 			]
 		"Shrine":
 			pool = [
 				BUILDINGS["japanese_house"], BUILDINGS["machiya"],
-				BUILDINGS["shrine"], BUILDINGS["pagoda"], BUILDINGS["kura"]
+				BUILDINGS["shrine"], BUILDINGS["pagoda"], BUILDINGS["kura"],
+				BUILDINGS["guest_cottage"]
 			]
 		"Onsen":
 			pool = [
 				BUILDINGS["bathhouse"], BUILDINGS["ryokan"],
 				BUILDINGS["guest_cottage"], BUILDINGS["japanese_house"],
-				BUILDINGS["house_tile"]
+				BUILDINGS["house_tile"], BUILDINGS["izakaya"]
 			]
 		_:
 			pool = [
 				BUILDINGS["house_modern"], BUILDINGS["machiya"],
 				BUILDINGS["shop"], BUILDINGS["wooden_apartment"],
 				BUILDINGS["warehouse"], BUILDINGS["mansion_5f"],
-				BUILDINGS["ramen_shop"]
+				BUILDINGS["ramen_shop"], BUILDINGS["tenant"],
+				BUILDINGS["guest_cottage"], BUILDINGS["izakaya"],
+				BUILDINGS["kanban_shop"], BUILDINGS["bathhouse"],
+				BUILDINGS["office"], BUILDINGS["shrine"]
 			]
-	return pool[rng.randi_range(0, pool.size() - 1)]
 
+	# Use every distinct model in the district pool before repeating one.
+	# This prevents a block from accidentally filling with the same two assets.
+	var candidates: Array[String] = []
+	for model_path in pool:
+		if not candidates.has(model_path) and not used_paths.has(model_path):
+			candidates.append(model_path)
+
+	if candidates.is_empty():
+		for model_path in pool:
+			if not candidates.has(model_path):
+				candidates.append(model_path)
+
+	if candidates.is_empty():
+		return BUILDINGS["house_modern"]
+
+	var selected := candidates[rng.randi_range(0, candidates.size() - 1)]
+	used_paths.append(selected)
+	return selected
 
 func _spawn_building(
 	parent: Node3D,
@@ -565,7 +627,6 @@ func _spawn_building(
 	path: String,
 	local_pos: Vector3,
 	footprint: Vector2,
-	max_height: float,
 	yaw: float,
 	rng: RandomNumberGenerator
 ) -> void:
@@ -580,38 +641,34 @@ func _spawn_building(
 	if source_mesh.get_surface_count() == 0:
 		return
 
-	var file_name := path.get_file().to_lower()
-	var target_height := _target_building_height(file_name)
-	var width_limit := 21.0
-	if file_name.contains("tower") or file_name.contains("mansion_10f") or file_name.contains("office") or file_name.contains("tenant") or file_name.contains("pencil") or file_name.contains("danchi"):
-		width_limit = 39.0
-	elif file_name.contains("parking"):
-		width_limit = 25.0
-	elif file_name.contains("warehouse"):
-		width_limit = 28.0
-	elif file_name.contains("house") or file_name.contains("machiya") or file_name.contains("kura") or file_name.contains("cottage"):
-		width_limit = 12.5
-	elif file_name.contains("shop") or file_name.contains("izakaya") or file_name.contains("ramen"):
-		width_limit = 17.0
+	var profile: Dictionary = BUILDING_PROFILES.get(path.get_file(), {})
+	var target_height := float(profile.get("target_height", source_bounds.size.y))
 
-	var model_width := maxf(source_bounds.size.x, source_bounds.size.z)
+	# Calculate the true parcel footprint after facade orientation. The old
+	# implementation used max(X, Z) for both axes, which mis-sized rectangular
+	# assets and forced unrelated models through filename-based width limits.
+	var rotated_footprint := Vector2(source_bounds.size.x, source_bounds.size.z)
+	if absf(sin(yaw)) > 0.5:
+		rotated_footprint = Vector2(source_bounds.size.z, source_bounds.size.x)
+
 	var desired_scale := target_height / source_bounds.size.y
-	var width_scale := minf(footprint.x, width_limit) / model_width
-	var depth_scale := minf(footprint.y, width_limit) / model_width
-	var final_scale := minf(desired_scale, minf(width_scale, depth_scale))
-	if source_bounds.size.y * final_scale > max_height:
-		final_scale = max_height / source_bounds.size.y
+	var fit_scale := minf(
+		footprint.x / maxf(rotated_footprint.x, 0.001),
+		footprint.y / maxf(rotated_footprint.y, 0.001)
+	)
+	var final_scale := minf(desired_scale, fit_scale * 0.94)
+	if final_scale <= 0.001:
+		return
 
-	var scaled_center := Vector3(
-		(source_bounds.position.x + source_bounds.size.x * 0.5) * final_scale,
-		source_bounds.position.y * final_scale,
-		(source_bounds.position.z + source_bounds.size.z * 0.5) * final_scale
-	)
-	var root_position := local_pos - Vector3(
-		cos(yaw) * scaled_center.x + sin(yaw) * scaled_center.z,
-		scaled_center.y,
-		-sin(yaw) * scaled_center.x + cos(yaw) * scaled_center.z
-	)
+	# Keep the GLB's proportions intact and place its measured ground-plane
+	# center on the parcel center, regardless of the model's imported pivot.
+	var source_center_offset := Vector3(
+		source_bounds.position.x + source_bounds.size.x * 0.5,
+		source_bounds.position.y,
+		source_bounds.position.z + source_bounds.size.z * 0.5
+	) * final_scale
+	var rotated_center_offset := Basis(Vector3.UP, yaw) * source_center_offset
+	var root_position := local_pos - rotated_center_offset
 	var root_basis := Basis(Vector3.UP, yaw).scaled(Vector3.ONE * final_scale)
 	var building_transform := Transform3D(root_basis, root_position)
 
@@ -644,7 +701,6 @@ func _spawn_building(
 		collision_size,
 		yaw
 	)
-
 
 func _get_model_geometry(path: String) -> Dictionary:
 	if _model_geometry_cache.has(path):
@@ -750,42 +806,6 @@ func _make_chunk_material_variant(source_mesh: ArrayMesh, rng: RandomNumberGener
 				variant.surface_set_material(surface_index, tinted)
 
 	return variant
-
-
-func _target_building_height(file_name: String) -> float:
-	if file_name.contains("tower_mansion_24f"):
-		return 82.0
-	if file_name.contains("mansion_10f"):
-		return 34.0
-	if file_name.contains("office_building_8f"):
-		return 29.0
-	if file_name.contains("tenant_building_7f"):
-		return 25.0
-	if file_name.contains("pencil_building_6f"):
-		return 21.0
-	if file_name.contains("mansion_5f") or file_name.contains("danchi_5f"):
-		return 17.0
-	if file_name.contains("danchi_4f"):
-		return 14.0
-	if file_name.contains("shop_house_3f"):
-		return 11.0
-	if file_name.contains("parking_garage"):
-		return 11.0
-	if file_name.contains("warehouse"):
-		return 9.0
-	if file_name.contains("wooden_apartment"):
-		return 8.5
-	if file_name.contains("house") or file_name.contains("machiya") or file_name.contains("kura") or file_name.contains("cottage"):
-		return 8.0
-	if file_name.contains("pagoda"):
-		return 22.0
-	if file_name.contains("shrine"):
-		return 12.0
-	if file_name.contains("bathhouse") or file_name.contains("ryokan"):
-		return 10.0
-	if file_name.contains("izakaya") or file_name.contains("ramen") or file_name.contains("kanban"):
-		return 8.5
-	return 12.0
 
 
 func _apply_building_palette(root: Node3D, rng: RandomNumberGenerator) -> void:
