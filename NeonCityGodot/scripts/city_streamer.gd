@@ -147,10 +147,21 @@ func _make_roads(parent: Node3D, cx: int, cz: int) -> void:
 func _make_block(parent: Node3D, rng: RandomNumberGenerator, block_x: int, block_z: int, bx: int, bz: int) -> void:
 	var district := _district_for(block_x, block_z)
 	var local_center := Vector3(-CHUNK_SIZE * 0.5 + ROAD_STEP * (bx + 0.5), 0.0, -CHUNK_SIZE * 0.5 + ROAD_STEP * (bz + 0.5))
-	var building_count := rng.randi_range(1, 3)
+	var slots: Array[Vector3] = [
+		Vector3(-43.0, 0.0, -43.0),
+		Vector3(43.0, 0.0, -43.0),
+		Vector3(-43.0, 0.0, 43.0),
+		Vector3(43.0, 0.0, 43.0)
+	]
+	for i in range(slots.size() - 1, 0, -1):
+		var swap_index := rng.randi_range(0, i)
+		var swap_value := slots[i]
+		slots[i] = slots[swap_index]
+		slots[swap_index] = swap_value
+	var building_count := rng.randi_range(2, 3)
 	for i in range(building_count):
-		var offset := Vector3(rng.randf_range(-48.0, 48.0), 0.0, rng.randf_range(-48.0, 48.0))
-		var footprint := Vector2(rng.randf_range(31.0, 48.0), rng.randf_range(28.0, 43.0))
+		var offset := slots[i] + Vector3(rng.randf_range(-7.0, 7.0), 0.0, rng.randf_range(-7.0, 7.0))
+		var footprint := Vector2(rng.randf_range(34.0, 44.0), rng.randf_range(30.0, 39.0))
 		var path := _pick_building(rng, district)
 		_spawn_building(parent, path, local_center + offset, footprint, rng.randf_range(18.0, 58.0))
 
@@ -250,9 +261,10 @@ func _spawn_prop(parent: Node3D, path: String, local_pos: Vector3, scale_value: 
 func _make_street_props(parent: Node3D, rng: RandomNumberGenerator, cx: int, cz: int) -> void:
 	for i in range(4):
 		var side := -1.0 if i % 2 == 0 else 1.0
-		var road_x := side * (CHUNK_SIZE * 0.5 - 7.0)
-		var road_z := rng.randf_range(-190.0, 190.0)
-		_spawn_prop(parent, PROPS["lamp"], Vector3(road_x, 0.0, road_z), 1.15)
+		var road_offset := side * 9.5
+		var along := rng.randf_range(-190.0, 190.0)
+		var lamp_pos := Vector3(road_offset, 0.0, along) if i < 2 else Vector3(along, 0.0, road_offset)
+		_spawn_prop(parent, PROPS["lamp"], lamp_pos, 1.15)
 	for i in range(3):
 		var x := rng.randf_range(-205.0, 205.0)
 		var z := rng.randf_range(-205.0, 205.0)
