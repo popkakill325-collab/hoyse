@@ -220,7 +220,7 @@ func _spawn_building(parent: Node3D, path: String, local_pos: Vector3, footprint
 		return
 	var horizontal := maxf(bounds.size.x, bounds.size.z)
 	var fit_scale := minf(footprint.x / horizontal, max_height / bounds.size.y)
-	var scale := clampf(fit_scale, 0.72, 2.0)
+	var scale := minf(fit_scale, 2.0)
 	instance.scale = Vector3.ONE * scale
 	var center_x := bounds.position.x + bounds.size.x * 0.5
 	var center_z := bounds.position.z + bounds.size.z * 0.5
