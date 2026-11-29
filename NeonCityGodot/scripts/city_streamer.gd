@@ -225,11 +225,11 @@ func _make_block_props(parent: Node3D, rng: RandomNumberGenerator, district: Str
 	var pool: Array[String] = []
 	match district:
 		"Old Town":
-			pool = [PROPS["bamboo"], PROPS["bamboo_fence"], PROPS["paper_lantern"], PROPS["stone_lantern"], PROPS["bench"], PROPS["barrel"], PROPS["cat"], PROPS["cherry"]]
+			pool = [PROPS["bamboo"], PROPS["bamboo_fence"], PROPS["paper_lantern"], PROPS["lantern_string"], PROPS["stone_lantern"], PROPS["bench"], PROPS["barrel"], PROPS["cat"], PROPS["cherry"]]
 		"Residential":
 			pool = [PROPS["bicycle"], PROPS["bamboo"], PROPS["cherry"], PROPS["maple"], PROPS["bench"], PROPS["drink_red"], PROPS["bus_stop"]]
 		"Commercial":
-			pool = [PROPS["neon_sign"], PROPS["red_lantern"], PROPS["paper_lantern"], PROPS["shop_sign"], PROPS["barrel"], PROPS["bicycle"], PROPS["drink_red"], PROPS["yokocho_gate"]]
+			pool = [PROPS["neon_sign"], PROPS["red_lantern"], PROPS["paper_lantern"], PROPS["lantern_string"], PROPS["shop_sign"], PROPS["barrel"], PROPS["bicycle"], PROPS["drink_red"], PROPS["yokocho_gate"]]
 		"Downtown":
 			pool = [PROPS["bicycle"], PROPS["drink_red"], PROPS["neon_sign"], PROPS["shop_sign"], PROPS["bench"], PROPS["pine"]]
 		"Shrine":
@@ -242,7 +242,11 @@ func _make_block_props(parent: Node3D, rng: RandomNumberGenerator, district: Str
 	var prop_count := rng.randi_range(5, 8) if district == "Commercial" or district == "Old Town" else rng.randi_range(3, 6)
 	for i in range(prop_count):
 		var path: String = pool[rng.randi_range(0, pool.size() - 1)]
-		var position := center + Vector3(rng.randf_range(-88.0, 88.0), 0.0, rng.randf_range(-88.0, 88.0))
+		var position: Vector3
+		if rng.randf() < 0.5:
+			position = center + Vector3(rng.randf_range(-88.0, 88.0), 0.0, rng.randf_range(-13.0, 13.0))
+		else:
+			position = center + Vector3(rng.randf_range(-13.0, 13.0), 0.0, rng.randf_range(-88.0, 88.0))
 		var scale_value := rng.randf_range(0.82, 1.18)
 		if path == PROPS["cherry"] or path == PROPS["maple"] or path == PROPS["pine"] or path == PROPS["bamboo"] or path == PROPS["onsen_bamboo"]:
 			scale_value = rng.randf_range(0.9, 1.35)
@@ -294,6 +298,7 @@ func _spawn_building(parent: Node3D, path: String, local_pos: Vector3, footprint
 	var instance := packed.instantiate() as Node3D
 	if instance == null:
 		return
+	instance.rotation.y = float(rng.randi_range(0, 3)) * PI * 0.5
 	parent.add_child(instance)
 	var bounds := _measure_bounds(instance, parent)
 	if bounds.size.x <= 0.001 or bounds.size.z <= 0.001 or bounds.size.y <= 0.001:
@@ -365,6 +370,7 @@ func _spawn_prop(parent: Node3D, path: String, local_pos: Vector3, scale_value: 
 	if instance == null:
 		return
 	instance.scale = Vector3.ONE * scale_value
+	instance.rotation.y = fposmod(absf(local_pos.x * 0.173 + local_pos.z * 0.119), TAU)
 	instance.position = local_pos
 	parent.add_child(instance)
 
