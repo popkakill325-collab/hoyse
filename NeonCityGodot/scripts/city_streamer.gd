@@ -158,7 +158,7 @@ func _make_block(parent: Node3D, rng: RandomNumberGenerator, block_x: int, block
 		var swap_value := slots[i]
 		slots[i] = slots[swap_index]
 		slots[swap_index] = swap_value
-	var building_count := rng.randi_range(2, 3)
+	var building_count := rng.randi_range(3, 4)
 	for i in range(building_count):
 		var offset := slots[i] + Vector3(rng.randf_range(-7.0, 7.0), 0.0, rng.randf_range(-7.0, 7.0))
 		var footprint := Vector2(rng.randf_range(34.0, 44.0), rng.randf_range(30.0, 39.0))
@@ -218,7 +218,28 @@ func _spawn_building(parent: Node3D, path: String, local_pos: Vector3, footprint
 	instance.position = local_pos + Vector3(-center_x * scale, -bounds.position.y * scale, -center_z * scale)
 	var height := bounds.size.y * scale
 	_add_building_collision(parent, local_pos, Vector3(footprint.x * 0.84, height, footprint.y * 0.84))
+	_apply_building_palette(instance, rng)
 	instance.name = "Building_%s" % path.get_file().get_basename()
+
+func _apply_building_palette(root: Node3D, rng: RandomNumberGenerator) -> void:
+	var palette: Array[Color] = [
+		Color("#d8cbb5"), Color("#c4c9c4"), Color("#b8cbd0"),
+		Color("#d6c6b8"), Color("#b9c3b1"), Color("#d5d0c4"),
+		Color("#b7b9c2"), Color("#cbb6a5")
+	]
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		var mesh_node := node as MeshInstance3D
+		if mesh_node.mesh == null:
+			continue
+		for surface_index in range(mesh_node.mesh.get_surface_count()):
+			var source := mesh_node.get_active_material(surface_index)
+			if source is StandardMaterial3D:
+				var standard := source as StandardMaterial3D
+				if standard.albedo_texture == null and standard.albedo_color.get_luminance() > 0.72:
+					var tinted := standard.duplicate() as StandardMaterial3D
+					tinted.albedo_color = palette[rng.randi_range(0, palette.size() - 1)]
+					tinted.roughness = maxf(tinted.roughness, 0.62)
+					mesh_node.set_surface_override_material(surface_index, tinted)
 
 func _measure_bounds(root: Node3D, relative_to: Node3D) -> AABB:
 	var found := false
