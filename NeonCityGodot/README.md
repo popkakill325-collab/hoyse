@@ -1,10 +1,10 @@
 # Neon City — Godot Edition
 
-A new Godot 4 project built from the Neon City browser game as a gameplay and art-direction reference. The original HTML is not used at runtime.
+A native Godot 4.7.2 3D city-driving project. The browser build is reference material only; the original HTML is not used at runtime.
 
 ## Run
 
-1. Open Godot 4.3 or newer.
+1. Open the project with **Godot 4.7.2 stable** (the project is pinned to this engine version).
 2. Import `NeonCityGodot/project.godot`.
 3. Wait for the GLB assets to import.
 4. Press F6/F5 or run the main scene.
@@ -17,6 +17,13 @@ A new Godot 4 project built from the Neon City browser game as a gameplay and ar
 - D / Right — steer right
 - Space — handbrake
 - L — headlights
+
+## Engine and rendering baseline
+
+- Target engine: Godot 4.7.2 stable.
+- Desktop renderer: Forward+ (Vulkan), enabling the modern 3D rendering pipeline.
+- Mobile renderer override: Mobile, for a future mobile export profile.
+- GL Compatibility is no longer the project's default renderer.
 
 ## Implemented foundation
 
