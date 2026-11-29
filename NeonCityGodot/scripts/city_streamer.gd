@@ -54,9 +54,10 @@ func _process(_delta: float) -> void:
 	if _player == null:
 		return
 	var center := Vector2i(floori(_player.global_position.x / CHUNK_SIZE), floori(_player.global_position.z / CHUNK_SIZE))
-	if center == _last_center:
-		return
 	_last_center = center
+	var world_block_x := floori(_player.global_position.x / ROAD_STEP)
+	var world_block_z := floori(_player.global_position.z / ROAD_STEP)
+	district_name = _district_for(world_block_x, world_block_z)
 	var missing: Array[Vector2i] = []
 	for z in range(center.y - LOAD_RADIUS, center.y + LOAD_RADIUS + 1):
 		for x in range(center.x - LOAD_RADIUS, center.x + LOAD_RADIUS + 1):
@@ -64,14 +65,19 @@ func _process(_delta: float) -> void:
 			if not _chunks.has(key):
 				missing.append(key)
 	missing.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
-		return Vector2(a).length_squared() < Vector2(b).length_squared()
+		var da := Vector2(a.x - center.x, a.y - center.y).length_squared()
+		var db := Vector2(b.x - center.x, b.y - center.y).length_squared()
+		return da < db
 	)
 	if not missing.is_empty():
 		_generate_chunk(missing[0].x, missing[0].y, center)
+	var unload_keys: Array[Vector2i] = []
 	for key in _chunks.keys():
 		if abs(key.x - center.x) > UNLOAD_RADIUS or abs(key.y - center.y) > UNLOAD_RADIUS:
-			_chunks[key].queue_free()
-			_chunks.erase(key)
+			unload_keys.append(key)
+	for key in unload_keys:
+		_chunks[key].queue_free()
+		_chunks.erase(key)
 
 func _generate_chunk(cx: int, cz: int, center: Vector2i) -> void:
 	var key := Vector2i(cx, cz)
