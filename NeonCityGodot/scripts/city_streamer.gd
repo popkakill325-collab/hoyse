@@ -163,7 +163,7 @@ func _make_block(parent: Node3D, rng: RandomNumberGenerator, block_x: int, block
 		var offset := slots[i] + Vector3(rng.randf_range(-7.0, 7.0), 0.0, rng.randf_range(-7.0, 7.0))
 		var footprint := Vector2(rng.randf_range(34.0, 44.0), rng.randf_range(30.0, 39.0))
 		var path := _pick_building(rng, district)
-		_spawn_building(parent, path, local_center + offset, footprint, rng.randf_range(18.0, 58.0))
+		_spawn_building(parent, path, local_center + offset, footprint, rng.randf_range(18.0, 58.0), rng)
 
 	if rng.randf() < 0.8:
 		var prop_path: String = PROPS["sakura"] if district == "Old Town" or rng.randf() < 0.45 else PROPS["vending"]
@@ -198,7 +198,7 @@ func _pick_building(rng: RandomNumberGenerator, district: String) -> String:
 			pool = [BUILDINGS["house_modern"], BUILDINGS["machiya"], BUILDINGS["shop"], BUILDINGS["danchi_4"]]
 	return pool[rng.randi_range(0, pool.size() - 1)]
 
-func _spawn_building(parent: Node3D, path: String, local_pos: Vector3, footprint: Vector2, max_height: float) -> void:
+func _spawn_building(parent: Node3D, path: String, local_pos: Vector3, footprint: Vector2, max_height: float, rng: RandomNumberGenerator) -> void:
 	var packed := _load_model(path)
 	if packed == null:
 		return
