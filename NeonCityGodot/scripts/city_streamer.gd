@@ -474,7 +474,7 @@ func _make_block(
 		for z in [-26.0, 26.0]:
 			for x in [-26.0, 26.0]:
 				var lot := center + Vector3(x, 0.0, z)
-				var path := _pick_building(rng, district)
+				var path := _pick_building(rng, district, used_paths)
 				_spawn_building(
 					parent, collision_root, render_batches, path, lot,
 					Vector2(43.0, 43.0), _facing_yaw(x, z), rng
