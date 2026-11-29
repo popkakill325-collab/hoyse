@@ -676,6 +676,11 @@ func _apply_building_palette(root: Node3D, rng: RandomNumberGenerator) -> void:
 		var mesh_node := node as MeshInstance3D
 		if mesh_node.mesh == null:
 			continue
+		# Dithered distance fade keeps the far skyline readable while reducing
+		# geometry submitted from the outer edge of the streamed city.
+		mesh_node.visibility_range_end = 1100.0
+		mesh_node.visibility_range_end_margin = 180.0
+		mesh_node.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		for surface_index in range(mesh_node.mesh.get_surface_count()):
 			var source := mesh_node.get_active_material(surface_index)
 			if source is StandardMaterial3D:
