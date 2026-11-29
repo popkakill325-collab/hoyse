@@ -167,11 +167,15 @@ func _make_block(parent: Node3D, rng: RandomNumberGenerator, block_x: int, block
 			_spawn_building(parent, path, lot, Vector2(span, span), max_height, rng)
 
 func _district_for(block_x: int, block_z: int) -> String:
-	var distance := Vector2(float(block_x), float(block_z)).length()
+	# Block indices are chunk-relative; offset them so the four blocks around
+	# world origin form the actual downtown core.
+	var district_x := float(block_x) - 1.5
+	var district_z := float(block_z) - 1.5
+	var distance := Vector2(district_x, district_z).length()
 	if distance < 2.4:
 		return "Downtown"
-	var region := _district_noise.get_noise_2d(float(block_x), float(block_z))
-	var detail := _district_detail_noise.get_noise_2d(float(block_x), float(block_z))
+	var region := _district_noise.get_noise_2d(district_x, district_z)
+	var detail := _district_detail_noise.get_noise_2d(district_x, district_z)
 	if region < -0.52:
 		return "Old Town"
 	if region < -0.12:
