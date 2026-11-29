@@ -53,8 +53,13 @@ func _physics_process(delta: float) -> void:
 		velocity.y = -0.5
 
 	move_and_slide()
-	if get_slide_collision_count() > 0:
-		speed *= 0.91
+	# Floor contact is normal for a grounded car; only damp speed on actual wall impacts.
+	for collision_index in range(get_slide_collision_count()):
+		var collision := get_slide_collision(collision_index)
+		var normal := collision.get_normal()
+		if normal.y < 0.65 and velocity.dot(normal) < -0.1:
+			speed *= 0.78
+			break
 
 func _process(delta: float) -> void:
 	if camera == null:
