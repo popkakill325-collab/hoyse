@@ -1,0 +1,92 @@
+{
+  "category": "03_street_props",
+  "title": "Уличная инфраструктура и декор",
+  "description": "Остановки, столбы, автоматы, мусорные станции, ограды и городские объекты.",
+  "count": 7,
+  "models": [
+    {
+      "name": "trash_bin_stack",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/trash_bin_stack.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/trash_bin_stack.glb",
+      "category": "03_street_props",
+      "displayNameRu": "trash bin stack",
+      "variantGroup": "trash_bin_stack",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "utility_pole",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/utility_pole.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/utility_pole.glb",
+      "category": "03_street_props",
+      "displayNameRu": "Опора коммуникаций",
+      "variantGroup": "utility_pole",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "drink_machine_red",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/drink_machine_red.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/drink_machine_red.glb",
+      "category": "03_street_props",
+      "displayNameRu": "drink machine red",
+      "variantGroup": "drink_machine_red",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "utility_pole",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/utility_pole.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/utility_pole.glb",
+      "category": "03_street_props",
+      "displayNameRu": "Опора коммуникаций",
+      "variantGroup": "utility_pole",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "vending_machine",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/vending_machine.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/vending_machine.glb",
+      "category": "03_street_props",
+      "displayNameRu": "Торговый автомат",
+      "variantGroup": "vending_machine",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "utility_pole",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/utility_pole.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/utility_pole.glb",
+      "category": "03_street_props",
+      "displayNameRu": "Опора коммуникаций",
+      "variantGroup": "utility_pole",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "vending_machine",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/vending_machine.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/vending_machine.glb",
+      "category": "03_street_props",
+      "displayNameRu": "Торговый автомат",
+      "variantGroup": "vending_machine",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    }
+  ]
+}

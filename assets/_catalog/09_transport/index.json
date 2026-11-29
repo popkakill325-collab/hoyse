@@ -1,0 +1,116 @@
+{
+  "category": "09_transport",
+  "title": "Транспорт",
+  "description": "Велосипеды, рикши и другие транспортные модели.",
+  "count": 9,
+  "models": [
+    {
+      "name": "rickshaw",
+      "pack": "LowPolyCastleTown_v1.0",
+      "path": "assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/rickshaw.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyCastleTown_v1.0/LowPolyCastleTown_v1.0/GLB/rickshaw.glb",
+      "category": "09_transport",
+      "displayNameRu": "Рикша",
+      "variantGroup": "rickshaw",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "bicycle",
+      "pack": "LowPolyIzakayaAlleyPack_v1.0",
+      "path": "assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/bicycle.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyIzakayaAlleyPack_v1.0/LowPolyIzakayaAlleyPack_v1.0/GLB/bicycle.glb",
+      "category": "09_transport",
+      "displayNameRu": "Велосипед",
+      "variantGroup": "bicycle",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "tb_bicycle_shelter_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_bicycle_shelter_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/Godot_Sample_Project/models/tb_bicycle_shelter_01.glb",
+      "category": "09_transport",
+      "displayNameRu": "bicycle shelter 01",
+      "variantGroup": "tb_bicycle_shelter_01",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "tb_bicycle_shelter_01",
+      "pack": "LowPolyJapaneseTownBuildings_GLB_v1.2.1",
+      "path": "assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_bicycle_shelter_01.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTownBuildings_GLB_v1.2.1/LowPolyJapaneseTownBuildings/models/tb_bicycle_shelter_01.glb",
+      "category": "09_transport",
+      "displayNameRu": "bicycle shelter 01",
+      "variantGroup": "tb_bicycle_shelter_01",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "bicycle",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/bicycle.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/bicycle.glb",
+      "category": "09_transport",
+      "displayNameRu": "Велосипед",
+      "variantGroup": "bicycle",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "bus_stop",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/bus_stop.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/bus_stop.glb",
+      "category": "09_transport",
+      "displayNameRu": "Автобусная остановка",
+      "variantGroup": "bus_stop",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "railroad_crossing",
+      "pack": "LowPolyJapaneseTown_v1.0",
+      "path": "assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/railroad_crossing.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolyJapaneseTown_v1.0/LowPolyJapaneseTown_v1.0/GLB/railroad_crossing.glb",
+      "category": "09_transport",
+      "displayNameRu": "Железнодорожный переезд",
+      "variantGroup": "railroad_crossing",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "bicycle",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/bicycle.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/bicycle.glb",
+      "category": "09_transport",
+      "displayNameRu": "Велосипед",
+      "variantGroup": "bicycle",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    },
+    {
+      "name": "bus_stop_sign",
+      "pack": "LowPolySushiJapanStreet_v1.0",
+      "path": "assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/bus_stop_sign.glb",
+      "url": "https://raw.githubusercontent.com/popkakill325-collab/hoyse/main/assets/LowPolySushiJapanStreet_v1.0/LowPolySushiJapanStreet_v1.0/GLB/bus_stop_sign.glb",
+      "category": "09_transport",
+      "displayNameRu": "bus stop вывеска",
+      "variantGroup": "bus_stop_sign",
+      "lodLevel": null,
+      "inspection": "Классификация по имени; визуальная проверка не выполнена",
+      "useHint": "Декор или окружение; проверить масштаб перед размещением"
+    }
+  ]
+}
