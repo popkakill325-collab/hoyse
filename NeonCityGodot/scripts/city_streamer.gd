@@ -272,10 +272,10 @@ func _make_street_props(parent: Node3D, rng: RandomNumberGenerator, cx: int, cz:
 	for i in range(2):
 		var trash_pos := Vector3(rng.randf_range(-185.0, 185.0), 0.0, rng.randf_range(-185.0, 185.0))
 		_spawn_prop(parent, PROPS["trash"], trash_pos, 1.0)
-	if posmod(cz, 6) == 2:
-		_make_water(parent)
 
-func _make_water(parent: Node3D) -> void:
+func _make_water(parent: Node3D, _cx: int, cz: int) -> void:
+	if posmod(cz, 6) != 2:
+		return
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(CHUNK_SIZE, 28.0)
 	var water := MeshInstance3D.new()
