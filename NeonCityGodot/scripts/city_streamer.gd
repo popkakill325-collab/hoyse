@@ -44,7 +44,9 @@ func _ready() -> void:
 	ground_material = _mat(Color("#89978a"), 0.0, 1.0)
 	water_material = _mat(Color("#4b9eae"), 0.18, 0.2)
 	water_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	water_material.albedo_color.a = 0.82
+	var water_color := water_material.albedo_color
+	water_color.a = 0.82
+	water_material.albedo_color = water_color
 	marking_material = _mat(Color("#e5d9ad"), 0.0, 0.8)
 
 func set_player(value: Node3D) -> void:

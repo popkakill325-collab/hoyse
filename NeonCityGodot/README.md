@@ -27,4 +27,4 @@ A new Godot 4 project built from the Neon City browser game as a gameplay and ar
 - Separate HUD and world rendering.
 - Initial canal sections and atmospheric lighting.
 
-The project is intentionally isolated in this folder. The source HTML remains available as a reference and is not modified by this Godot rebuild.
+The project is intentionally isolated in this folder. The 16 curated GLB files are copied into the project asset tree from the repository's existing asset library; the original library remains untouched. The source HTML remains available as a reference and is not modified by this Godot rebuild.

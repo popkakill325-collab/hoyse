@@ -146,7 +146,6 @@ func _build_car_visual() -> void:
 	for x in [-0.58, 0.58]:
 		var lamp := SpotLight3D.new()
 		lamp.position = Vector3(x, 0.76, -2.22)
-		lamp.rotation_degrees.y = 180.0
 		lamp.spot_range = 42.0
 		lamp.spot_angle = 28.0
 		lamp.light_energy = 1.7
