@@ -44,31 +44,31 @@ const BUILDINGS := {
 # Geometry is always scaled uniformly; the parcel fit may reduce the target height
 # but never distorts the model's aspect ratio.
 const BUILDING_PROFILES := {
-	"machiya_house.glb": {"target_height": 8.0, "lot": "small"},
-	"storehouse_kura.glb": {"target_height": 8.0, "lot": "small"},
-	"tb_house_modern_2f_01.glb": {"target_height": 8.0, "lot": "small"},
-	"tb_house_tile_2f_01.glb": {"target_height": 8.0, "lot": "small"},
-	"tb_danchi_4f_01.glb": {"target_height": 14.0, "lot": "large"},
-	"tb_danchi_5f_01.glb": {"target_height": 17.0, "lot": "large"},
-	"tb_shop_house_3f_01.glb": {"target_height": 11.0, "lot": "medium"},
-	"tb_tenant_building_7f_01.glb": {"target_height": 25.0, "lot": "large"},
-	"tb_mansion_10f_01.glb": {"target_height": 34.0, "lot": "large"},
-	"tb_office_building_8f_01.glb": {"target_height": 29.0, "lot": "large"},
-	"tb_tower_mansion_24f_01.glb": {"target_height": 82.0, "lot": "landmark"},
-	"tb_mansion_5f_01.glb": {"target_height": 17.0, "lot": "large"},
-	"tb_pencil_building_6f_01.glb": {"target_height": 21.0, "lot": "medium"},
-	"tb_kanban_shop_2f_01.glb": {"target_height": 8.5, "lot": "small"},
-	"tb_parking_garage_3f_01.glb": {"target_height": 11.0, "lot": "large"},
-	"tb_warehouse_workshop_01.glb": {"target_height": 9.0, "lot": "medium"},
-	"tb_wooden_apartment_2f_01.glb": {"target_height": 8.5, "lot": "small"},
-	"japanese_house.glb": {"target_height": 8.0, "lot": "small"},
-	"ramen_shop.glb": {"target_height": 8.5, "lot": "small"},
-	"izakaya_shop.glb": {"target_height": 8.5, "lot": "small"},
-	"bathhouse.glb": {"target_height": 10.0, "lot": "medium"},
-	"ryokan_main.glb": {"target_height": 10.0, "lot": "medium"},
-	"guest_cottage.glb": {"target_height": 8.0, "lot": "small"},
-	"shrine_hall.glb": {"target_height": 12.0, "lot": "medium"},
-	"pagoda.glb": {"target_height": 22.0, "lot": "medium"}
+	"machiya_house.glb": {"target_height": 8.0},
+	"storehouse_kura.glb": {"target_height": 8.0},
+	"tb_house_modern_2f_01.glb": {"target_height": 8.0},
+	"tb_house_tile_2f_01.glb": {"target_height": 8.0},
+	"tb_danchi_4f_01.glb": {"target_height": 14.0},
+	"tb_danchi_5f_01.glb": {"target_height": 17.0},
+	"tb_shop_house_3f_01.glb": {"target_height": 11.0},
+	"tb_tenant_building_7f_01.glb": {"target_height": 25.0},
+	"tb_mansion_10f_01.glb": {"target_height": 34.0},
+	"tb_office_building_8f_01.glb": {"target_height": 29.0},
+	"tb_tower_mansion_24f_01.glb": {"target_height": 82.0},
+	"tb_mansion_5f_01.glb": {"target_height": 17.0},
+	"tb_pencil_building_6f_01.glb": {"target_height": 21.0},
+	"tb_kanban_shop_2f_01.glb": {"target_height": 8.5},
+	"tb_parking_garage_3f_01.glb": {"target_height": 11.0},
+	"tb_warehouse_workshop_01.glb": {"target_height": 9.0},
+	"tb_wooden_apartment_2f_01.glb": {"target_height": 8.5},
+	"japanese_house.glb": {"target_height": 8.0},
+	"ramen_shop.glb": {"target_height": 8.5},
+	"izakaya_shop.glb": {"target_height": 8.5},
+	"bathhouse.glb": {"target_height": 10.0},
+	"ryokan_main.glb": {"target_height": 10.0},
+	"guest_cottage.glb": {"target_height": 8.0},
+	"shrine_hall.glb": {"target_height": 12.0},
+	"pagoda.glb": {"target_height": 22.0}
 }
 
 var _player: Node3D
@@ -497,6 +497,7 @@ func _make_block(
 	if district == "Commercial" and rng.randf() < 0.08:
 		var corner_slots := [0, 2, 6, 8]
 		parking_slot = corner_slots[rng.randi_range(0, corner_slots.size() - 1)]
+		used_paths.append(BUILDINGS["parking"])
 
 	var slot := 0
 	for z in positions:
@@ -641,8 +642,11 @@ func _spawn_building(
 	if source_mesh.get_surface_count() == 0:
 		return
 
-	var profile: Dictionary = BUILDING_PROFILES.get(path.get_file(), {})
-	var target_height := float(profile.get("target_height", source_bounds.size.y))
+	if not BUILDING_PROFILES.has(path.get_file()):
+		push_warning("City: missing scale profile for building asset %s" % path)
+		return
+	var profile: Dictionary = BUILDING_PROFILES[path.get_file()]
+	var target_height := float(profile["target_height"])
 
 	# Calculate the true parcel footprint after facade orientation. The old
 	# implementation used max(X, Z) for both axes, which mis-sized rectangular
