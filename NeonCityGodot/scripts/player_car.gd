@@ -74,7 +74,7 @@ func _build_collision() -> void:
 	shape.size = Vector3(1.85, 1.25, 4.25)
 	var collision := CollisionShape3D.new()
 	collision.shape = shape
-	collision.position.y = 0.66
+	collision.position.y = 0.625
 	add_child(collision)
 
 func _material(color: Color, metallic := 0.0, roughness := 0.55) -> StandardMaterial3D:

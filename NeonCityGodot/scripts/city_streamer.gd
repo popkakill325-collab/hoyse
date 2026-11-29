@@ -110,7 +110,7 @@ func _make_ground(parent: Node3D) -> void:
 	ground.name = "Terrain"
 	ground.mesh = plane
 	ground.material_override = ground_material
-	ground.position.y = -0.16
+	ground.position.y = -0.02
 	parent.add_child(ground)
 
 	var body := StaticBody3D.new()
@@ -119,7 +119,7 @@ func _make_ground(parent: Node3D) -> void:
 	var box := BoxShape3D.new()
 	box.size = Vector3(CHUNK_SIZE, 0.5, CHUNK_SIZE)
 	shape.shape = box
-	shape.position.y = -0.38
+	shape.position.y = -0.25
 	body.add_child(shape)
 	parent.add_child(body)
 
