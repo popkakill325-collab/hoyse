@@ -75,7 +75,10 @@ func _process(_delta: float) -> void:
 		_speed_label.text = "%03d  KM/H" % kmh
 		_fps_label.text = "%d FPS" % Engine.get_frames_per_second()
 	if _city != null:
-		_district_label.text = "JAPAN  /  %s" % _city.district_name
+		if _city.asset_load_progress < 0.999:
+			_district_label.text = "CITY ASSETS  /  %d%%" % int(_city.asset_load_progress * 100.0)
+		else:
+			_district_label.text = "JAPAN  /  %s" % _city.district_name
 
 func _panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
