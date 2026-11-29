@@ -156,27 +156,30 @@ func _make_block(parent: Node3D, rng: RandomNumberGenerator, block_x: int, block
 	var district := _district_for(block_x, block_z)
 	var center := Vector3(-CHUNK_SIZE * 0.5 + ROAD_STEP * (bx + 0.5), 0.0, -CHUNK_SIZE * 0.5 + ROAD_STEP * (bz + 0.5))
 
-	# Downtown plots are larger: high-rises need room to keep their real height
-	# instead of being crushed to fit the same tiny footprint as a detached house.
 	if district == "Downtown":
-		for z in [-27.0, 27.0]:
-			for x in [-27.0, 27.0]:
-				var lot := center + Vector3(x + rng.randf_range(-2.0, 2.0), 0.0, z + rng.randf_range(-2.0, 2.0))
+		# Four substantial plots leave a clear perimeter for sidewalks and access.
+		for z in [-26.0, 26.0]:
+			for x in [-26.0, 26.0]:
+				var lot := center + Vector3(x, 0.0, z)
 				var path := _pick_building(rng, district)
-				_spawn_building(parent, path, lot, Vector2(46.0, 46.0), 110.0, _facing_yaw(x, z), rng)
+				_spawn_building(parent, path, lot, Vector2(43.0, 43.0), 120.0, _facing_yaw(x, z), rng)
 		return
 
-	# Low-rise districts use smaller residential plots; detached houses must
-	# not be scaled to the same width as apartment blocks.
-	for z in [-34.0, 0.0, 34.0]:
-		for x in [-34.0, 0.0, 34.0]:
-			var lot := center + Vector3(x + rng.randf_range(-1.5, 1.5), 0.0, z + rng.randf_range(-1.5, 1.5))
-			var path := _pick_building(rng, district)
-			# Parking garages are deliberately scarce and only appear in commercial
-			# blocks, where their entrance can face the surrounding street.
-			if district == "Commercial" and rng.randf() < 0.045:
-				path = BUILDINGS["parking"]
-			_spawn_building(parent, path, lot, Vector2(29.0, 29.0), 52.0, _facing_yaw(x, z), rng)
+	# Three rows of plots form a compact, continuous urban block. Commercial
+	# streets get active frontages; residential blocks stay free of parking decks.
+	var parking_slot := -1
+	if district == "Commercial" and rng.randf() < 0.08:
+		parking_slot = rng.randi_range(0, 2) # one corner lot, never several garages
+
+	var slot := 0
+	for z in [-33.0, 0.0, 33.0]:
+		for x in [-33.0, 0.0, 33.0]:
+			var lot := center + Vector3(x, 0.0, z)
+			var path := BUILDINGS["parking"] if slot == parking_slot else _pick_building(rng, district)
+			var yaw := _facing_yaw(x, z)
+			# The garage ramp/vehicle opening faces the street-facing side.
+			_spawn_building(parent, path, lot, Vector2(27.0, 27.0), 56.0, yaw, rng)
+			slot += 1
 
 func _facing_yaw(x: float, z: float) -> float:
 	# GLB building fronts are authored toward local -Z. Turn that facade toward
@@ -235,51 +238,95 @@ func _spawn_building(parent: Node3D, path: String, local_pos: Vector3, footprint
 	var instance := packed.instantiate() as Node3D
 	if instance == null:
 		return
-	instance.rotation.y = yaw
+
+	# Measure the authored model before rotation. This keeps the original
+	# proportions stable and avoids a rotated AABB distorting the fit calculation.
 	parent.add_child(instance)
-	var bounds := _measure_bounds(instance, parent)
-	if bounds.size.x <= 0.001 or bounds.size.z <= 0.001 or bounds.size.y <= 0.001:
+	var source_bounds := _measure_bounds(instance, parent)
+	if source_bounds.size.x <= 0.001 or source_bounds.size.z <= 0.001 or source_bounds.size.y <= 0.001:
 		instance.queue_free()
 		return
 
-	var model_width := maxf(bounds.size.x, bounds.size.z)
 	var file_name := path.get_file().to_lower()
-	var is_house := file_name.contains("house") or file_name.contains("machiya") or file_name.contains("kura") or file_name.contains("cottage")
-	var is_highrise := file_name.contains("tower") or file_name.contains("mansion") or file_name.contains("office") or file_name.contains("tenant") or file_name.contains("pencil") or file_name.contains("danchi")
-	var is_parking := file_name.contains("parking")
-
-	# Match scale targets to the architectural class. Detached houses stay
-	# compact; tall buildings get a much wider plot so their height is preserved.
-	var target_width := 20.0
-	var max_scale := 1.45
-	if is_house:
-		target_width = 15.5
-		max_scale = 1.25
-	elif is_highrise:
-		target_width = 42.0
-		max_scale = 1.8
-	elif is_parking:
-		target_width = 30.0
-		max_scale = 1.45
+	var target_height := _target_building_height(file_name)
+	var width_limit := 22.0
+	if file_name.contains("tower") or file_name.contains("mansion_10f") or file_name.contains("office") or file_name.contains("tenant") or file_name.contains("pencil") or file_name.contains("danchi"):
+		width_limit = 39.0
+	elif file_name.contains("parking"):
+		width_limit = 25.0
+	elif file_name.contains("warehouse"):
+		width_limit = 28.0
+	elif file_name.contains("house") or file_name.contains("machiya") or file_name.contains("kura") or file_name.contains("cottage"):
+		width_limit = 12.5
+	elif file_name.contains("shop") or file_name.contains("izakaya") or file_name.contains("ramen"):
+		width_limit = 17.0
 	else:
-		target_width = 22.0
-		max_scale = 1.35
+		width_limit = 21.0
 
-	var allowed_width := minf(footprint.x, target_width)
-	var fit_scale := allowed_width / model_width
-	# Height is an upper safety limit only; it must never shrink a skyscraper
-	# merely because its authored model is tall.
-	var scale := minf(fit_scale, max_scale)
-	if bounds.size.y * scale > max_height:
-		scale = minf(scale, max_height / bounds.size.y)
-	instance.scale = Vector3.ONE * scale
+	var model_width := maxf(source_bounds.size.x, source_bounds.size.z)
+	var desired_scale := target_height / source_bounds.size.y
+	var width_scale := minf(footprint.x, width_limit) / model_width
+	var depth_scale := minf(footprint.y, width_limit) / model_width
+	var final_scale := minf(desired_scale, minf(width_scale, depth_scale))
+	# Only use the plot height as a hard safety ceiling; don't squash tall
+	# buildings to a generic district-wide height.
+	if source_bounds.size.y * final_scale > max_height:
+		final_scale = max_height / source_bounds.size.y
 
-	var center_x := bounds.position.x + bounds.size.x * 0.5
-	var center_z := bounds.position.z + bounds.size.z * 0.5
-	instance.position = local_pos + Vector3(-center_x * scale, -bounds.position.y * scale, -center_z * scale)
-	_add_building_collision(parent, local_pos, bounds.size * scale)
+	instance.scale = Vector3.ONE * final_scale
+	instance.rotation.y = yaw
+	var scaled_center := Vector3(
+		(source_bounds.position.x + source_bounds.size.x * 0.5) * final_scale,
+		source_bounds.position.y * final_scale,
+		(source_bounds.position.z + source_bounds.size.z * 0.5) * final_scale
+	)
+	instance.position = local_pos - Vector3(
+		(cos(yaw) * scaled_center.x + sin(yaw) * scaled_center.z),
+		scaled_center.y,
+		(-sin(yaw) * scaled_center.x + cos(yaw) * scaled_center.z)
+	)
+
+	# Recalculate the rotated world-space bounds for collision. This prevents
+	# the car from clipping through corners of rotated buildings.
+	var final_bounds := _measure_bounds(instance, parent)
+	_add_building_collision(parent, final_bounds.position + final_bounds.size * 0.5, final_bounds.size)
 	_apply_building_palette(instance, rng)
 	instance.name = "Building_%s" % path.get_file().get_basename()
+
+func _target_building_height(file_name: String) -> float:
+	if file_name.contains("tower_mansion_24f"):
+		return 82.0
+	if file_name.contains("mansion_10f"):
+		return 34.0
+	if file_name.contains("office_building_8f"):
+		return 29.0
+	if file_name.contains("tenant_building_7f"):
+		return 25.0
+	if file_name.contains("pencil_building_6f"):
+		return 21.0
+	if file_name.contains("mansion_5f") or file_name.contains("danchi_5f"):
+		return 17.0
+	if file_name.contains("danchi_4f"):
+		return 14.0
+	if file_name.contains("shop_house_3f"):
+		return 11.0
+	if file_name.contains("parking_garage"):
+		return 11.0
+	if file_name.contains("warehouse"):
+		return 9.0
+	if file_name.contains("wooden_apartment"):
+		return 8.5
+	if file_name.contains("house") or file_name.contains("machiya") or file_name.contains("kura") or file_name.contains("cottage"):
+		return 8.0
+	if file_name.contains("pagoda"):
+		return 22.0
+	if file_name.contains("shrine"):
+		return 12.0
+	if file_name.contains("bathhouse") or file_name.contains("ryokan"):
+		return 10.0
+	if file_name.contains("izakaya") or file_name.contains("ramen") or file_name.contains("kanban"):
+		return 8.5
+	return 12.0
 
 func _apply_building_palette(root: Node3D, rng: RandomNumberGenerator) -> void:
 	var palette: Array[Color] = [
