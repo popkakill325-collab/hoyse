@@ -1,7 +1,7 @@
 extends Node3D
 
 const CHUNK_SIZE := 480.0
-const ROAD_STEP := 240.0
+const ROAD_STEP := 120.0
 const LOAD_RADIUS := 1
 const UNLOAD_RADIUS := 2
 
@@ -32,42 +32,6 @@ const BUILDINGS := {
 	"shrine": "res://assets/buildings/shrine_hall.glb",
 	"pagoda": "res://assets/buildings/pagoda.glb"
 }
-const PROPS := {
-	"vending": "res://assets/props/vending_machine.glb",
-	"pole": "res://assets/props/utility_pole.glb",
-	"sakura": "res://assets/props/sakura_tree.glb",
-	"lamp": "res://assets/props/street_lamp.glb",
-	"trash": "res://assets/props/trash_bin_stack.glb",
-	"bicycle": "res://assets/props/bicycle.glb",
-	"bus_stop": "res://assets/props/bus_stop.glb",
-	"drink_red": "res://assets/props/drink_machine_red.glb",
-	"lantern_string": "res://assets/props/lantern_string.glb",
-	"torii": "res://assets/props/torii_gate.glb",
-	"koi_pond": "res://assets/props/koi_pond.glb",
-	"bamboo": "res://assets/props/bamboo_cluster.glb",
-	"bamboo_fence": "res://assets/props/bamboo_fence.glb",
-	"zen_garden": "res://assets/props/zen_garden.glb",
-	"neon_sign": "res://assets/props/neon_sign.glb",
-	"red_lantern": "res://assets/props/red_lantern.glb",
-	"paper_lantern": "res://assets/props/paper_lantern_long.glb",
-	"shop_sign": "res://assets/props/shop_sign.glb",
-	"barrel": "res://assets/props/sake_barrel.glb",
-	"cat": "res://assets/props/cat_statue.glb",
-	"yokocho_gate": "res://assets/props/yokocho_gate.glb",
-	"cherry": "res://assets/props/cherry_tree.glb",
-	"maple": "res://assets/props/maple_tree.glb",
-	"pine": "res://assets/props/pine_tree_japanese.glb",
-	"stone_lantern": "res://assets/props/stone_lantern.glb",
-	"bench": "res://assets/props/wooden_bench.glb",
-	"hot_rocks": "res://assets/props/hot_spring_rocks.glb",
-	"foot_bath": "res://assets/props/foot_bath.glb",
-	"onsen_bamboo": "res://assets/props/onsen_bamboo.glb",
-	"umbrella": "res://assets/props/paper_umbrella.glb",
-	"fountain": "res://assets/props/purification_fountain.glb",
-	"komainu": "res://assets/props/komainu.glb",
-	"wood_bridge": "res://assets/props/wooden_bridge.glb"
-}
-
 var _player: Node3D
 var _chunks: Dictionary = {}
 var _model_cache: Dictionary = {}
@@ -79,7 +43,6 @@ var district_name := "Residential"
 var road_material: StandardMaterial3D
 var sidewalk_material: StandardMaterial3D
 var ground_material: StandardMaterial3D
-var water_material: StandardMaterial3D
 var marking_material: StandardMaterial3D
 
 func _ready() -> void:
@@ -96,11 +59,6 @@ func _ready() -> void:
 	road_material = _mat(Color("#424b55"), 0.0, 0.92)
 	sidewalk_material = _mat(Color("#a8a9a0"), 0.0, 0.9)
 	ground_material = _mat(Color("#89978a"), 0.0, 1.0)
-	water_material = _mat(Color("#4b9eae"), 0.18, 0.2)
-	water_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	var water_color := water_material.albedo_color
-	water_color.a = 0.82
-	water_material.albedo_color = water_color
 	marking_material = _mat(Color("#e5d9ad"), 0.0, 0.8)
 
 func set_player(value: Node3D) -> void:
@@ -149,13 +107,10 @@ func _generate_chunk(cx: int, cz: int, center: Vector2i) -> void:
 
 	_make_ground(chunk)
 	_make_roads(chunk, cx, cz)
-	_make_water(chunk, cx, cz)
 
-	for bz in range(2):
-		for bx in range(2):
-			_make_block(chunk, rng, cx * 2 + bx, cz * 2 + bz, bx, bz)
-
-	_make_street_props(chunk, rng, cx, cz)
+	for bz in range(4):
+		for bx in range(4):
+			_make_block(chunk, rng, cx * 4 + bx, cz * 4 + bz, bx, bz)
 
 func _make_ground(parent: Node3D) -> void:
 	var plane := PlaneMesh.new()
@@ -178,79 +133,38 @@ func _make_ground(parent: Node3D) -> void:
 	parent.add_child(body)
 
 func _make_roads(parent: Node3D, cx: int, cz: int) -> void:
-	for i in range(3):
+	for i in range(5):
 		var local := -CHUNK_SIZE * 0.5 + ROAD_STEP * i
-		var global_x := cx * 2 + i
-		var global_z := cz * 2 + i
-		var width_x := 19.0 if posmod(global_x, 4) == 0 else 13.0
-		var width_z := 19.0 if posmod(global_z, 4) == 0 else 13.0
-		_add_box(parent, Vector3(width_x, 0.12, CHUNK_SIZE), Vector3(local, 0.015, 0.0), road_material, "Road_X")
-		_add_box(parent, Vector3(CHUNK_SIZE, 0.12, width_z), Vector3(0.0, 0.025, local), road_material, "Road_Z")
-		_add_box(parent, Vector3(2.0, 0.18, CHUNK_SIZE), Vector3(local - width_x * 0.5 - 1.0, 0.12, 0.0), sidewalk_material, "Walk_X")
-		_add_box(parent, Vector3(2.0, 0.18, CHUNK_SIZE), Vector3(local + width_x * 0.5 + 1.0, 0.12, 0.0), sidewalk_material, "Walk_X")
-		_add_box(parent, Vector3(CHUNK_SIZE, 0.18, 2.0), Vector3(0.0, 0.13, local - width_z * 0.5 - 1.0), sidewalk_material, "Walk_Z")
-		_add_box(parent, Vector3(CHUNK_SIZE, 0.18, 2.0), Vector3(0.0, 0.13, local + width_z * 0.5 + 1.0), sidewalk_material, "Walk_Z")
-
-	for road in range(2):
+		var gx := cx * 4 + i
+		var gz := cz * 4 + i
+		var wx := 17.0 if posmod(gx, 4) == 0 else 12.5
+		var wz := 17.0 if posmod(gz, 4) == 0 else 12.5
+		_add_box(parent, Vector3(wx, 0.12, CHUNK_SIZE), Vector3(local, 0.015, 0.0), road_material, "Road_X")
+		_add_box(parent, Vector3(CHUNK_SIZE, 0.12, wz), Vector3(0.0, 0.025, local), road_material, "Road_Z")
+		_add_box(parent, Vector3(2.0, 0.18, CHUNK_SIZE), Vector3(local - wx * 0.5 - 1.0, 0.12, 0.0), sidewalk_material, "Walk_X")
+		_add_box(parent, Vector3(2.0, 0.18, CHUNK_SIZE), Vector3(local + wx * 0.5 + 1.0, 0.12, 0.0), sidewalk_material, "Walk_X")
+		_add_box(parent, Vector3(CHUNK_SIZE, 0.18, 2.0), Vector3(0.0, 0.13, local - wz * 0.5 - 1.0), sidewalk_material, "Walk_Z")
+		_add_box(parent, Vector3(CHUNK_SIZE, 0.18, 2.0), Vector3(0.0, 0.13, local + wz * 0.5 + 1.0), sidewalk_material, "Walk_Z")
+	for road in range(4):
 		for dash in range(12):
-			var z := -CHUNK_SIZE * 0.5 + 18.0 + dash * 39.0
-			_add_box(parent, Vector3(0.18, 0.025, 13.0), Vector3(-CHUNK_SIZE * 0.5 + ROAD_STEP * (road + 1), 0.105, z), marking_material, "LaneDash")
-			var x := -CHUNK_SIZE * 0.5 + 18.0 + dash * 39.0
-			_add_box(parent, Vector3(13.0, 0.025, 0.18), Vector3(x, 0.115, -CHUNK_SIZE * 0.5 + ROAD_STEP * (road + 1)), marking_material, "LaneDash")
+			var along := -CHUNK_SIZE * 0.5 + 18.0 + dash * 39.0
+			var line := -CHUNK_SIZE * 0.5 + ROAD_STEP * (road + 1)
+			_add_box(parent, Vector3(0.18, 0.025, 13.0), Vector3(line, 0.105, along), marking_material, "LaneDash")
+			_add_box(parent, Vector3(13.0, 0.025, 0.18), Vector3(along, 0.115, line), marking_material, "LaneDash")
 
 func _make_block(parent: Node3D, rng: RandomNumberGenerator, block_x: int, block_z: int, bx: int, bz: int) -> void:
 	var district := _district_for(block_x, block_z)
-	var local_center := Vector3(-CHUNK_SIZE * 0.5 + ROAD_STEP * (bx + 0.5), 0.0, -CHUNK_SIZE * 0.5 + ROAD_STEP * (bz + 0.5))
-	# Six lots per block: three narrow frontages across two rows.
-	var slots: Array[Vector3] = []
-	for z in [-54.0, 54.0]:
-		for x in [-64.0, 0.0, 64.0]:
-			slots.append(Vector3(x, 0.0, z))
-	for i in range(slots.size() - 1, 0, -1):
-		var swap_index := rng.randi_range(0, i)
-		var swap_value := slots[i]
-		slots[i] = slots[swap_index]
-		slots[swap_index] = swap_value
-
-	for i in range(slots.size()):
-		var offset := slots[i] + Vector3(rng.randf_range(-5.0, 5.0), 0.0, rng.randf_range(-5.0, 5.0))
-		var footprint := Vector2(rng.randf_range(43.0, 54.0), rng.randf_range(40.0, 49.0))
-		var path := _pick_building(rng, district)
-		var height_limit := 66.0 if district == "Downtown" else 48.0
-		_spawn_building(parent, path, local_center + offset, footprint, height_limit, rng)
-
-	_make_block_props(parent, rng, district, local_center)
-
-func _make_block_props(parent: Node3D, rng: RandomNumberGenerator, district: String, center: Vector3) -> void:
-	var pool: Array[String] = []
-	match district:
-		"Old Town":
-			pool = [PROPS["bamboo"], PROPS["bamboo_fence"], PROPS["paper_lantern"], PROPS["lantern_string"], PROPS["stone_lantern"], PROPS["bench"], PROPS["barrel"], PROPS["cat"], PROPS["cherry"]]
-		"Residential":
-			pool = [PROPS["bicycle"], PROPS["bamboo"], PROPS["cherry"], PROPS["maple"], PROPS["bench"], PROPS["drink_red"], PROPS["bus_stop"]]
-		"Commercial":
-			pool = [PROPS["neon_sign"], PROPS["red_lantern"], PROPS["paper_lantern"], PROPS["lantern_string"], PROPS["shop_sign"], PROPS["barrel"], PROPS["bicycle"], PROPS["drink_red"], PROPS["yokocho_gate"]]
-		"Downtown":
-			pool = [PROPS["bicycle"], PROPS["drink_red"], PROPS["neon_sign"], PROPS["shop_sign"], PROPS["bench"], PROPS["pine"]]
-		"Shrine":
-			pool = [PROPS["torii"], PROPS["koi_pond"], PROPS["bamboo"], PROPS["bamboo_fence"], PROPS["zen_garden"], PROPS["stone_lantern"], PROPS["fountain"], PROPS["komainu"], PROPS["cherry"], PROPS["wood_bridge"]]
-		"Onsen":
-			pool = [PROPS["hot_rocks"], PROPS["foot_bath"], PROPS["onsen_bamboo"], PROPS["maple"], PROPS["paper_lantern"], PROPS["stone_lantern"], PROPS["bench"], PROPS["umbrella"]]
-		_:
-			pool = [PROPS["bicycle"], PROPS["cherry"], PROPS["maple"], PROPS["drink_red"], PROPS["neon_sign"], PROPS["bench"], PROPS["bamboo"], PROPS["barrel"]]
-
-	var prop_count := rng.randi_range(5, 8) if district == "Commercial" or district == "Old Town" else rng.randi_range(3, 6)
-	for i in range(prop_count):
-		var path: String = pool[rng.randi_range(0, pool.size() - 1)]
-		var position: Vector3
-		if rng.randf() < 0.5:
-			position = center + Vector3(rng.randf_range(-88.0, 88.0), 0.0, rng.randf_range(-13.0, 13.0))
-		else:
-			position = center + Vector3(rng.randf_range(-13.0, 13.0), 0.0, rng.randf_range(-88.0, 88.0))
-		var scale_value := rng.randf_range(0.82, 1.18)
-		if path == PROPS["cherry"] or path == PROPS["maple"] or path == PROPS["pine"] or path == PROPS["bamboo"] or path == PROPS["onsen_bamboo"]:
-			scale_value = rng.randf_range(0.9, 1.35)
-		_spawn_prop(parent, path, position, scale_value)
+	var center := Vector3(-CHUNK_SIZE * 0.5 + ROAD_STEP * (bx + 0.5), 0.0, -CHUNK_SIZE * 0.5 + ROAD_STEP * (bz + 0.5))
+	var offsets := [-34.0, 0.0, 34.0]
+	for z in offsets:
+		for x in offsets:
+			var lot := center + Vector3(x + rng.randf_range(-2.0, 2.0), 0.0, z + rng.randf_range(-2.0, 2.0))
+			var span := rng.randf_range(21.0, 27.0)
+			var path := _pick_building(rng, district)
+			var max_height := 78.0 if district == "Downtown" else 48.0
+			if district == "Residential" or district == "Old Town":
+				max_height = 25.0
+			_spawn_building(parent, path, lot, Vector2(span, span), max_height, rng)
 
 func _district_for(block_x: int, block_z: int) -> String:
 	var distance := Vector2(float(block_x), float(block_z)).length()
@@ -305,13 +219,13 @@ func _spawn_building(parent: Node3D, path: String, local_pos: Vector3, footprint
 		instance.queue_free()
 		return
 	var horizontal := maxf(bounds.size.x, bounds.size.z)
-	var scale := minf(minf(footprint.x, footprint.y) / horizontal, max_height / bounds.size.y)
+	var fit_scale := minf(footprint.x / horizontal, max_height / bounds.size.y)
+	var scale := clampf(fit_scale, 0.72, 2.0)
 	instance.scale = Vector3.ONE * scale
 	var center_x := bounds.position.x + bounds.size.x * 0.5
 	var center_z := bounds.position.z + bounds.size.z * 0.5
 	instance.position = local_pos + Vector3(-center_x * scale, -bounds.position.y * scale, -center_z * scale)
-	var height := bounds.size.y * scale
-	_add_building_collision(parent, local_pos, Vector3(footprint.x * 0.84, height, footprint.y * 0.84))
+	_add_building_collision(parent, local_pos, bounds.size * scale)
 	_apply_building_palette(instance, rng)
 	instance.name = "Building_%s" % path.get_file().get_basename()
 
@@ -361,50 +275,6 @@ func _add_building_collision(parent: Node3D, pos: Vector3, size: Vector3) -> voi
 	collision.shape = shape
 	body.add_child(collision)
 	parent.add_child(body)
-
-func _spawn_prop(parent: Node3D, path: String, local_pos: Vector3, scale_value: float) -> void:
-	var packed := _load_model(path)
-	if packed == null:
-		return
-	var instance := packed.instantiate() as Node3D
-	if instance == null:
-		return
-	instance.scale = Vector3.ONE * scale_value
-	instance.rotation.y = fposmod(absf(local_pos.x * 0.173 + local_pos.z * 0.119), TAU)
-	instance.position = local_pos
-	parent.add_child(instance)
-
-func _make_street_props(parent: Node3D, rng: RandomNumberGenerator, cx: int, cz: int) -> void:
-	for i in range(6):
-		var side := -1.0 if i % 2 == 0 else 1.0
-		var road_offset := side * 9.5
-		var along := rng.randf_range(-190.0, 190.0)
-		var lamp_pos := Vector3(road_offset, 0.0, along) if i < 2 else Vector3(along, 0.0, road_offset)
-		_spawn_prop(parent, PROPS["lamp"], lamp_pos, 1.15)
-	for i in range(5):
-		var x := rng.randf_range(-205.0, 205.0)
-		var z := rng.randf_range(-205.0, 205.0)
-		_spawn_prop(parent, PROPS["pole"], Vector3(x, 0.0, z), 1.0)
-	for i in range(3):
-		var trash_pos := Vector3(rng.randf_range(-185.0, 185.0), 0.0, rng.randf_range(-185.0, 185.0))
-		_spawn_prop(parent, PROPS["trash"], trash_pos, 1.0)
-	if rng.randf() < 0.65:
-		var stop_pos := Vector3(-9.5 if rng.randf() < 0.5 else 9.5, 0.0, rng.randf_range(-175.0, 175.0))
-		_spawn_prop(parent, PROPS["bus_stop"], stop_pos, 1.0)
-
-func _make_water(parent: Node3D, _cx: int, cz: int) -> void:
-	if posmod(cz, 6) != 2:
-		return
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(CHUNK_SIZE, 28.0)
-	var water := MeshInstance3D.new()
-	water.name = "Canal"
-	water.mesh = plane
-	water.material_override = water_material
-	water.position = Vector3(0.0, -0.04, 0.0)
-	parent.add_child(water)
-	_add_box(parent, Vector3(CHUNK_SIZE, 0.55, 1.2), Vector3(0.0, 0.12, -14.8), sidewalk_material, "CanalBank")
-	_add_box(parent, Vector3(CHUNK_SIZE, 0.55, 1.2), Vector3(0.0, 0.12, 14.8), sidewalk_material, "CanalBank")
 
 func _add_box(parent: Node3D, size: Vector3, pos: Vector3, material: Material, node_name: String) -> void:
 	var mesh := BoxMesh.new()
