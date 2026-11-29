@@ -34,6 +34,18 @@ func _setup_environment() -> void:
 	environment.ambient_light_color = Color("#b7c9d0")
 	environment.ambient_light_energy = 0.72
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	# Forward+ screen-space effects add contact depth and restrained reflections
+	# without replacing authored materials or using expensive real-time GI.
+	environment.ssao_enabled = true
+	environment.ssao_radius = 1.35
+	environment.ssao_intensity = 1.2
+	environment.ssao_power = 1.2
+	environment.ssao_detail = 0.25
+	environment.ssao_sharpness = 0.9
+	environment.ssr_enabled = true
+	environment.ssr_max_steps = 48
+	environment.ssr_fade_in = 0.15
+	environment.ssr_fade_out = 2.0
 	environment.fog_enabled = true
 	environment.fog_light_color = Color("#a9c2c8")
 	environment.fog_density = 0.0014
