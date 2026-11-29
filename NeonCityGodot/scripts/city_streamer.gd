@@ -169,7 +169,8 @@ func _make_block(parent: Node3D, rng: RandomNumberGenerator, block_x: int, block
 	# streets get active frontages; residential blocks stay free of parking decks.
 	var parking_slot := -1
 	if district == "Commercial" and rng.randf() < 0.08:
-		parking_slot = rng.randi_range(0, 2) # one corner lot, never several garages
+		var corner_slots := [0, 2, 6, 8]
+		parking_slot = corner_slots[rng.randi_range(0, corner_slots.size() - 1)] # one corner lot, never several garages
 
 	var slot := 0
 	for z in [-33.0, 0.0, 33.0]:
@@ -289,7 +290,11 @@ func _spawn_building(parent: Node3D, path: String, local_pos: Vector3, footprint
 	# Recalculate the rotated world-space bounds for collision. This prevents
 	# the car from clipping through corners of rotated buildings.
 	var final_bounds := _measure_bounds(instance, parent)
-	_add_building_collision(parent, final_bounds.position + final_bounds.size * 0.5, final_bounds.size)
+	_add_building_collision(parent, Vector3(
+		final_bounds.position.x + final_bounds.size.x * 0.5,
+		final_bounds.position.y,
+		final_bounds.position.z + final_bounds.size.z * 0.5
+	), final_bounds.size)
 	_apply_building_palette(instance, rng)
 	instance.name = "Building_%s" % path.get_file().get_basename()
 
