@@ -1,0 +1,41 @@
+name: Godot 4.7.2 validation
+
+on:
+  push:
+    paths:
+      - "NeonCityGodot/**"
+      - ".github/workflows/godot-validate.yml"
+  pull_request:
+    paths:
+      - "NeonCityGodot/**"
+      - ".github/workflows/godot-validate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  godot-headless:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Install exact Godot version
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          use-dotnet: false
+          include-templates: false
+
+      - name: Verify engine version
+        run: |
+          godot --version
+          godot --version | grep -q "^4.7.2.stable"
+
+      - name: Import all project resources
+        run: godot --headless --editor --path NeonCityGodot --import --quit
+
+      - name: Launch world and validate runtime scripts
+        run: godot --headless --path NeonCityGodot --quit-after 180
