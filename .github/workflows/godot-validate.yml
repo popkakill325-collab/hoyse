@@ -37,5 +37,8 @@ jobs:
       - name: Import all project resources
         run: godot --headless --editor --path NeonCityGodot --import --quit
 
+      - name: Audit imported GLB hierarchies and dimensions
+        run: godot --headless --path NeonCityGodot --script res://tools/asset_audit.gd
+
       - name: Run streamed-city startup validation
         run: godot --headless --path NeonCityGodot --script res://tools/ci_validate.gd
