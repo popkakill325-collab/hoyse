@@ -9,6 +9,7 @@ const UNLOAD_RADIUS := 2
 # of imported scenes in one frame.
 const MAX_BLOCKS_PER_FRAME := 2
 const BUILD_BUDGET_USEC := 3000
+const MAX_BUILDINGS_PER_MODEL_PER_CHUNK := 256
 
 const BUILDINGS := {
 	"machiya": "res://assets/buildings/machiya_house.glb",
@@ -41,9 +42,10 @@ const BUILDINGS := {
 var _player: Node3D
 var _chunks: Dictionary = {}
 var _chunk_collision_roots: Dictionary = {}
+var _chunk_render_batches: Dictionary = {}
 var _chunk_jobs: Array[Dictionary] = []
 var _model_cache: Dictionary = {}
-var _model_bounds_cache: Dictionary = {}
+var _model_geometry_cache: Dictionary = {}
 var _pending_model_loads: Array[String] = []
 var _failed_model_paths: Array[String] = []
 var _models_ready := false
@@ -190,6 +192,7 @@ func _sync_chunks(center: Vector2i) -> void:
 		old_chunk.queue_free()
 		_chunks.erase(key)
 		_chunk_collision_roots.erase(key)
+		_chunk_render_batches.erase(key)
 
 	if not unload_keys.is_empty():
 		var retained_jobs: Array[Dictionary] = []
@@ -217,6 +220,7 @@ func _generate_chunk(cx: int, cz: int) -> void:
 	collision_root.name = "ChunkCollision"
 	chunk.add_child(collision_root)
 	_chunk_collision_roots[key] = collision_root
+	_chunk_render_batches[key] = {}
 
 	_make_ground(chunk, collision_root)
 	_make_roads(chunk, cx, cz)
@@ -268,9 +272,11 @@ func _process_chunk_jobs(player_position: Vector3) -> void:
 
 		var chunk: Node3D = _chunks[key]
 		var collision_root: StaticBody3D = _chunk_collision_roots[key]
+		var render_batches: Dictionary = _chunk_render_batches[key]
 		_make_block(
 			chunk,
 			collision_root,
+			render_batches,
 			rng,
 			block_x,
 			block_z,
@@ -400,6 +406,7 @@ func _add_road_multimesh(
 func _make_block(
 	parent: Node3D,
 	collision_root: StaticBody3D,
+	render_batches: Dictionary,
 	rng: RandomNumberGenerator,
 	block_x: int,
 	block_z: int,
@@ -421,7 +428,7 @@ func _make_block(
 				var lot := center + Vector3(x, 0.0, z)
 				var path := _pick_building(rng, district)
 				_spawn_building(
-					parent, collision_root, path, lot,
+					parent, collision_root, render_batches, path, lot,
 					Vector2(43.0, 43.0), 120.0, _facing_yaw(x, z), rng
 				)
 		return
@@ -536,6 +543,7 @@ func _pick_building(rng: RandomNumberGenerator, district: String) -> String:
 func _spawn_building(
 	parent: Node3D,
 	collision_root: StaticBody3D,
+	render_batches: Dictionary,
 	path: String,
 	local_pos: Vector3,
 	footprint: Vector2,
@@ -543,15 +551,15 @@ func _spawn_building(
 	yaw: float,
 	rng: RandomNumberGenerator
 ) -> void:
-	var packed := _load_model(path)
-	if packed == null:
+	var model_data := _get_model_geometry(path)
+	if model_data.is_empty():
 		return
 
-	# Imported geometry is measured once per source model, not once per
-	# building instance. Hundreds of repeated houses no longer rescan their
-	# complete MeshInstance3D hierarchies every time they spawn.
-	var source_bounds := _get_model_bounds(path)
+	var source_bounds: AABB = model_data["bounds"]
+	var source_mesh: ArrayMesh = model_data["mesh"]
 	if source_bounds.size.x <= 0.001 or source_bounds.size.y <= 0.001 or source_bounds.size.z <= 0.001:
+		return
+	if source_mesh.get_surface_count() == 0:
 		return
 
 	var file_name := path.get_file().to_lower()
@@ -576,25 +584,40 @@ func _spawn_building(
 	if source_bounds.size.y * final_scale > max_height:
 		final_scale = max_height / source_bounds.size.y
 
-	var instance := packed.instantiate() as Node3D
-	if instance == null:
-		return
-	parent.add_child(instance)
-	instance.scale = Vector3.ONE * final_scale
-	instance.rotation.y = yaw
-
-	# Keep the real imported proportions and place the measured bottom of the
-	# model on the parcel ground, with its center aligned to the parcel.
 	var scaled_center := Vector3(
 		(source_bounds.position.x + source_bounds.size.x * 0.5) * final_scale,
 		source_bounds.position.y * final_scale,
 		(source_bounds.position.z + source_bounds.size.z * 0.5) * final_scale
 	)
-	instance.position = local_pos - Vector3(
+	var root_position := local_pos - Vector3(
 		cos(yaw) * scaled_center.x + sin(yaw) * scaled_center.z,
 		scaled_center.y,
 		-sin(yaw) * scaled_center.x + cos(yaw) * scaled_center.z
 	)
+	var root_basis := Basis(Vector3.UP, yaw).scaled(Vector3.ONE * final_scale)
+	var building_transform := Transform3D(root_basis, root_position)
+
+	var batch_data: Dictionary
+	var multi: MultiMesh
+	if render_batches.has(path):
+		batch_data = render_batches[path]
+		multi = batch_data["multimesh"] as MultiMesh
+	else:
+		multi = _create_building_batch(parent, render_batches, path, source_mesh, rng)
+		if multi == null:
+			return
+		batch_data = render_batches[path]
+
+	var instance_index: int = batch_data["count"]
+	if instance_index >= MAX_BUILDINGS_PER_MODEL_PER_CHUNK:
+		push_warning("City: building batch capacity reached for %s" % path)
+		return
+
+	multi.set_instance_transform(instance_index, building_transform)
+	instance_index += 1
+	multi.visible_instance_count = instance_index
+	batch_data["count"] = instance_index
+	render_batches[path] = batch_data
 
 	var collision_size := source_bounds.size * final_scale
 	_add_building_collision(
@@ -604,30 +627,111 @@ func _spawn_building(
 		yaw
 	)
 
-	_apply_building_palette(instance, rng)
-	instance.name = "Building_%s" % path.get_file().get_basename()
 
-
-func _get_model_bounds(path: String) -> AABB:
-	if _model_bounds_cache.has(path):
-		var cached: AABB = _model_bounds_cache[path]
-		return cached
+func _get_model_geometry(path: String) -> Dictionary:
+	if _model_geometry_cache.has(path):
+		return _model_geometry_cache[path]
 
 	var packed := _load_model(path)
 	if packed == null:
-		return AABB()
+		_model_geometry_cache[path] = {}
+		return {}
 
 	var probe := packed.instantiate() as Node3D
 	if probe == null:
-		return AABB()
+		_model_geometry_cache[path] = {}
+		return {}
 
 	add_child(probe)
 	var bounds := _measure_bounds(probe, self)
+	var combined_mesh := ArrayMesh.new()
+	var root_inverse := probe.global_transform.affine_inverse()
+
+	for node in probe.find_children("*", "MeshInstance3D", true, false):
+		var mesh_node := node as MeshInstance3D
+		if mesh_node.mesh == null:
+			continue
+
+		var relative_transform := root_inverse * mesh_node.global_transform
+		for surface_index in range(mesh_node.mesh.get_surface_count()):
+			var primitive_type: int = mesh_node.mesh.surface_get_primitive_type(surface_index)
+			var active_material: Material = mesh_node.get_active_material(surface_index)
+			var surface_tool := SurfaceTool.new()
+			surface_tool.begin(primitive_type)
+			surface_tool.set_material(active_material)
+			surface_tool.append_from(mesh_node.mesh, surface_index, relative_transform)
+			surface_tool.commit(combined_mesh)
+
 	remove_child(probe)
 	probe.free()
 
-	_model_bounds_cache[path] = bounds
-	return bounds
+	if bounds.size.length_squared() <= 0.000001 or combined_mesh.get_surface_count() == 0:
+		push_warning("City: couldn't build merged geometry for %s" % path)
+		_model_geometry_cache[path] = {}
+		return {}
+
+	var result := {
+		"bounds": bounds,
+		"mesh": combined_mesh
+	}
+	_model_geometry_cache[path] = result
+	return result
+
+
+func _create_building_batch(
+	parent: Node3D,
+	render_batches: Dictionary,
+	path: String,
+	source_mesh: ArrayMesh,
+	rng: RandomNumberGenerator
+) -> MultiMesh:
+	var batch_mesh := _make_chunk_material_variant(source_mesh, rng)
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.mesh = batch_mesh
+	multi.instance_count = MAX_BUILDINGS_PER_MODEL_PER_CHUNK
+	multi.visible_instance_count = 0
+	multi.custom_aabb = AABB(
+		Vector3(-CHUNK_SIZE * 0.5 - 60.0, -5.0, -CHUNK_SIZE * 0.5 - 60.0),
+		Vector3(CHUNK_SIZE + 120.0, 170.0, CHUNK_SIZE + 120.0)
+	)
+
+	var instance := MultiMeshInstance3D.new()
+	instance.name = "Buildings_%s" % path.get_file().get_basename()
+	instance.multimesh = multi
+	instance.visibility_range_end = 1100.0
+	instance.visibility_range_end_margin = 180.0
+	instance.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	parent.add_child(instance)
+
+	render_batches[path] = {
+		"multimesh": multi,
+		"count": 0
+	}
+	return multi
+
+
+func _make_chunk_material_variant(source_mesh: ArrayMesh, rng: RandomNumberGenerator) -> ArrayMesh:
+	var palette: Array[Color] = [
+		Color("#d8cbb5"), Color("#c4c9c4"), Color("#b8cbd0"),
+		Color("#d6c6b8"), Color("#b9c3b1"), Color("#d5d0c4"),
+		Color("#b7b9c2"), Color("#cbb6a5")
+	]
+	var variant := source_mesh.duplicate() as ArrayMesh
+	if variant == null:
+		return source_mesh
+
+	for surface_index in range(variant.get_surface_count()):
+		var source := variant.surface_get_material(surface_index)
+		if source is StandardMaterial3D:
+			var standard := source as StandardMaterial3D
+			if standard.albedo_texture == null and standard.albedo_color.get_luminance() > 0.72:
+				var tinted := standard.duplicate() as StandardMaterial3D
+				tinted.albedo_color = palette[rng.randi_range(0, palette.size() - 1)]
+				tinted.roughness = maxf(tinted.roughness, 0.62)
+				variant.surface_set_material(surface_index, tinted)
+
+	return variant
 
 
 func _target_building_height(file_name: String) -> float:
