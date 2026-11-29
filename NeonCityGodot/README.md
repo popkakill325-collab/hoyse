@@ -36,7 +36,7 @@ The repository contains **25 building GLB models** and **33 prop GLB models**. T
 - Each chunk uses one static physics body for its ground and building collision shapes.
 - Imported model bounds are cached and reused when placing repeated buildings.
 - Building geometry fades out by distance to avoid rendering the entire streamed skyline at full detail.
-- District layout uses separate parcel patterns for low-rise neighborhoods, commercial/resort areas and downtown blocks.
+- District layout separates dense low-rise housing, full-size apartment slabs, commercial/resort areas and downtown blocks. Apartment GLBs are placed on larger two-lot parcels to preserve their authored height.
 
 ## Validation
 
