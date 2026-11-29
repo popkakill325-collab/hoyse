@@ -661,7 +661,7 @@ func _get_model_geometry(path: String) -> Dictionary:
 		return {}
 
 	add_child(probe)
-	var bounds := _measure_bounds(probe, self)
+	var bounds := _measure_bounds(probe, probe)
 	var combined_mesh := ArrayMesh.new()
 	var root_inverse := probe.global_transform.affine_inverse()
 
